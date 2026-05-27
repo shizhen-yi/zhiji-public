@@ -1,0 +1,22 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+
+# Windows
+Thumbs.db
+desktop.ini
+
+# 本地备份和私人版本
+*-backup*.json
+zhiji-backup-*.json
+*-private.html
+*-自用*.html
+config.local.*
+
+# 编辑器
+.vscode/
+.idea/
+*.swp
+*.swo

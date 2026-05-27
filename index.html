@@ -1,0 +1,2968 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Notely">
+<meta name="theme-color" content="#FAF8F3">
+<title>Notely · AI 日程助手</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  :root {
+    --bg: #FAF8F3;
+    --bg-card: #FFFFFF;
+    --bg-soft: #F2EFE8;
+    --bg-darker: #E8E4DA;
+    --ink: #1A1816;
+    --ink-2: #4A4641;
+    --ink-3: #8A857C;
+    --ink-4: #B8B2A6;
+    --line: rgba(26, 24, 22, 0.08);
+    --line-2: rgba(26, 24, 22, 0.14);
+    --accent: #C2410C;
+    --accent-soft: #FBEBE0;
+    --amber: #B45309;
+    --amber-soft: #FDF3E0;
+    --teal: #0F766E;
+    --teal-soft: #E0F2F0;
+    --rose: #9F1239;
+    --rose-soft: #FCE7EC;
+    --font-display: 'Noto Serif SC', 'Songti SC', serif;
+    --font-body: 'Manrope', -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; font-family: var(--font-body); background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; font-size: 14px; line-height: 1.6; }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+  input, textarea { font-family: inherit; border: none; outline: none; background: none; color: inherit; }
+
+  /* ============ 主布局：左侧 + 主区 ============ */
+  .app { display: grid; grid-template-columns: 240px 1fr; height: 100vh; overflow: hidden; transition: grid-template-columns 0.25s; }
+  .app.sidebar-collapsed { grid-template-columns: 56px 1fr; }
+
+  /* ============ 左侧栏 ============ */
+  .sidebar { background: var(--bg-soft); border-right: 0.5px solid var(--line); display: flex; flex-direction: column; overflow: hidden; }
+  .sidebar-collapsed .sidebar-content { display: none; }
+  .sidebar-collapsed .brand-name, .sidebar-collapsed .brand-tag { display: none; }
+  .sidebar-collapsed .collapse-btn { transform: rotate(180deg); }
+
+  .sidebar-top { padding: 24px 18px 16px; display: flex; justify-content: space-between; align-items: center; }
+  .brand { display: flex; align-items: baseline; gap: 6px; }
+  .brand-name { font-family: var(--font-display); font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+  .brand-tag { font-size: 10px; color: var(--ink-3); letter-spacing: 0.1em; text-transform: uppercase; }
+  .collapse-btn { width: 22px; height: 22px; border-radius: 4px; color: var(--ink-3); font-size: 16px; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+  .collapse-btn:hover { background: var(--bg-darker); color: var(--ink); }
+
+  .sidebar-content { flex: 1; overflow-y: auto; padding: 0 12px 16px; }
+  .sidebar-content::-webkit-scrollbar { width: 6px; }
+  .sidebar-content::-webkit-scrollbar-thumb { background: var(--line-2); border-radius: 3px; }
+
+  .nav-group { margin-bottom: 20px; }
+  .nav-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-3); margin-bottom: 6px; padding: 0 8px; display: flex; justify-content: space-between; align-items: center; }
+  .nav-label-add { width: 18px; height: 18px; border-radius: 3px; color: var(--ink-3); font-size: 14px; line-height: 1; display: flex; align-items: center; justify-content: center; }
+  .nav-label-add:hover { background: var(--bg-darker); color: var(--ink); }
+
+  .nav-item { display: flex; align-items: center; justify-content: space-between; padding: 7px 10px; border-radius: 6px; font-size: 13px; color: var(--ink-2); cursor: pointer; margin-bottom: 1px; transition: background 0.15s; position: relative; }
+  .nav-item:hover { background: var(--bg-darker); }
+  .nav-item.active { background: var(--ink); color: var(--bg); }
+  .nav-item .count { font-size: 11px; color: var(--ink-4); font-variant-numeric: tabular-nums; }
+  .nav-item.active .count { color: var(--ink-4); }
+  .nav-item-icon { width: 16px; display: inline-block; text-align: center; color: var(--ink-3); margin-right: 6px; }
+  .nav-item.active .nav-item-icon { color: var(--ink-4); }
+  .nav-item-text { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  .folder-item .folder-actions { display: none; position: absolute; right: 6px; top: 50%; transform: translateY(-50%); }
+  .folder-item:hover .folder-actions { display: flex; gap: 2px; }
+  .folder-item:hover .count { display: none; }
+  .folder-act-btn { width: 20px; height: 20px; border-radius: 3px; font-size: 12px; color: var(--ink-3); display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.6); }
+  .folder-act-btn:hover { background: white; color: var(--ink); }
+  .folder-act-btn.danger:hover { color: var(--rose); }
+
+  .sidebar-foot { padding: 8px 12px 16px; border-top: 0.5px solid var(--line); }
+  .api-status { display: flex; align-items: center; gap: 6px; padding: 6px 10px; font-size: 11px; color: var(--ink-3); }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ink-4); flex-shrink: 0; }
+  .dot.online { background: var(--teal); }
+  .dot.offline { background: var(--rose); }
+  .settings-btn { display: flex; align-items: center; gap: 8px; padding: 7px 10px; font-size: 12px; color: var(--ink-3); width: 100%; border-radius: 6px; }
+  .settings-btn:hover { background: var(--bg-darker); color: var(--ink); }
+
+  /* ============ 主区域 ============ */
+  .main { display: flex; flex-direction: column; background: var(--bg-card); overflow: hidden; position: relative; }
+  .main-header { padding: 24px 36px 0; flex-shrink: 0; }
+  .main-title-row { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 4px; }
+  .main-title { font-family: var(--font-display); font-size: 32px; font-weight: 700; letter-spacing: -0.01em; }
+  .main-date { font-size: 12px; color: var(--ink-3); letter-spacing: 0.05em; font-variant-numeric: tabular-nums; }
+  .main-subtitle { font-size: 13px; color: var(--ink-3); margin-bottom: 18px; }
+
+  /* 顶部快速输入框 */
+  .quick-input-wrap { margin: 0 36px 16px; background: var(--bg-soft); border-radius: 10px; padding: 12px 14px; display: flex; align-items: center; gap: 10px; transition: all 0.2s; border: 0.5px solid transparent; }
+  .quick-input-wrap:focus-within { background: var(--bg-card); border-color: var(--line-2); box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+  .quick-input-icon { color: var(--ink-3); font-size: 14px; flex-shrink: 0; }
+  .quick-input { flex: 1; font-size: 14px; padding: 4px 0; }
+  .quick-input::placeholder { color: var(--ink-4); }
+  .quick-input-hint { font-size: 10px; color: var(--ink-4); padding: 2px 6px; border: 0.5px solid var(--line-2); border-radius: 3px; flex-shrink: 0; letter-spacing: 0.05em; }
+  .quick-input-submit { font-size: 12px; padding: 5px 12px; background: var(--ink); color: var(--bg); border-radius: 5px; opacity: 0; transition: opacity 0.15s; flex-shrink: 0; }
+  .quick-input-wrap.has-content .quick-input-submit { opacity: 1; }
+
+  /* Tab 切换 */
+  .view-tabs { display: inline-flex; gap: 2px; background: var(--bg-soft); border-radius: 6px; padding: 3px; margin: 0 36px 16px; }
+  .view-tab { padding: 6px 14px; font-size: 12px; color: var(--ink-3); border-radius: 4px; cursor: pointer; transition: all 0.15s; }
+  .view-tab:hover { color: var(--ink); }
+  .view-tab.active { background: var(--bg-card); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,0.06); }
+
+  /* 主内容滚动区 */
+  .main-body { flex: 1; overflow-y: auto; padding: 0 36px 80px; }
+  .main-body::-webkit-scrollbar { width: 6px; }
+  .main-body::-webkit-scrollbar-thumb { background: var(--line-2); border-radius: 3px; }
+
+  /* 统计条 */
+  .stats { display: flex; gap: 16px; margin-bottom: 24px; padding: 16px 20px; background: var(--bg-soft); border-radius: 10px; }
+  .stat { flex: 1; }
+  .stat-num { font-family: var(--font-display); font-size: 24px; font-weight: 700; line-height: 1; margin-bottom: 4px; font-variant-numeric: tabular-nums; }
+  .stat-label { font-size: 10px; color: var(--ink-3); letter-spacing: 0.08em; text-transform: uppercase; }
+
+  /* 事项列表 */
+  .day-group { margin-bottom: 28px; }
+  .day-header { display: flex; align-items: baseline; gap: 10px; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 0.5px solid var(--line); }
+  .day-date { font-family: var(--font-display); font-size: 16px; font-weight: 600; }
+  .day-rel { font-size: 11px; color: var(--ink-3); letter-spacing: 0.05em; }
+
+  .sched-item { display: flex; gap: 14px; padding: 12px 0; align-items: flex-start; transition: background 0.15s; border-radius: 6px; margin: 0 -8px; padding-left: 8px; padding-right: 8px; }
+  .sched-item:hover { background: var(--bg-soft); }
+  .sched-time { width: 56px; font-size: 11px; color: var(--ink-3); text-align: right; padding-top: 2px; font-variant-numeric: tabular-nums; flex-shrink: 0; }
+  .sched-content { flex: 1; padding-left: 16px; border-left: 2px solid var(--line); position: relative; min-width: 0; }
+  .sched-content::before { content: ''; position: absolute; left: -5px; top: 6px; width: 8px; height: 8px; border-radius: 50%; background: var(--bg-card); border: 2px solid var(--ink-4); }
+  .sched-content.high::before { border-color: var(--rose); }
+  .sched-content.event::before { border-color: var(--teal); }
+  .sched-content.done::before { background: var(--ink); border-color: var(--ink); }
+  .sched-name { font-size: 14px; font-weight: 500; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
+  .sched-name.done { text-decoration: line-through; color: var(--ink-4); }
+  .sched-detail { font-size: 12px; color: var(--ink-3); line-height: 1.6; }
+  .sched-actions { display: flex; gap: 2px; margin-left: auto; opacity: 0; transition: opacity 0.15s; flex-shrink: 0; }
+  .sched-item:hover .sched-actions { opacity: 1; }
+  .icon-btn { width: 26px; height: 26px; border-radius: 5px; display: flex; align-items: center; justify-content: center; color: var(--ink-3); font-size: 14px; transition: all 0.15s; }
+  .icon-btn:hover { background: var(--bg-soft); color: var(--ink); }
+  .icon-btn.danger:hover { background: var(--rose-soft); color: var(--rose); }
+
+  .item-badge { font-size: 10px; padding: 1px 6px; border-radius: 3px; flex-shrink: 0; }
+  .item-badge.event { background: var(--teal-soft); color: var(--teal); }
+  .item-badge.high { background: var(--rose-soft); color: var(--rose); }
+  .item-badge.warn { background: var(--amber-soft); color: var(--amber); }
+
+  /* 空状态 */
+  .empty-state { text-align: center; padding: 80px 0; color: var(--ink-4); }
+  .empty-icon { font-family: var(--font-display); font-size: 48px; margin-bottom: 12px; }
+  .empty-text { font-size: 13px; line-height: 1.8; }
+  .empty-hint { font-size: 11px; color: var(--ink-4); margin-top: 8px; }
+
+  /* ============ 日历 ============ */
+  .cal-wrap { background: var(--bg-card); border-radius: 10px; border: 0.5px solid var(--line); overflow: hidden; }
+  .cal-head { display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; border-bottom: 0.5px solid var(--line); background: var(--bg-soft); }
+  .cal-month-title { font-family: var(--font-display); font-size: 18px; font-weight: 700; }
+  .cal-nav { display: flex; gap: 4px; align-items: center; }
+  .cal-nav button { width: 30px; height: 30px; border-radius: 5px; font-size: 16px; color: var(--ink-2); display: flex; align-items: center; justify-content: center; }
+  .cal-nav button:hover { background: var(--bg-darker); color: var(--ink); }
+  .cal-today-btn { padding: 0 12px !important; width: auto !important; font-size: 11px !important; letter-spacing: 0.05em; }
+  .cal-weekday-row { display: grid; grid-template-columns: repeat(7, 1fr); border-bottom: 0.5px solid var(--line); }
+  .cal-weekday { padding: 8px 0; text-align: center; font-size: 10px; color: var(--ink-3); letter-spacing: 0.15em; text-transform: uppercase; font-weight: 600; }
+  .cal-weekday.weekend { color: var(--ink-4); }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); }
+  .cal-cell { min-height: 86px; padding: 6px; border-right: 0.5px solid var(--line); border-bottom: 0.5px solid var(--line); cursor: pointer; transition: background 0.15s; position: relative; overflow: hidden; }
+  .cal-cell:nth-child(7n) { border-right: none; }
+  .cal-cell:hover { background: var(--bg-soft); }
+  .cal-cell.other-month { background: rgba(0,0,0,0.015); }
+  .cal-cell.other-month .cal-day-num { color: var(--ink-4); }
+  .cal-cell.today .cal-day-num { background: var(--ink); color: var(--bg); width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; }
+  .cal-day-num { display: inline-block; font-size: 12px; font-weight: 500; color: var(--ink-2); margin-bottom: 2px; font-variant-numeric: tabular-nums; }
+  .cal-events { display: flex; flex-direction: column; gap: 2px; }
+  .cal-event { font-size: 10px; padding: 1px 5px; border-radius: 3px; background: var(--bg-soft); color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.4; }
+  .cal-event.event { background: var(--teal-soft); color: var(--teal); }
+  .cal-event.high { background: var(--rose-soft); color: var(--rose); font-weight: 500; }
+  .cal-event.done { text-decoration: line-through; opacity: 0.5; }
+  .cal-event-more { font-size: 10px; color: var(--ink-3); padding: 0 5px; }
+  /* 桌面端隐藏色点；手机端会通过 @media 反过来隐藏 .cal-event 显示色点 */
+  .cal-mobile-dot { display: none; }
+
+  /* ============ 浮动按钮 ============ */
+  .fab { position: fixed; right: 32px; bottom: 32px; width: 60px; height: 60px; border-radius: 50%; background: var(--ink); color: var(--bg); font-size: 24px; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 20px rgba(26, 24, 22, 0.2); transition: all 0.2s; z-index: 50; line-height: 1; }
+  .fab:hover { transform: scale(1.08) translateY(-2px); background: var(--accent); box-shadow: 0 10px 28px rgba(194, 65, 12, 0.3); }
+  .fab:active { transform: scale(0.96); }
+
+  /* ============ 弹窗 ============ */
+  .modal-mask { position: fixed; inset: 0; background: rgba(26, 24, 22, 0.45); display: flex; align-items: center; justify-content: center; z-index: 100; backdrop-filter: blur(4px); }
+  .modal { background: var(--bg-card); border-radius: 12px; width: 480px; max-height: 80vh; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 20px 60px rgba(0,0,0,0.18); }
+  .modal-head { padding: 22px 26px 14px; display: flex; justify-content: space-between; align-items: center; border-bottom: 0.5px solid var(--line); flex-shrink: 0; }
+  .modal-title { font-family: var(--font-display); font-size: 20px; font-weight: 700; }
+  .modal-body { padding: 22px 26px; overflow-y: auto; }
+  .modal-foot { padding: 14px 26px; border-top: 0.5px solid var(--line); display: flex; justify-content: flex-end; gap: 10px; flex-shrink: 0; }
+
+  /* 快速写笔记弹窗 */
+  .quick-note-modal { width: 560px; }
+  .quick-note-body { padding: 20px 26px 12px; }
+  .quick-note-title-input { width: 100%; font-family: var(--font-display); font-size: 18px; font-weight: 700; padding: 4px 0; color: var(--ink); }
+  .quick-note-title-input::placeholder { color: var(--ink-4); font-weight: 400; font-family: var(--font-body); }
+  .quick-note-divider { height: 0.5px; background: var(--line); margin: 10px 0; }
+  .quick-note-input { width: 100%; min-height: 140px; font-size: 15px; line-height: 1.7; color: var(--ink); resize: none; padding: 8px 0; }
+  .quick-note-input::placeholder { color: var(--ink-4); }
+  .quick-note-info { font-size: 11px; color: var(--ink-3); padding: 0 26px 12px; display: flex; justify-content: space-between; align-items: center; }
+  .quick-note-folder-select { padding: 4px 10px; background: var(--bg-soft); border-radius: 5px; font-size: 11px; color: var(--ink-2); cursor: pointer; }
+  .quick-note-folder-select:hover { background: var(--bg-darker); }
+  .quick-note-folder-dropdown { position: absolute; background: var(--bg-card); border-radius: 6px; box-shadow: 0 6px 20px rgba(0,0,0,0.12); border: 0.5px solid var(--line); padding: 4px; min-width: 140px; z-index: 200; }
+  .quick-note-folder-option { padding: 6px 10px; font-size: 12px; border-radius: 4px; cursor: pointer; }
+  .quick-note-folder-option:hover { background: var(--bg-soft); }
+
+  /* 设置表单 */
+  .field { margin-bottom: 18px; }
+  .field-label { display: block; font-size: 11px; color: var(--ink-3); margin-bottom: 6px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; }
+  .field-input { width: 100%; padding: 10px 12px; background: var(--bg-soft); border-radius: 6px; font-size: 13px; border: 0.5px solid transparent; }
+  .field-input:focus { border-color: var(--ink); background: white; }
+  .field-hint { font-size: 11px; color: var(--ink-3); margin-top: 6px; line-height: 1.5; }
+  .field-hint a { color: var(--accent); text-decoration: none; }
+  .field-hint a:hover { text-decoration: underline; }
+  .provider-tabs { display: inline-flex; gap: 2px; background: var(--bg-soft); border-radius: 6px; padding: 3px; width: 100%; }
+  .provider-tab { flex: 1; padding: 8px 14px; font-size: 12px; color: var(--ink-3); border-radius: 4px; cursor: pointer; text-align: center; font-weight: 500; }
+  .provider-tab:hover { color: var(--ink); }
+  .provider-tab.active { background: var(--bg-card); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,0.06); }
+  .provider-tab.small { padding: 6px 10px; font-size: 11px; }
+  .toggle-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; }
+  .toggle-info { flex: 1; }
+  .toggle-name { font-size: 13px; font-weight: 500; margin-bottom: 2px; }
+  .toggle-desc { font-size: 11px; color: var(--ink-3); }
+  .toggle { width: 36px; height: 20px; background: var(--bg-darker); border-radius: 10px; position: relative; cursor: pointer; transition: background 0.2s; flex-shrink: 0; }
+  .toggle::after { content: ''; position: absolute; width: 16px; height: 16px; background: white; border-radius: 50%; top: 2px; left: 2px; transition: left 0.2s; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+  .toggle.on { background: var(--teal); }
+  .toggle.on::after { left: 18px; }
+  .btn-primary { padding: 8px 18px; background: var(--ink); color: var(--bg); border-radius: 5px; font-size: 12px; font-weight: 500; }
+  .btn-primary:hover { opacity: 0.85; }
+  .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
+  .btn-ghost { padding: 8px 16px; border: 0.5px solid var(--line-2); border-radius: 5px; font-size: 12px; color: var(--ink-2); background: white; }
+  .btn-ghost:hover { border-color: var(--ink); }
+
+  /* AI 解析卡片 */
+  .ai-card { background: linear-gradient(180deg, #FBF6EE 0%, #F7F0E2 100%); border-radius: 10px; padding: 16px 18px; border: 0.5px solid rgba(194, 65, 12, 0.15); margin: 12px 0; }
+  .ai-card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .ai-label { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--accent); letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; }
+  .ai-loading { font-size: 11px; color: var(--ink-3); display: flex; align-items: center; gap: 6px; }
+  .pulse { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; animation: pulse 1.2s infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+  .item-card { background: white; border-radius: 6px; padding: 10px 12px; margin-bottom: 6px; border: 0.5px solid var(--line); display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .item-card-info { flex: 1; min-width: 0; }
+  .item-card-title { font-size: 13px; font-weight: 500; margin-bottom: 3px; }
+  .item-card-meta { font-size: 11px; color: var(--ink-3); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .ai-actions { display: flex; gap: 8px; margin-top: 10px; }
+
+  /* Toast */
+  .toast { position: fixed; bottom: 100px; right: 32px; padding: 11px 18px; background: var(--ink); color: var(--bg); border-radius: 6px; font-size: 13px; z-index: 200; animation: slideIn 0.3s; box-shadow: 0 6px 24px rgba(0,0,0,0.18); max-width: 320px; }
+  @keyframes slideIn { from { transform: translateX(20px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+
+  /* 右键菜单 */
+  .context-menu { position: fixed; background: var(--bg-card); border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); border: 0.5px solid var(--line); padding: 6px; z-index: 300; min-width: 140px; }
+  .context-menu-item { padding: 7px 12px; font-size: 13px; color: var(--ink-2); border-radius: 4px; cursor: pointer; display: flex; align-items: center; gap: 8px; }
+  .context-menu-item:hover { background: var(--bg-soft); color: var(--ink); }
+  .context-menu-item.danger { color: var(--rose); }
+  .context-menu-item.danger:hover { background: var(--rose-soft); }
+
+  /* 日详情弹窗 */
+  .day-detail { width: 440px; max-height: 70vh; }
+  .day-detail-head { padding: 20px 24px 14px; }
+  .day-detail-date { font-family: var(--font-display); font-size: 22px; font-weight: 700; }
+  .day-detail-rel { font-size: 11px; color: var(--ink-3); letter-spacing: 0.08em; }
+  .dd-empty { padding: 32px 0; text-align: center; color: var(--ink-4); font-size: 12px; }
+  .dd-item { display: flex; gap: 12px; padding: 12px 0; border-bottom: 0.5px solid var(--line); align-items: flex-start; }
+  .dd-item:last-child { border: none; }
+  .dd-time { font-size: 11px; color: var(--ink-3); width: 44px; flex-shrink: 0; padding-top: 2px; font-variant-numeric: tabular-nums; }
+  .dd-content { flex: 1; min-width: 0; }
+  .dd-title { font-size: 13px; font-weight: 500; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .dd-title.done { text-decoration: line-through; color: var(--ink-4); }
+  .dd-from { font-size: 11px; color: var(--ink-3); margin-top: 4px; }
+  .dd-from a { color: var(--accent); cursor: pointer; }
+  .dd-from a:hover { text-decoration: underline; }
+
+  /* 笔记编辑弹窗 */
+  .note-edit-modal { width: 600px; max-height: 80vh; }
+  .note-edit-body { padding: 20px 26px; overflow-y: auto; flex: 1; }
+  .note-edit-title { width: 100%; font-family: var(--font-display); font-size: 24px; font-weight: 700; margin-bottom: 14px; line-height: 1.3; }
+  .note-edit-title::placeholder { color: var(--ink-4); }
+  .note-edit-content { width: 100%; min-height: 160px; font-size: 14px; line-height: 1.8; color: var(--ink-2); resize: none; }
+  .note-edit-content::placeholder { color: var(--ink-4); }
+  .note-edit-meta { font-size: 11px; color: var(--ink-3); padding-bottom: 8px; }
+
+  .hidden { display: none !important; }
+
+  /* AI 未识别事项提示框 */
+  .no-items-alert { margin-top: 20px; padding: 14px 16px; background: var(--bg-soft); border-radius: 10px; border: 0.5px solid var(--line); display: flex; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+  .no-items-alert-icon { font-size: 18px; color: var(--amber); flex-shrink: 0; line-height: 1.4; }
+  .no-items-alert-body { flex: 1; min-width: 160px; }
+  .no-items-alert-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 3px; }
+  .no-items-alert-desc { font-size: 12px; color: var(--ink-3); line-height: 1.5; }
+  .no-items-alert-actions { display: flex; gap: 6px; flex-shrink: 0; }
+
+  /* date/time input 美化 */
+  input[type="date"].field-input,
+  input[type="time"].field-input {
+    font-family: var(--font-body);
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  input[type="date"]::-webkit-calendar-picker-indicator,
+  input[type="time"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    opacity: 0.6;
+  }
+
+  /* ============ 笔记库视图 ============ */
+  .notes-toolbar { display: flex; gap: 8px; margin: 0 36px 16px; }
+  .notes-search { flex: 1; padding: 9px 14px; background: var(--bg-soft); border-radius: 8px; font-size: 13px; }
+  .notes-search:focus { background: var(--bg-card); box-shadow: 0 0 0 1px var(--line-2); }
+
+  .notes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; padding-bottom: 40px; }
+  
+  .note-card { background: var(--bg-card); border: 0.5px solid var(--line); border-radius: 10px; padding: 14px 16px; cursor: pointer; transition: all 0.15s; position: relative; min-height: 120px; display: flex; flex-direction: column; }
+  .note-card:hover { border-color: var(--line-2); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.04); }
+  .note-card.titled { border-left: 3px solid var(--amber); padding-left: 14px; }
+  .note-card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 6px; }
+  .note-card-title { font-size: 14px; font-weight: 600; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
+  .note-card.titled .note-card-title { font-family: var(--font-display); }
+  .note-card-time { font-size: 10px; color: var(--ink-4); flex-shrink: 0; }
+  .note-card-preview { font-size: 12px; color: var(--ink-3); line-height: 1.6; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; flex: 1; }
+  .note-card-foot { margin-top: 10px; padding-top: 8px; border-top: 0.5px solid var(--line); display: flex; justify-content: space-between; align-items: center; }
+  .note-card-folder { font-size: 10px; color: var(--ink-3); }
+  .note-card-tags { display: flex; gap: 4px; }
+  .note-card-tag { font-size: 10px; padding: 1px 6px; border-radius: 3px; }
+  .note-card-tag.ai { background: var(--accent-soft); color: var(--accent); }
+  .note-card-tag.titled { background: var(--amber-soft); color: var(--amber); }
+  .note-card-tag.empty { background: var(--bg-darker); color: var(--ink-3); }
+  .note-card-tag.failed { background: var(--rose-soft); color: var(--rose); }
+  .note-card-del { position: absolute; top: 10px; right: 10px; width: 24px; height: 24px; border-radius: 5px; font-size: 12px; color: var(--ink-3); display: none; align-items: center; justify-content: center; background: var(--bg-card); }
+  .note-card:hover .note-card-del { display: flex; }
+  .note-card:hover .note-card-time { opacity: 0; }
+  .note-card-del:hover { background: var(--rose-soft); color: var(--rose); }
+
+  /* 文件夹拖拽样式 */
+  .folder-item { user-select: none; }
+  .folder-item[draggable="true"] { cursor: grab; }
+  .folder-item.dragging { opacity: 0.4; cursor: grabbing; }
+  .folder-item.drag-over-top { box-shadow: inset 0 2px 0 var(--accent); }
+  .folder-item.drag-over-bottom { box-shadow: inset 0 -2px 0 var(--accent); }
+
+  /* 通用列表 note-item（笔记编辑弹窗里还用） */
+  .note-item { padding: 12px 20px; border-bottom: 0.5px solid var(--line); cursor: pointer; position: relative; transition: background 0.15s; }
+  .note-item:hover { background: var(--bg-soft); }
+  .tag { font-size: 10px; padding: 1px 6px; border-radius: 3px; color: var(--ink-3); background: var(--bg-soft); }
+  .tag.ai { background: var(--accent-soft); color: var(--accent); }
+  .tag.warn { background: var(--amber-soft); color: var(--amber); }
+
+  /* ============ 移动端汉堡按钮（桌面端默认隐藏）============ */
+  .mobile-menu-btn { display: none; }
+  .mobile-mask { display: none; }
+
+  /* ============ 移动端默认样式（桌面端不影响） ============ */
+  .mobile-tabbar { display: none; }
+  .sched-meta-mobile { display: none; }
+  .sched-meta-desktop { display: inline; }
+
+  /* ============ 响应式适配（< 768px = 手机 + 平板小屏） ============ */
+  @media (max-width: 768px) {
+    /* —— 基础修正：iOS 输入框不要被自动放大 —— */
+    html, body { font-size: 16px; }
+    input, textarea { font-size: 16px !important; }
+    /* —— 滚动惯性 —— */
+    .main-body, .modal-body { -webkit-overflow-scrolling: touch; }
+
+    /* —— 主布局：单栏，侧边栏完全隐藏 —— */
+    .app { grid-template-columns: 1fr !important; }
+    .sidebar { display: none !important; }
+    .mobile-menu-btn { display: none !important; }
+    .mobile-mask { display: none !important; }
+
+    /* —— 主区域：占满屏幕，给底部 Tab 栏让出 68px —— */
+    .main { width: 100vw; }
+    .main-header {
+      padding: max(14px, env(safe-area-inset-top)) 16px 0;
+    }
+    .main-title { font-size: 26px; }
+    .main-title-row { margin-bottom: 6px; }
+    .main-subtitle { font-size: 13px; margin-bottom: 14px; }
+    .main-body {
+      padding: 0 16px calc(80px + env(safe-area-inset-bottom)) !important;
+    }
+
+    /* —— 顶部输入框 —— */
+    .quick-input-wrap { margin: 0 16px 14px; padding: 14px 12px; }
+    .quick-input { font-size: 16px; }
+    .quick-input-hint { display: none; }
+
+    /* —— 浮动按钮：变大，放在底部 Tab 栏上方右侧 —— */
+    .fab {
+      width: 56px; height: 56px;
+      right: 16px;
+      bottom: calc(80px + env(safe-area-inset-bottom));
+      font-size: 24px;
+      box-shadow: 0 8px 24px rgba(26, 24, 22, 0.28);
+      z-index: 60;
+    }
+
+    /* —— 弹窗：底部抽屉 —— */
+    .modal-mask { align-items: flex-end; backdrop-filter: blur(2px); }
+    .modal {
+      width: 100% !important;
+      max-width: 100% !important;
+      max-height: 92vh !important;
+      border-radius: 16px 16px 0 0 !important;
+      padding-bottom: env(safe-area-inset-bottom);
+      animation: slideUp 0.25s ease;
+    }
+    @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+    .modal-head { padding: 18px 18px 12px; }
+    .modal-title { font-size: 18px; }
+    .modal-body { padding: 16px 18px; }
+    .modal-foot { padding: 12px 18px calc(12px + env(safe-area-inset-bottom)); }
+
+    /* —— 触摸热区 —— */
+    .btn-primary, .btn-ghost { min-height: 44px; padding: 10px 18px; font-size: 14px; }
+    .icon-btn { width: 36px; height: 36px; }
+    .toggle { transform: scale(1.1); }
+
+    /* —— 笔记卡片：手机一行一个 —— */
+    .notes-grid { grid-template-columns: 1fr !important; gap: 10px !important; }
+    .note-card { padding: 14px !important; }
+    .note-card-del { display: flex !important; opacity: 0.6; }
+
+    /* 笔记编辑弹窗占满屏 */
+    .note-edit-modal {
+      width: 100% !important;
+      max-width: 100% !important;
+      max-height: 92vh !important;
+    }
+    .note-edit-body { padding: 14px 18px !important; }
+    .note-edit-title { font-size: 20px !important; }
+    .note-edit-meta { font-size: 11px !important; }
+
+    /* —— 事项行紧凑布局（关键改造） —— */
+    .sched-item {
+      padding: 10px 8px !important;
+      gap: 0 !important;
+      flex-direction: column;
+      align-items: stretch !important;
+      border-bottom: 0.5px solid var(--line);
+      margin: 0 !important;
+      border-radius: 0 !important;
+      -webkit-tap-highlight-color: transparent;
+      transition: background 0.12s;
+    }
+    .sched-item[onclick]:active {
+      background: var(--bg-soft) !important;
+    }
+    .sched-item:last-child { border-bottom: none; }
+    .sched-item:hover { background: transparent !important; }
+    /* 时间从左侧列变成主标题下方一行 */
+    .sched-time {
+      display: none !important;
+    }
+    .sched-content {
+      padding-left: 0 !important;
+      border-left: none !important;
+      margin-left: 0 !important;
+    }
+    /* 关键修复：手机端隐藏桌面端那个会和文字重叠的左侧圆点伪元素 */
+    .sched-content::before {
+      display: none !important;
+    }
+    /* 高优先级用左侧 3px 色条标记（直接放在 sched-content 上） */
+    .sched-content.high {
+      border-left: 3px solid var(--rose) !important;
+      padding-left: 8px !important;
+    }
+    .sched-content.event {
+      border-left: 3px solid var(--teal) !important;
+      padding-left: 8px !important;
+    }
+    /* 主标题独占一行，不被挤压 */
+    .sched-name {
+      display: block !important;
+      font-size: 15px !important;
+      line-height: 1.35 !important;
+      font-weight: 500;
+      margin-bottom: 4px;
+      padding-right: 60px; /* 留给右上角操作按钮 */
+      position: relative;
+    }
+    .sched-name > span:first-child {
+      display: block;
+    }
+    /* 移动端隐藏标签徽章（信息靠下面那行的文字承载） */
+    .sched-name .item-badge {
+      display: none !important;
+    }
+    /* 操作按钮缩小到右上角 */
+    .sched-actions {
+      position: absolute !important;
+      top: -2px !important;
+      right: 0 !important;
+      opacity: 1 !important;
+      gap: 4px !important;
+    }
+    .sched-actions .icon-btn {
+      width: 30px !important;
+      height: 30px !important;
+      font-size: 14px;
+    }
+    /* 时间 + 标签收进一行小字 */
+    .sched-detail {
+      font-size: 12px !important;
+      color: var(--ink-3) !important;
+      margin-top: 2px !important;
+      padding: 0 !important;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    /* 移动端：显示紧凑 meta，隐藏完整日期 */
+    .sched-meta-mobile { display: inline !important; }
+    .sched-meta-desktop { display: none !important; }
+    /* 用伪元素从时间生成 meta 信息 */
+    .sched-content.done .sched-name { text-decoration: line-through; opacity: 0.5; }
+
+    /* —— 日历：手机上格子里只显示日期号和"有事项小点"，不显示完整事项条目 —— */
+    .cal-cell { 
+      min-height: 56px !important; 
+      font-size: 13px !important;
+      padding: 6px 3px !important;
+    }
+    .cal-day-num { font-size: 13px !important; }
+    .cal-cell.today .cal-day-num { width: 22px !important; height: 22px !important; font-size: 12px !important; }
+    /* 隐藏完整事项条，改用色点 */
+    .cal-event { 
+      display: none !important;
+    }
+    .cal-event-more { display: none !important; }
+    /* 显示色点行 */
+    .cal-events {
+      flex-direction: row !important;
+      flex-wrap: wrap !important;
+      gap: 3px !important;
+      margin-top: 4px;
+      justify-content: center;
+    }
+    .cal-events::before {
+      content: '';
+      display: none;
+    }
+    /* 用 :empty 处理空格子 */
+    .cal-mobile-dot {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--ink-3);
+      display: inline-block !important;
+    }
+    .cal-mobile-dot.high { background: var(--rose); }
+    .cal-mobile-dot.event { background: var(--teal); }
+    .cal-mobile-dot.done { opacity: 0.35; }
+
+    /* —— Toast 居中底部，避开 Tab 栏 —— */
+    .toast {
+      bottom: calc(90px + env(safe-area-inset-bottom));
+      right: 16px; left: 16px;
+      max-width: none;
+      text-align: center;
+    }
+
+    /* —— 表单字段 —— */
+    .field-input { padding: 12px 14px; }
+    .field-label { font-size: 13px; }
+
+    /* —— 底部 Tab 栏 —— */
+    .mobile-tabbar {
+      display: flex;
+      position: fixed; left: 0; right: 0; bottom: 0;
+      background: var(--bg-card);
+      border-top: 0.5px solid var(--line);
+      padding-bottom: env(safe-area-inset-bottom);
+      z-index: 70;
+      box-shadow: 0 -2px 12px rgba(0,0,0,0.04);
+    }
+    .mobile-tab {
+      flex: 1;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 2px;
+      padding: 8px 0 6px;
+      font-size: 11px;
+      color: var(--ink-3);
+      transition: color 0.15s;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .mobile-tab.active { color: var(--ink); }
+    .mobile-tab-icon {
+      font-size: 22px;
+      line-height: 1;
+      font-family: var(--font-display);
+    }
+    .mobile-tab.active .mobile-tab-icon {
+      transform: scale(1.05);
+    }
+
+    /* —— 移动端的"今天"页面合并视图 —— */
+    .mobile-merged-section-title {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink-2);
+      margin: 14px 0 6px;
+      padding-left: 10px;
+      border-left: 3px solid var(--accent);
+    }
+    .mobile-merged-section-title:first-child { margin-top: 4px; }
+    .day-group { padding: 0 !important; }
+    .day-header { padding: 6px 0 !important; font-size: 12px !important; }
+    .day-date { font-size: 13px !important; font-weight: 600; }
+    .day-rel { font-size: 11px !important; color: var(--ink-3); }
+
+    /* —— "设置"Tab 进入的伪页面 —— */
+    .mobile-settings-page {
+      padding: 8px 4px;
+    }
+    .mobile-settings-item {
+      display: flex; align-items: center;
+      padding: 16px 14px;
+      background: var(--bg-soft);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      font-size: 15px;
+      cursor: pointer;
+      gap: 10px;
+    }
+    .mobile-settings-item-icon { font-size: 18px; }
+    .mobile-settings-item-arrow { margin-left: auto; color: var(--ink-3); }
+
+    /* —— 桌面的折叠侧栏状态在手机端要清除 —— */
+    .sidebar-collapsed .sidebar { display: none !important; }
+  }
+
+  /* ============ 超小屏（< 380px，iPhone SE 等）额外微调 ============ */
+  @media (max-width: 380px) {
+    .main-title { font-size: 22px; }
+    .fab { width: 52px; height: 52px; font-size: 22px; }
+    .mobile-tab { font-size: 10px; }
+    .mobile-tab-icon { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app" id="app">
+
+  <!-- 左侧栏 -->
+  <aside class="sidebar">
+    <div class="sidebar-top">
+      <div class="brand">
+        <span class="brand-name">Notely</span>
+        <span class="brand-tag">v0.2</span>
+      </div>
+      <button class="collapse-btn" onclick="toggleSidebar()" title="折叠侧栏">‹</button>
+    </div>
+
+    <div class="sidebar-content">
+      <!-- 视图导航 -->
+      <div class="nav-group">
+        <div class="nav-label">视图</div>
+        <div class="nav-item active" data-view="today" onclick="setView('today')">
+          <span><span class="nav-item-icon">●</span><span class="nav-item-text">今天</span></span>
+          <span class="count" id="count-today">0</span>
+        </div>
+        <div class="nav-item" data-view="upcoming" onclick="setView('upcoming')">
+          <span><span class="nav-item-icon">○</span><span class="nav-item-text">即将到来</span></span>
+          <span class="count" id="count-upcoming">0</span>
+        </div>
+        <div class="nav-item" data-view="calendar" onclick="setView('calendar')">
+          <span><span class="nav-item-icon">▦</span><span class="nav-item-text">日历</span></span>
+        </div>
+        <div class="nav-item" data-view="all" onclick="setView('all')">
+          <span><span class="nav-item-icon">≡</span><span class="nav-item-text">全部事项</span></span>
+          <span class="count" id="count-all">0</span>
+        </div>
+      </div>
+
+      <!-- 文件夹 -->
+      <div class="nav-group">
+        <div class="nav-label">
+          <span>文件夹</span>
+          <button class="nav-label-add" onclick="createFolder()" title="新建文件夹">+</button>
+        </div>
+        <div id="folder-list"></div>
+      </div>
+
+      <!-- 笔记库（独立视图） -->
+      <div class="nav-group">
+        <div class="nav-label">笔记</div>
+        <div class="nav-item" data-view="notes" onclick="setView('notes')">
+          <span><span class="nav-item-icon">✎</span><span class="nav-item-text">笔记库</span></span>
+          <span class="count" id="count-notes">0</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar-foot">
+      <div class="api-status">
+        <span class="dot" id="api-dot"></span>
+        <span id="api-text">未配置 AI</span>
+      </div>
+      <div class="api-status" id="cloud-status-row" style="display:none;">
+        <span class="dot" id="cloud-dot"></span>
+        <span id="cloud-text">本地模式</span>
+      </div>
+      <button class="settings-btn" onclick="openSettings()"><span>⚙</span> 设置</button>
+    </div>
+  </aside>
+
+  <!-- 主区域 -->
+  <main class="main" id="main">
+    <button class="mobile-menu-btn" onclick="toggleMobileSidebar()" aria-label="菜单">☰</button>
+    <!-- 内容由 JS 动态渲染 -->
+  </main>
+
+  <!-- 移动端侧边栏遮罩 -->
+  <div class="mobile-mask" onclick="toggleMobileSidebar()"></div>
+
+</div>
+
+<!-- 右下角浮动按钮：快速记笔记 -->
+<button class="fab" onclick="openQuickNote()" title="快速记笔记 (N)">✎</button>
+
+<!-- 底部 Tab 栏（仅移动端显示） -->
+<nav class="mobile-tabbar" id="mobile-tabbar">
+  <div class="mobile-tab active" data-tab="today" onclick="switchMobileTab('today')">
+    <div class="mobile-tab-icon">日</div>
+    <div>今天</div>
+  </div>
+  <div class="mobile-tab" data-tab="calendar" onclick="switchMobileTab('calendar')">
+    <div class="mobile-tab-icon">月</div>
+    <div>日历</div>
+  </div>
+  <div class="mobile-tab" data-tab="notes" onclick="switchMobileTab('notes')">
+    <div class="mobile-tab-icon">记</div>
+    <div>笔记</div>
+  </div>
+  <div class="mobile-tab" data-tab="settings" onclick="switchMobileTab('settings')">
+    <div class="mobile-tab-icon">⚙</div>
+    <div>设置</div>
+  </div>
+</nav>
+
+<!-- 快速记笔记弹窗 -->
+<div class="modal-mask hidden" id="quick-note-modal" onclick="if(event.target===this)closeQuickNote()">
+  <div class="modal quick-note-modal">
+    <div class="modal-head">
+      <div class="modal-title">随手一记</div>
+      <button class="icon-btn" onclick="closeQuickNote()">✕</button>
+    </div>
+    <div class="quick-note-body">
+      <input type="text" class="quick-note-title-input" id="quick-note-title-input" 
+        placeholder="标题（可留空，AI 会帮你生成）"
+        onkeydown="if(event.key==='Enter'){event.preventDefault();document.getElementById('quick-note-input').focus();}">
+      <div class="quick-note-divider"></div>
+      <textarea class="quick-note-input" id="quick-note-input" 
+        placeholder="写点什么... 比如：「明天下午3点和老王开会，记得带笔记本」"></textarea>
+    </div>
+    <div class="quick-note-info">
+      <div style="position: relative;">
+        <span>归入：</span>
+        <span class="quick-note-folder-select" id="quick-folder-display" onclick="toggleFolderDropdown(event)">工作 ▾</span>
+      </div>
+      <span>⌘+Enter 保存并解析</span>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-ghost" onclick="closeQuickNote()">取消</button>
+      <button class="btn-primary" onclick="submitQuickNote()">保存并解析</button>
+    </div>
+  </div>
+</div>
+
+<!-- 设置弹窗 -->
+<div class="modal-mask hidden" id="settings-modal" onclick="if(event.target===this)closeSettings()">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-title">设置</div>
+      <button class="icon-btn" onclick="closeSettings()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="field">
+        <label class="field-label">☁️ 云同步（Supabase）</label>
+        <!-- 输入框保留但隐藏，避免破坏依赖它的 JS 代码 -->
+        <input type="hidden" id="sb-url-input">
+        <input type="hidden" id="sb-key-input">
+        <div class="field-hint">已内置云同步配置（自用版）。<a href="#" onclick="exportBackup(event)">⬇ 导出本地备份</a></div>
+        <div id="sb-status" style="margin-top:8px; font-size:12px; color:var(--ink-3);"></div>
+      </div>
+
+      <div class="field">
+        <label class="field-label">AI 提供商</label>
+        <div class="provider-tabs">
+          <div class="provider-tab" id="provider-tab-deepseek" onclick="switchProvider('deepseek')">DeepSeek</div>
+          <div class="provider-tab" id="provider-tab-dify" onclick="switchProvider('dify')">Dify</div>
+        </div>
+      </div>
+
+      <div id="provider-deepseek-fields">
+        <div class="field">
+          <label class="field-label">DeepSeek API Key</label>
+          <input type="password" class="field-input" id="api-key-input" placeholder="sk-...">
+          <div class="field-hint">没有 Key？去 <a href="https://platform.deepseek.com/api_keys" target="_blank">platform.deepseek.com</a> 注册并创建。</div>
+        </div>
+        <div class="field">
+          <label class="field-label">API 地址</label>
+          <input type="text" class="field-input" id="api-url-input" value="https://api.deepseek.com/v1/chat/completions">
+        </div>
+        <div class="field">
+          <label class="field-label">模型</label>
+          <input type="text" class="field-input" id="api-model-input" value="deepseek-chat">
+        </div>
+      </div>
+
+      <div id="provider-dify-fields" style="display:none;">
+        <div class="field">
+          <label class="field-label">Dify 应用 API Key</label>
+          <input type="password" class="field-input" id="dify-key-input" placeholder="app-...">
+          <div class="field-hint">从 Dify 应用「访问 API」页面创建。</div>
+        </div>
+        <div class="field">
+          <label class="field-label">Dify 后端地址</label>
+          <input type="text" class="field-input" id="dify-url-input" placeholder="https://api.dify.ai/v1">
+        </div>
+        <div class="field">
+          <label class="field-label">应用类型</label>
+          <div class="provider-tabs">
+            <div class="provider-tab small" id="dify-type-chat" onclick="switchDifyType('chat')">聊天助手 / Agent</div>
+            <div class="provider-tab small" id="dify-type-workflow" onclick="switchDifyType('workflow')">工作流</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="field" style="margin-top:24px;">
+        <label class="field-label">通知偏好</label>
+        <div class="toggle-row">
+          <div class="toggle-info">
+            <div class="toggle-name">浏览器通知</div>
+            <div class="toggle-desc">事项到期前 30 分钟提醒</div>
+          </div>
+          <div class="toggle" id="toggle-notify" onclick="toggleNotification()"></div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-ghost" onclick="closeSettings()">取消</button>
+      <button class="btn-primary" onclick="saveSettings()">保存</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============ 状态 ============
+// ============ Supabase 配置（可选，用于多端云同步） ============
+// 如需云同步，请在设置界面填入你自己的 Supabase URL 和 anon key
+// 申请地址：https://supabase.com（免费）
+const SUPABASE_URL_DEFAULT = '';
+const SUPABASE_KEY_DEFAULT = '';
+
+const State = {
+  notes: [],
+  items: [],
+  folders: ['工作', '生活', '灵感'],
+  currentView: 'today',
+  currentFolder: 'all',
+  currentNoteId: null,
+  calendarMonth: null,
+  sidebarCollapsed: false,
+  notesOpen: false,
+  quickNoteFolder: '工作',
+  settings: {
+    provider: 'deepseek',
+    apiKey: '',
+    apiUrl: 'https://api.deepseek.com/v1/chat/completions',
+    apiModel: 'deepseek-chat',
+    difyKey: '',
+    difyUrl: 'https://api.dify.ai/v1',
+    difyType: 'chat',
+    notify: false,
+    sbUrl: SUPABASE_URL_DEFAULT,
+    sbKey: SUPABASE_KEY_DEFAULT
+  }
+};
+
+// ============ 云端同步（Supabase）============
+const Cloud = {
+  client: null,
+  enabled: false,
+  syncing: false,
+  lastError: null,
+  
+  init() {
+    const url = State.settings.sbUrl;
+    const key = State.settings.sbKey;
+    if (!url || !key) {
+      this.enabled = false;
+      this.client = null;
+      return false;
+    }
+    try {
+      this.client = window.supabase.createClient(url, key);
+      this.enabled = true;
+      return true;
+    } catch (e) {
+      console.error('Supabase 初始化失败:', e);
+      this.enabled = false;
+      this.lastError = e.message;
+      return false;
+    }
+  },
+  
+  // 从云端拉取全部数据，覆盖本地
+  async pull() {
+    if (!this.enabled) return false;
+    this.syncing = true;
+    this.updateStatus('同步中...');
+    try {
+      const [notesRes, itemsRes, foldersRes] = await Promise.all([
+        this.client.from('notes').select('*').order('created_at', { ascending: false }),
+        this.client.from('items').select('*'),
+        this.client.from('folders').select('*').order('sort_order', { ascending: true })
+      ]);
+      if (notesRes.error) throw notesRes.error;
+      if (itemsRes.error) throw itemsRes.error;
+      if (foldersRes.error) throw foldersRes.error;
+      
+      State.notes = (notesRes.data || []).map(r => ({
+        id: r.id,
+        title: r.title || '',
+        userTitled: r.user_titled || false,
+        content: r.content || '',
+        folder: r.folder || '工作',
+        createdAt: Number(r.created_at),
+        updatedAt: Number(r.updated_at),
+        itemIds: r.item_ids || [],
+        parseStatus: r.parse_status || null
+      }));
+      State.items = (itemsRes.data || []).map(r => ({
+        id: r.id,
+        noteId: r.note_id || null,
+        title: r.title,
+        type: r.type || 'todo',
+        datetime: r.datetime || null,
+        priority: r.priority || 'normal',
+        notes: r.notes || [],
+        done: r.done || false,
+        manual: r.manual || false
+      }));
+      State.folders = (foldersRes.data || []).map(r => r.name);
+      if (State.folders.length === 0) State.folders = ['工作', '生活', '灵感'];
+      
+      this.syncing = false;
+      this.lastError = null;
+      this.updateStatus('已同步');
+      return true;
+    } catch (e) {
+      console.error('云端拉取失败:', e);
+      this.syncing = false;
+      this.lastError = e.message;
+      this.updateStatus('同步失败');
+      return false;
+    }
+  },
+  
+  // 把本地全部数据推到云端（覆盖）
+  async pushAll() {
+    if (!this.enabled) return false;
+    this.syncing = true;
+    this.updateStatus('上传中...');
+    try {
+      // 先清空云端，再插入
+      await this.client.from('items').delete().neq('id', '___never___');
+      await this.client.from('notes').delete().neq('id', '___never___');
+      await this.client.from('folders').delete().neq('name', '___never___');
+      
+      if (State.folders.length > 0) {
+        await this.client.from('folders').insert(
+          State.folders.map((name, i) => ({ name, sort_order: i }))
+        );
+      }
+      if (State.notes.length > 0) {
+        await this.client.from('notes').insert(State.notes.map(this.noteToRow));
+      }
+      if (State.items.length > 0) {
+        await this.client.from('items').insert(State.items.map(this.itemToRow));
+      }
+      this.syncing = false;
+      this.updateStatus('已上传');
+      return true;
+    } catch (e) {
+      console.error('云端上传失败:', e);
+      this.syncing = false;
+      this.lastError = e.message;
+      this.updateStatus('上传失败');
+      return false;
+    }
+  },
+  
+  noteToRow(n) {
+    return {
+      id: n.id,
+      title: n.title || '',
+      user_titled: n.userTitled || false,
+      content: n.content || '',
+      folder: n.folder || '工作',
+      created_at: n.createdAt,
+      updated_at: n.updatedAt,
+      item_ids: n.itemIds || [],
+      parse_status: n.parseStatus || null
+    };
+  },
+  
+  itemToRow(i) {
+    return {
+      id: i.id,
+      note_id: i.noteId || null,
+      title: i.title,
+      type: i.type || 'todo',
+      datetime: i.datetime || null,
+      priority: i.priority || 'normal',
+      notes: i.notes || [],
+      done: i.done || false,
+      manual: i.manual || false,
+      created_at: Date.now()
+    };
+  },
+  
+  // 增量推送：upsert 单条笔记
+  async upsertNote(note) {
+    if (!this.enabled) return;
+    try {
+      await this.client.from('notes').upsert(this.noteToRow(note));
+    } catch (e) { console.error('推送笔记失败:', e); }
+  },
+  
+  async deleteNote(id) {
+    if (!this.enabled) return;
+    try {
+      await this.client.from('notes').delete().eq('id', id);
+    } catch (e) { console.error('删除笔记失败:', e); }
+  },
+  
+  async upsertItem(item) {
+    if (!this.enabled) return;
+    try {
+      await this.client.from('items').upsert(this.itemToRow(item));
+    } catch (e) { console.error('推送事项失败:', e); }
+  },
+  
+  async deleteItem(id) {
+    if (!this.enabled) return;
+    try {
+      await this.client.from('items').delete().eq('id', id);
+    } catch (e) { console.error('删除事项失败:', e); }
+  },
+  
+  updateStatus(text) {
+    const row = document.getElementById('cloud-status-row');
+    const dot = document.getElementById('cloud-dot');
+    const t = document.getElementById('cloud-text');
+    if (!row || !dot || !t) return;
+    if (!this.enabled) {
+      row.style.display = 'none';
+      return;
+    }
+    row.style.display = '';
+    t.textContent = text || (this.lastError ? '同步失败' : '已同步');
+    dot.style.background = this.lastError ? 'var(--rose)' : (this.syncing ? 'var(--amber)' : 'var(--teal)');
+  }
+};
+
+const Storage = {
+  _syncTimer: null,
+  load() {
+    try {
+      const data = localStorage.getItem('zhiji-v2');
+      if (data) {
+        const parsed = JSON.parse(data);
+        State.notes = parsed.notes || [];
+        State.items = parsed.items || [];
+        State.folders = parsed.folders || ['工作', '生活', '灵感'];
+        State.settings = { ...State.settings, ...(parsed.settings || {}) };
+      } else {
+        // 兼容旧版数据
+        const old = localStorage.getItem('zhiji-data');
+        if (old) {
+          const op = JSON.parse(old);
+          State.notes = op.notes || [];
+          State.items = op.items || [];
+          State.settings = { ...State.settings, ...(op.settings || {}) };
+        }
+      }
+    } catch (e) { console.error(e); }
+    // 如果代码里有默认 Supabase 配置则使用，否则保留用户设置
+    if (SUPABASE_URL_DEFAULT) State.settings.sbUrl = SUPABASE_URL_DEFAULT;
+    if (SUPABASE_KEY_DEFAULT) State.settings.sbKey = SUPABASE_KEY_DEFAULT;
+  },
+  save() {
+    try {
+      localStorage.setItem('zhiji-v2', JSON.stringify({
+        notes: State.notes,
+        items: State.items,
+        folders: State.folders,
+        settings: State.settings
+      }));
+    } catch (e) { console.error(e); }
+    // 异步推送到云端（debounce：500ms 内多次保存合并为一次）
+    if (Cloud.enabled) {
+      clearTimeout(this._syncTimer);
+      this._syncTimer = setTimeout(() => Cloud.pushAll(), 500);
+    }
+  }
+};
+
+// ============ 备份导出 ============
+function exportBackup(ev) {
+  if (ev) ev.preventDefault();
+  const blob = new Blob([JSON.stringify({
+    notes: State.notes, items: State.items, folders: State.folders,
+    exportedAt: new Date().toISOString()
+  }, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `zhiji-backup-${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+// ============ 工具函数 ============
+function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+function escapeHtml(s) {
+  if (s == null) return '';
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function formatTime(ts) {
+  const d = new Date(ts);
+  const diff = (Date.now() - d) / 1000;
+  if (diff < 60) return '刚刚';
+  if (diff < 3600) return Math.floor(diff / 60) + ' 分前';
+  if (diff < 86400) return Math.floor(diff / 3600) + ' 小时前';
+  if (diff < 86400 * 2) return '昨天';
+  if (diff < 86400 * 7) return Math.floor(diff / 86400) + ' 天前';
+  return `${d.getMonth() + 1}/${d.getDate()}`;
+}
+function formatDate(ts) {
+  if (!ts) return '';
+  const d = new Date(ts);
+  const w = ['日','一','二','三','四','五','六'][d.getDay()];
+  return `${d.getMonth()+1}月${d.getDate()}日 周${w}`;
+}
+function formatHM(ts) {
+  if (!ts) return '';
+  const d = new Date(ts);
+  return `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+}
+function relativeDay(ts) {
+  if (!ts) return '';
+  const d = new Date(ts); const today = new Date();
+  today.setHours(0,0,0,0); const target = new Date(d); target.setHours(0,0,0,0);
+  const diff = Math.round((target - today) / 86400000);
+  if (diff === 0) return '今天';
+  if (diff === 1) return '明天';
+  if (diff === -1) return '昨天';
+  if (diff > 1 && diff <= 7) return diff + ' 天后';
+  if (diff < -1 && diff >= -7) return Math.abs(diff) + ' 天前';
+  return '';
+}
+function todayDateStr() {
+  const t = new Date();
+  return `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;
+}
+function localDateStr(d) {
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+function toast(msg) {
+  document.querySelectorAll('.toast').forEach(t => t.remove());
+  const t = document.createElement('div');
+  t.className = 'toast'; t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 3000);
+}
+
+// ============ 视图切换 ============
+function setView(view) {
+  State.currentView = view;
+  document.querySelectorAll('.nav-item[data-view]').forEach(el => {
+    el.classList.toggle('active', el.dataset.view === view);
+  });
+  // 文件夹反激活
+  document.querySelectorAll('.folder-item').forEach(el => el.classList.remove('active'));
+  State.currentFolder = 'all';
+  renderMain();
+  closeMobileSidebarIfOpen();
+}
+
+function setFolder(folder) {
+  State.currentFolder = folder;
+  State.currentView = 'folder';
+  document.querySelectorAll('.nav-item[data-view]').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.folder-item').forEach(el => {
+    el.classList.toggle('active', el.dataset.folder === folder);
+  });
+  renderMain();
+  closeMobileSidebarIfOpen();
+}
+
+function toggleSidebar() {
+  State.sidebarCollapsed = !State.sidebarCollapsed;
+  document.getElementById('app').classList.toggle('sidebar-collapsed', State.sidebarCollapsed);
+}
+
+// 移动端侧边栏开关
+function toggleMobileSidebar() {
+  document.getElementById('app').classList.toggle('mobile-sidebar-open');
+}
+
+// 检测是否手机端
+function isMobile() {
+  return window.matchMedia('(max-width: 768px)').matches;
+}
+
+// 手机端：切换视图后自动收起侧边栏
+function closeMobileSidebarIfOpen() {
+  if (isMobile()) {
+    document.getElementById('app').classList.remove('mobile-sidebar-open');
+  }
+}
+
+// ============ 文件夹管理 ============
+function createFolder() {
+  const name = prompt('新文件夹名称：');
+  if (!name || !name.trim()) return;
+  const trimmed = name.trim();
+  if (State.folders.includes(trimmed)) { toast('文件夹已存在'); return; }
+  State.folders.push(trimmed);
+  Storage.save();
+  renderSidebar();
+  toast('已创建文件夹「' + trimmed + '」');
+}
+
+function renameFolder(oldName) {
+  const newName = prompt('重命名文件夹：', oldName);
+  if (!newName || !newName.trim() || newName === oldName) return;
+  const trimmed = newName.trim();
+  if (State.folders.includes(trimmed)) { toast('该名称已存在'); return; }
+  // 更新所有引用
+  State.folders = State.folders.map(f => f === oldName ? trimmed : f);
+  State.notes.forEach(n => { if (n.folder === oldName) n.folder = trimmed; });
+  if (State.currentFolder === oldName) State.currentFolder = trimmed;
+  if (State.quickNoteFolder === oldName) State.quickNoteFolder = trimmed;
+  Storage.save();
+  renderAll();
+}
+
+function deleteFolder(name) {
+  const noteCount = State.notes.filter(n => n.folder === name).length;
+  let msg = `删除文件夹「${name}」？`;
+  if (noteCount > 0) msg += `\n该文件夹下有 ${noteCount} 条笔记，将移动到「工作」。`;
+  if (!confirm(msg)) return;
+  State.notes.forEach(n => { if (n.folder === name) n.folder = '工作'; });
+  State.folders = State.folders.filter(f => f !== name);
+  if (State.currentFolder === name) { State.currentFolder = 'all'; State.currentView = 'today'; }
+  if (State.quickNoteFolder === name) State.quickNoteFolder = State.folders[0] || '工作';
+  Storage.save();
+  renderAll();
+}
+
+function showFolderContextMenu(event, name) {
+  event.preventDefault();
+  closeContextMenu();
+  const menu = document.createElement('div');
+  menu.className = 'context-menu'; menu.id = 'context-menu';
+  menu.innerHTML = `
+    <div class="context-menu-item" onclick="closeContextMenu(); renameFolder('${name.replace(/'/g, "\\'")}');"><span>✎</span> 重命名</div>
+    <div class="context-menu-item danger" onclick="closeContextMenu(); deleteFolder('${name.replace(/'/g, "\\'")}');"><span>🗑</span> 删除</div>
+  `;
+  document.body.appendChild(menu);
+  menu.style.left = event.clientX + 'px'; menu.style.top = event.clientY + 'px';
+  setTimeout(() => document.addEventListener('click', closeContextMenu, { once: true }), 0);
+}
+
+// 文件夹拖拽排序
+let draggingFolderIdx = null;
+function bindFolderDrag() {
+  document.querySelectorAll('.folder-item').forEach(el => {
+    el.addEventListener('dragstart', (e) => {
+      draggingFolderIdx = parseInt(el.dataset.index);
+      el.classList.add('dragging');
+      e.dataTransfer.effectAllowed = 'move';
+      // 必须设置 data 才能在某些浏览器触发 drop
+      e.dataTransfer.setData('text/plain', el.dataset.folder);
+    });
+    el.addEventListener('dragend', () => {
+      el.classList.remove('dragging');
+      document.querySelectorAll('.folder-item').forEach(x => {
+        x.classList.remove('drag-over-top', 'drag-over-bottom');
+      });
+      draggingFolderIdx = null;
+    });
+    el.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      if (draggingFolderIdx === null) return;
+      const targetIdx = parseInt(el.dataset.index);
+      if (targetIdx === draggingFolderIdx) return;
+      const rect = el.getBoundingClientRect();
+      const isTopHalf = (e.clientY - rect.top) < rect.height / 2;
+      el.classList.toggle('drag-over-top', isTopHalf);
+      el.classList.toggle('drag-over-bottom', !isTopHalf);
+    });
+    el.addEventListener('dragleave', () => {
+      el.classList.remove('drag-over-top', 'drag-over-bottom');
+    });
+    el.addEventListener('drop', (e) => {
+      e.preventDefault();
+      if (draggingFolderIdx === null) return;
+      const targetIdx = parseInt(el.dataset.index);
+      if (targetIdx === draggingFolderIdx) return;
+      const rect = el.getBoundingClientRect();
+      const isTopHalf = (e.clientY - rect.top) < rect.height / 2;
+      // 把 draggingFolderIdx 移到 targetIdx 前面或后面
+      const arr = [...State.folders];
+      const [moved] = arr.splice(draggingFolderIdx, 1);
+      let insertAt = targetIdx;
+      if (draggingFolderIdx < targetIdx) insertAt -= 1; // 因为之前移除导致索引前移
+      if (!isTopHalf) insertAt += 1;
+      arr.splice(insertAt, 0, moved);
+      State.folders = arr;
+      Storage.save();
+      renderSidebar();
+    });
+  });
+}
+
+function closeContextMenu() {
+  document.getElementById('context-menu')?.remove();
+}
+
+// ============ 快速记笔记 ============
+function openQuickNote() {
+  document.getElementById('quick-folder-display').textContent = State.quickNoteFolder + ' ▾';
+  document.getElementById('quick-note-input').value = '';
+  document.getElementById('quick-note-title-input').value = '';
+  document.getElementById('quick-note-modal').classList.remove('hidden');
+  setTimeout(() => document.getElementById('quick-note-title-input').focus(), 50);
+}
+
+function closeQuickNote() {
+  document.getElementById('quick-note-modal').classList.add('hidden');
+  closeFolderDropdown();
+}
+
+function toggleFolderDropdown(event) {
+  event.stopPropagation();
+  closeFolderDropdown();
+  const dropdown = document.createElement('div');
+  dropdown.className = 'quick-note-folder-dropdown';
+  dropdown.id = 'folder-dropdown';
+  dropdown.innerHTML = State.folders.map(f => `
+    <div class="quick-note-folder-option" onclick="setQuickNoteFolder('${f.replace(/'/g, "\\'")}')">${escapeHtml(f)}</div>
+  `).join('');
+  document.body.appendChild(dropdown);
+  const rect = event.target.getBoundingClientRect();
+  dropdown.style.left = rect.left + 'px';
+  dropdown.style.top = (rect.bottom + 4) + 'px';
+  setTimeout(() => document.addEventListener('click', closeFolderDropdown, { once: true }), 0);
+}
+
+function closeFolderDropdown() {
+  document.getElementById('folder-dropdown')?.remove();
+}
+
+function setQuickNoteFolder(folder) {
+  State.quickNoteFolder = folder;
+  document.getElementById('quick-folder-display').textContent = folder + ' ▾';
+  closeFolderDropdown();
+}
+
+async function submitQuickNote() {
+  const content = document.getElementById('quick-note-input').value.trim();
+  const userTitle = document.getElementById('quick-note-title-input').value.trim();
+  if (!content) { toast('写点什么吧'); return; }
+  const note = {
+    id: uid(),
+    title: userTitle,  // 用户填了就用用户的，没填就空（AI 会生成）
+    userTitled: !!userTitle,  // 标记是否是用户主动写的标题
+    content: content,
+    folder: State.quickNoteFolder,
+    createdAt: Date.now(),
+    updatedAt: Date.now(),
+    itemIds: []
+  };
+  State.notes.unshift(note);
+  Storage.save();
+  closeQuickNote();
+  toast('已保存，正在解析...');
+  // 没标题才让 AI 生成；事项总是要解析的
+  await autoProcessNote(note.id, !userTitle, true);
+  renderAll();
+}
+
+// ============ AI 解析 ============
+function extractJsonArray(text) {
+  let content = (text || '').trim();
+  content = content.replace(/^```json\s*/i, '').replace(/^```\s*/, '').replace(/\s*```$/, '').trim();
+  try {
+    const parsed = JSON.parse(content);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (e) {
+    const match = content.match(/\[[\s\S]*\]/);
+    if (match) { try { return JSON.parse(match[0]); } catch (e2) { return []; } }
+    return [];
+  }
+}
+
+// 清理 AI 输出里可能泄漏的"思考链"标签
+function cleanThinkTags(text) {
+  if (!text) return '';
+  // 去掉 <think>...</think>（含跨行）
+  let cleaned = text.replace(/<think>[\s\S]*?<\/think>/gi, '');
+  // 去掉残留的 <think> 或 </think>（如果未闭合）
+  cleaned = cleaned.replace(/<\/?think>/gi, '');
+  // 去掉 <thinking>...</thinking>
+  cleaned = cleaned.replace(/<thinking>[\s\S]*?<\/thinking>/gi, '');
+  cleaned = cleaned.replace(/<\/?thinking>/gi, '');
+  return cleaned.trim();
+}
+
+async function generateTitle(content, key) {
+  const prompt = `用 4-10 个汉字给下面的笔记起一个简短的标题。要求：直接返回标题文字，不要引号、不要解释、不要任何思考过程、不要 <think> 标签。\n\n笔记：\n${content.slice(0, 400)}`;
+  if (State.settings.provider === 'dify') {
+    try {
+      const text = await callDifyAPI(prompt, todayDateStr());
+      let t = cleanThinkTags(text);
+      t = t.trim().replace(/^["「『《\s]+|["」』》\s]+$/g, '').slice(0, 20);
+      return t || null;
+    } catch (e) { return null; }
+  }
+  const resp = await fetch(State.settings.apiUrl, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
+    body: JSON.stringify({
+      model: State.settings.apiModel,
+      messages: [{ role: 'user', content: prompt }],
+      temperature: 0.3, max_tokens: 30
+    })
+  });
+  if (!resp.ok) return null;
+  const data = await resp.json();
+  let title = cleanThinkTags(data.choices?.[0]?.message?.content || '');
+  title = title.trim().replace(/^["「『《\s]+|["」』》\s]+$/g, '').slice(0, 20);
+  return title || null;
+}
+
+async function callParseAPI(note, key) {
+  const now = new Date();
+  const todayStr = todayDateStr();
+  const weekday = ['日','一','二','三','四','五','六'][now.getDay()];
+  const userInput = `${note.title ? note.title + '\n' : ''}${note.content}`;
+  
+  if (State.settings.provider === 'dify') {
+    const query = `今天是 ${todayStr} 周${weekday}。\n\n请分析以下笔记并返回 JSON 数组：\n${userInput}`;
+    const text = await callDifyAPI(query, todayStr);
+    return extractJsonArray(cleanThinkTags(text));
+  }
+  
+  const systemPrompt = `你是事项提取助手。从笔记中识别待办、日程、提醒，返回 JSON 数组。
+今天是 ${todayStr} 周${weekday}。
+字段：title(10字内), type("todo"/"event"/"reminder"), datetime(ISO 8601 或 null), priority("high"/"normal"/"low"), notes(字符串数组)
+
+时间默认：今晚=今天19:00 早上=09:00 中午=12:00 下午=15:00 晚上=19:00 下班=18:00
+"今天"、"今晚"、"明天"、"今晚要做X"都是有时间指向的事项，必须识别。
+
+判断原则：宁可多识别一项当待办，也不要漏识别。任何带有时间词或动作意图的句子都应该提取为事项。
+
+只返回 JSON 数组，不要任何其他文字或代码块。完全无事项才返回 []。`;
+  const resp = await fetch(State.settings.apiUrl, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
+    body: JSON.stringify({
+      model: State.settings.apiModel,
+      messages: [{ role: 'system', content: systemPrompt }, { role: 'user', content: '笔记：\n' + userInput }],
+      temperature: 0.1
+    })
+  });
+  if (!resp.ok) throw new Error(`API ${resp.status}`);
+  const data = await resp.json();
+  return extractJsonArray(data.choices?.[0]?.message?.content || '');
+}
+
+async function callDifyAPI(query, today) {
+  if (!State.settings.difyKey) throw new Error('请先配置 Dify API Key');
+  if (!State.settings.difyUrl) throw new Error('请先配置 Dify 后端地址');
+  const baseUrl = State.settings.difyUrl.replace(/\/$/, '');
+  const isWorkflow = State.settings.difyType === 'workflow';
+  const url = baseUrl + (isWorkflow ? '/workflows/run' : '/chat-messages');
+  const body = isWorkflow ? {
+    inputs: { note_content: query, today: today || '' },
+    response_mode: 'streaming', user: 'zhiji-user'
+  } : {
+    inputs: { today: today || '' }, query: query,
+    response_mode: 'streaming', conversation_id: '', user: 'zhiji-user'
+  };
+  const resp = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + State.settings.difyKey },
+    body: JSON.stringify(body)
+  });
+  if (!resp.ok) {
+    const t = await resp.text();
+    throw new Error(`Dify API ${resp.status}: ${t.slice(0, 200)}`);
+  }
+  const reader = resp.body.getReader();
+  const decoder = new TextDecoder('utf-8');
+  let buffer = ''; let fullAnswer = ''; let workflowOutputs = null;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      buffer += decoder.decode(value, { stream: true });
+      let lineEnd;
+      while ((lineEnd = buffer.indexOf('\n')) !== -1) {
+        const line = buffer.slice(0, lineEnd).trim();
+        buffer = buffer.slice(lineEnd + 1);
+        if (!line.startsWith('data:')) continue;
+        const jsonStr = line.slice(5).trim();
+        if (!jsonStr || jsonStr === '[DONE]') continue;
+        try {
+          const event = JSON.parse(jsonStr);
+          if (event.event === 'message' || event.event === 'agent_message') {
+            fullAnswer += event.answer || '';
+          } else if (event.event === 'workflow_finished') {
+            workflowOutputs = event.data?.outputs || null;
+          }
+        } catch (e) { /* skip */ }
+      }
+    }
+  } finally { reader.releaseLock(); }
+  if (isWorkflow) {
+    const outputs = workflowOutputs || {};
+    return outputs.result || outputs.text || outputs.answer || outputs.output || JSON.stringify(outputs);
+  }
+  return fullAnswer;
+}
+
+async function autoProcessNote(noteId, needTitle, needParse, silent = false) {
+  const note = State.notes.find(n => n.id === noteId);
+  if (!note) return;
+  const provider = State.settings.provider || 'deepseek';
+  let key;
+  if (provider === 'dify') {
+    if (!State.settings.difyKey || !State.settings.difyUrl) {
+      toast('请先在设置里配置 Dify');
+      return;
+    }
+    key = State.settings.difyKey;
+  } else {
+    if (!State.settings.apiKey) {
+      toast('请先在设置里配置 AI');
+      return;
+    }
+    const ck = State.settings.apiKey.replace(/[^\x21-\x7e]/g, '');
+    if (!ck) return;
+    key = ck;
+  }
+  try {
+    if (needTitle && (!note.title || !note.title.trim())) {
+      const t = await generateTitle(note.content, key);
+      if (t) {
+        note.title = t;
+        note.updatedAt = Date.now();
+        Storage.save();
+      }
+    }
+    if (needParse) {
+      const items = await callParseAPI(note, key);
+      if (items && items.length > 0) {
+        const newItems = items.map(i => ({ ...i, id: uid(), noteId, done: false }));
+        newItems.forEach(item => {
+          State.items.push(item);
+          note.itemIds.push(item.id);
+        });
+        note.parseStatus = 'parsed';  // 解析成功
+        Storage.save();
+        if (!silent) toast(`已整理 ${newItems.length} 个事项`);
+        scheduleNotifications();
+      } else {
+        note.parseStatus = 'empty';  // 解析了但 AI 觉得没事项
+        Storage.save();
+        if (!silent) toast('AI 没识别到事项，你可以手动添加');
+      }
+    }
+  } catch (e) {
+    console.error(e);
+    let msg = e.message || String(e);
+    if (msg.includes('401') || msg.includes('Unauthorized')) msg = 'API Key 无效';
+    else if (msg.includes('Failed to fetch')) msg = '网络错误或跨域问题';
+    else if (msg.includes('400') && msg.includes('blocking')) msg = 'Dify Agent 配置问题，请重新下载最新版';
+    note.parseStatus = 'failed';
+    Storage.save();
+    if (!silent) toast('解析失败：' + msg);
+  }
+}
+
+// ============ 渲染 ============
+function renderAll() {
+  renderSidebar();
+  renderMain();
+}
+
+function renderSidebar() {
+  // 计数
+  const today = new Date(); today.setHours(0,0,0,0);
+  const tomorrow = new Date(today); tomorrow.setDate(tomorrow.getDate() + 1);
+  const todayCount = State.items.filter(i => {
+    if (i.done) return false;
+    if (!i.datetime) return false;
+    const d = new Date(i.datetime);
+    return d >= today && d < tomorrow;
+  }).length;
+  const upcomingCount = State.items.filter(i => {
+    if (i.done) return false;
+    if (!i.datetime) return false;
+    return new Date(i.datetime) >= tomorrow;
+  }).length;
+  const allCount = State.items.filter(i => !i.done).length;
+  document.getElementById('count-today').textContent = todayCount;
+  document.getElementById('count-upcoming').textContent = upcomingCount;
+  document.getElementById('count-all').textContent = allCount;
+  document.getElementById('count-notes').textContent = State.notes.length;
+
+  // 文件夹列表
+  const folderList = document.getElementById('folder-list');
+  folderList.innerHTML = State.folders.map((f, idx) => {
+    const count = State.notes.filter(n => n.folder === f).length;
+    return `
+      <div class="nav-item folder-item ${State.currentFolder === f ? 'active' : ''}" 
+        data-folder="${escapeHtml(f)}" 
+        data-index="${idx}"
+        draggable="true"
+        onclick="setFolder('${f.replace(/'/g, "\\'")}')"
+        oncontextmenu="showFolderContextMenu(event, '${f.replace(/'/g, "\\'")}'); return false;">
+        <span><span class="nav-item-icon">◇</span><span class="nav-item-text">${escapeHtml(f)}</span></span>
+        <span class="count">${count}</span>
+        <span class="folder-actions">
+          <button class="folder-act-btn" onclick="event.stopPropagation(); renameFolder('${f.replace(/'/g, "\\'")}')" title="重命名">✎</button>
+          <button class="folder-act-btn danger" onclick="event.stopPropagation(); deleteFolder('${f.replace(/'/g, "\\'")}')" title="删除">🗑</button>
+        </span>
+      </div>
+    `;
+  }).join('');
+  bindFolderDrag();
+
+  // API 状态
+  const dot = document.getElementById('api-dot');
+  const text = document.getElementById('api-text');
+  const provider = State.settings.provider || 'deepseek';
+  const connected = provider === 'dify' 
+    ? (State.settings.difyKey && State.settings.difyUrl)
+    : !!State.settings.apiKey;
+  if (connected) {
+    dot.className = 'dot online';
+    text.textContent = provider === 'dify' ? 'Dify 已连接' : 'DeepSeek 已连接';
+  } else {
+    dot.className = 'dot offline';
+    text.textContent = '未配置 AI';
+  }
+}
+
+// ============ 移动端工具 ============
+function isMobile() {
+  return window.matchMedia('(max-width: 768px)').matches;
+}
+
+function switchMobileTab(tab) {
+  // 在手机端用 Tab 切换视图
+  if (tab === 'today') State.currentView = 'today';
+  else if (tab === 'calendar') State.currentView = 'calendar';
+  else if (tab === 'notes') State.currentView = 'notes';
+  else if (tab === 'settings') {
+    openSettings();
+    return; // 不切视图，只弹设置
+  }
+  renderAll();
+  // 滚到顶
+  const main = document.getElementById('main');
+  if (main) main.scrollTop = 0;
+}
+
+function syncMobileTab() {
+  // 根据当前 view 高亮对应 Tab
+  const tabs = document.querySelectorAll('.mobile-tab');
+  if (!tabs.length) return;
+  const view = State.currentView;
+  let activeTab = 'today';
+  if (view === 'calendar') activeTab = 'calendar';
+  else if (view === 'notes' || view === 'all' || view === 'folder') activeTab = 'notes';
+  // today / upcoming 都映射到"今天"Tab
+  tabs.forEach(t => t.classList.toggle('active', t.dataset.tab === activeTab));
+}
+
+function renderMain() {
+  const main = document.getElementById('main');
+  const view = State.currentView;
+  
+  // 移动端：「今天」视图改为合并视图（今天 + 即将到来）
+  if (isMobile() && view === 'today') {
+    renderMobileMergedView(main);
+  } else if (view === 'today') renderTodayView(main);
+  else if (view === 'upcoming') renderUpcomingView(main);
+  else if (view === 'calendar') renderCalendarView(main);
+  else if (view === 'all') renderAllView(main);
+  else if (view === 'notes') renderNotesView(main);
+  else if (view === 'folder') renderFolderView(main);
+  
+  syncMobileTab();
+}
+
+// ============ 移动端的「今天 + 即将到来」合并视图 ============
+function renderMobileMergedView(main) {
+  const now = new Date();
+  const today = new Date(); today.setHours(0,0,0,0);
+  const tomorrow = new Date(today); tomorrow.setDate(tomorrow.getDate() + 1);
+  
+  // 今天
+  const todayStr = todayDateStr();
+  const todayItems = State.items.filter(i => {
+    if (!i.datetime) return false;
+    const d = new Date(i.datetime);
+    return localDateStr(d) === todayStr;
+  }).sort((a, b) => {
+    if (a.done !== b.done) return a.done ? 1 : -1;
+    return new Date(a.datetime) - new Date(b.datetime);
+  });
+
+  // 即将到来（明天起，未完成，未来 14 天）
+  const horizonEnd = new Date(today); horizonEnd.setDate(horizonEnd.getDate() + 15);
+  const upcomingItems = State.items.filter(i => {
+    if (!i.datetime || i.done) return false;
+    const d = new Date(i.datetime);
+    return localDateStr(d) > todayStr && d < horizonEnd;
+  }).sort((a, b) => new Date(a.datetime) - new Date(b.datetime));
+
+  // 按日期分组即将到来
+  const upcomingByDay = {};
+  upcomingItems.forEach(item => {
+    const d = new Date(item.datetime);
+    const key = localDateStr(d);
+    if (!upcomingByDay[key]) upcomingByDay[key] = [];
+    upcomingByDay[key].push(item);
+  });
+  
+  const undatedActive = State.items.filter(i => !i.datetime && !i.done);
+  
+  const isEmpty = todayItems.length === 0 && upcomingItems.length === 0 && undatedActive.length === 0;
+  
+  main.innerHTML = `
+    <div class="main-header">
+      <div class="main-title-row">
+        <h1 class="main-title">日程</h1>
+        <div class="main-date">${formatDate(now)}</div>
+      </div>
+      <div class="main-subtitle">${isEmpty ? '暂无安排' : `今天 ${todayItems.length} 项 · 后续 ${upcomingItems.length} 项`}</div>
+    </div>
+    ${renderQuickInput()}
+    <div class="main-body">
+      ${isEmpty ? `
+        <div class="empty-state">
+          <div class="empty-icon">◇</div>
+          <div class="empty-text">还没有日程</div>
+          <div class="empty-hint">点右下角 ✎ 记一条</div>
+        </div>
+      ` : `
+        ${todayItems.length > 0 ? `
+          <div class="mobile-merged-section-title">今天</div>
+          <div class="day-group">${todayItems.map(renderSchedItem).join('')}</div>
+        ` : ''}
+        ${Object.keys(upcomingByDay).length > 0 ? `
+          <div class="mobile-merged-section-title">即将到来</div>
+          ${Object.keys(upcomingByDay).sort().map(dateKey => {
+            const items = upcomingByDay[dateKey];
+            const d = new Date(dateKey + 'T00:00:00');
+            return `
+              <div class="day-group">
+                <div class="day-header">
+                  <div class="day-date">${formatDate(d)}</div>
+                  <div class="day-rel">${relativeDay(d)}</div>
+                </div>
+                ${items.map(renderSchedItem).join('')}
+              </div>
+            `;
+          }).join('')}
+        ` : ''}
+        ${undatedActive.length > 0 ? `
+          <div class="mobile-merged-section-title">未指定时间</div>
+          <div class="day-group">${undatedActive.map(renderSchedItem).join('')}</div>
+        ` : ''}
+      `}
+    </div>
+  `;
+  bindQuickInput();
+}
+
+function renderTodayView(main) {
+  const now = new Date();
+  const today = new Date(); today.setHours(0,0,0,0);
+  const tomorrow = new Date(today); tomorrow.setDate(tomorrow.getDate() + 1);
+  
+  const todayStr = todayDateStr();
+  const todayItems = State.items.filter(i => {
+    if (!i.datetime) return false;
+    const d = new Date(i.datetime);
+    return localDateStr(d) === todayStr;
+  }).sort((a, b) => {
+    if (a.done !== b.done) return a.done ? 1 : -1;
+    return new Date(a.datetime) - new Date(b.datetime);
+  });
+
+  const undatedActive = State.items.filter(i => !i.datetime && !i.done);
+  const todayDone = todayItems.filter(i => i.done).length;
+
+  main.innerHTML = `
+    <div class="main-header">
+      <div class="main-title-row">
+        <h1 class="main-title">今天</h1>
+        <div class="main-date">${formatDate(now)}</div>
+      </div>
+      <div class="main-subtitle">${todayItems.length === 0 ? '今天还没有安排' : `共 ${todayItems.length} 项 · 已完成 ${todayDone}`}</div>
+    </div>
+    ${renderQuickInput()}
+    <div class="main-body">
+      ${todayItems.length === 0 && undatedActive.length === 0 ? `
+        <div class="empty-state">
+          <div class="empty-icon">◇</div>
+          <div class="empty-text">今天还没有事项</div>
+          <div class="empty-hint">按 N 快速记一条，或点右下角 ✎</div>
+        </div>
+      ` : `
+        ${todayItems.length > 0 ? `
+          <div class="day-group">
+            ${todayItems.map(renderSchedItem).join('')}
+          </div>
+        ` : ''}
+        ${undatedActive.length > 0 ? `
+          <div class="day-group">
+            <div class="day-header">
+              <div class="day-date" style="color:var(--ink-3);">未指定时间</div>
+              <div class="day-rel">${undatedActive.length} 项</div>
+            </div>
+            ${undatedActive.map(renderSchedItem).join('')}
+          </div>
+        ` : ''}
+      `}
+    </div>
+  `;
+  bindQuickInput();
+}
+
+function renderUpcomingView(main) {
+  const today = new Date(); today.setHours(0,0,0,0);
+  const todayStr = todayDateStr();
+  const items = State.items.filter(i => {
+    if (!i.datetime) return false;
+    return localDateStr(new Date(i.datetime)) > todayStr;
+  }).sort((a,b) => new Date(a.datetime) - new Date(b.datetime));
+
+  const groups = {};
+  items.forEach(item => {
+    const d = new Date(item.datetime);
+    const key = `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+    if (!groups[key]) groups[key] = { date: d, items: [] };
+    groups[key].items.push(item);
+  });
+
+  main.innerHTML = `
+    <div class="main-header">
+      <div class="main-title-row">
+        <h1 class="main-title">即将到来</h1>
+        <div class="main-date">${items.length} 项</div>
+      </div>
+      <div class="main-subtitle">按时间顺序排列</div>
+    </div>
+    ${renderQuickInput()}
+    <div class="main-body">
+      ${Object.keys(groups).length === 0 ? `
+        <div class="empty-state">
+          <div class="empty-icon">◇</div>
+          <div class="empty-text">最近没有事项</div>
+        </div>
+      ` : Object.values(groups).map(g => `
+        <div class="day-group">
+          <div class="day-header">
+            <div class="day-date">${formatDate(g.date)}</div>
+            <div class="day-rel">${relativeDay(g.date)}</div>
+          </div>
+          ${g.items.map(renderSchedItem).join('')}
+        </div>
+      `).join('')}
+    </div>
+  `;
+  bindQuickInput();
+}
+
+function renderAllView(main) {
+  const items = [...State.items].sort((a, b) => {
+    if (a.done !== b.done) return a.done ? 1 : -1;
+    if (a.datetime && b.datetime) return new Date(a.datetime) - new Date(b.datetime);
+    return a.datetime ? -1 : 1;
+  });
+  
+  const groups = {};
+  const undated = [];
+  items.forEach(item => {
+    if (!item.datetime) { undated.push(item); return; }
+    const d = new Date(item.datetime);
+    const key = `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+    if (!groups[key]) groups[key] = { date: d, items: [] };
+    groups[key].items.push(item);
+  });
+
+  const total = items.length;
+  const done = items.filter(i => i.done).length;
+  const high = items.filter(i => i.priority === 'high' && !i.done).length;
+
+  main.innerHTML = `
+    <div class="main-header">
+      <div class="main-title-row">
+        <h1 class="main-title">全部事项</h1>
+      </div>
+      <div class="main-subtitle">所有笔记中识别出的事项</div>
+    </div>
+    ${renderQuickInput()}
+    <div class="main-body">
+      <div class="stats">
+        <div class="stat"><div class="stat-num">${total}</div><div class="stat-label">总计</div></div>
+        <div class="stat"><div class="stat-num" style="color:var(--rose);">${high}</div><div class="stat-label">高优先级</div></div>
+        <div class="stat"><div class="stat-num" style="color:var(--teal);">${done}</div><div class="stat-label">已完成</div></div>
+        <div class="stat"><div class="stat-num">${undated.length}</div><div class="stat-label">未定时</div></div>
+      </div>
+      ${total === 0 ? `
+        <div class="empty-state">
+          <div class="empty-icon">◇</div>
+          <div class="empty-text">还没有事项</div>
+        </div>
+      ` : `
+        ${Object.values(groups).map(g => `
+          <div class="day-group">
+            <div class="day-header">
+              <div class="day-date">${formatDate(g.date)}</div>
+              <div class="day-rel">${relativeDay(g.date)}</div>
+            </div>
+            ${g.items.map(renderSchedItem).join('')}
+          </div>
+        `).join('')}
+        ${undated.length > 0 ? `
+          <div class="day-group">
+            <div class="day-header">
+              <div class="day-date" style="color:var(--ink-3);">未指定时间</div>
+              <div class="day-rel">${undated.length} 项</div>
+            </div>
+            ${undated.map(renderSchedItem).join('')}
+          </div>
+        ` : ''}
+      `}
+    </div>
+  `;
+  bindQuickInput();
+}
+
+function renderFolderView(main) {
+  const folder = State.currentFolder;
+  const notes = State.notes.filter(n => n.folder === folder);
+  const noteIds = new Set(notes.map(n => n.id));
+  const items = State.items.filter(i => noteIds.has(i.noteId))
+    .sort((a,b) => {
+      if (a.done !== b.done) return a.done ? 1 : -1;
+      if (a.datetime && b.datetime) return new Date(a.datetime) - new Date(b.datetime);
+      return a.datetime ? -1 : 1;
+    });
+
+  main.innerHTML = `
+    <div class="main-header">
+      <div class="main-title-row">
+        <h1 class="main-title">${escapeHtml(folder)}</h1>
+        <div class="main-date">${notes.length} 笔记 · ${items.length} 事项</div>
+      </div>
+      <div class="main-subtitle">文件夹下的所有事项</div>
+    </div>
+    ${renderQuickInput()}
+    <div class="main-body">
+      ${items.length === 0 ? `
+        <div class="empty-state">
+          <div class="empty-icon">◇</div>
+          <div class="empty-text">这个文件夹下还没有事项</div>
+        </div>
+      ` : `
+        <div class="day-group">
+          ${items.map(renderSchedItem).join('')}
+        </div>
+      `}
+    </div>
+  `;
+  bindQuickInput();
+}
+
+function renderNotesView(main) {
+  const notes = [...State.notes].sort((a, b) => b.updatedAt - a.updatedAt);
+  const titled = notes.filter(n => n.userTitled || (n.title && !n.itemIds.length)).length;
+  
+  main.innerHTML = `
+    <div class="main-header">
+      <div class="main-title-row">
+        <h1 class="main-title">笔记库</h1>
+        <div class="main-date">${notes.length} 条 · ${titled} 条带标题</div>
+      </div>
+      <div class="main-subtitle">所有写过的内容</div>
+    </div>
+    <div class="notes-toolbar">
+      <input type="text" class="notes-search" id="notes-search-input" 
+        placeholder="搜索笔记内容..."
+        oninput="filterNotes(this.value)">
+    </div>
+    <div class="main-body">
+      ${notes.length === 0 ? `
+        <div class="empty-state">
+          <div class="empty-icon">◇</div>
+          <div class="empty-text">还没有笔记</div>
+          <div class="empty-hint">按 N 快速记一条，或点右下角 ✎</div>
+        </div>
+      ` : `
+        <div class="notes-grid" id="notes-grid">
+          ${notes.map(renderNoteCard).join('')}
+        </div>
+      `}
+    </div>
+  `;
+}
+
+function renderNoteCard(n) {
+  const itemCount = State.items.filter(i => i.noteId === n.id).length;
+  const preview = (n.content || '').slice(0, 200) || '空笔记';
+  const title = n.title || '无标题';
+  const isTitled = !!n.userTitled;
+  // 解析状态标签
+  let statusTag = '';
+  if (n.parseStatus === 'empty' && itemCount === 0) {
+    statusTag = '<span class="note-card-tag empty">⚠ 没识别到事项</span>';
+  } else if (n.parseStatus === 'failed' && itemCount === 0) {
+    statusTag = '<span class="note-card-tag failed">解析失败</span>';
+  }
+  return `
+    <div class="note-card ${isTitled ? 'titled' : ''}" 
+      onclick="openNoteEdit('${n.id}')"
+      oncontextmenu="showNoteContextMenu(event, '${n.id}'); return false;"
+      data-title="${escapeHtml(title)}"
+      data-content="${escapeHtml(n.content || '')}">
+      <div class="note-card-head">
+        <div class="note-card-title">${escapeHtml(title)}</div>
+        <div class="note-card-time">${formatTime(n.updatedAt)}</div>
+      </div>
+      <div class="note-card-preview">${escapeHtml(preview)}</div>
+      <div class="note-card-foot">
+        <div class="note-card-folder">◇ ${escapeHtml(n.folder)}</div>
+        <div class="note-card-tags">
+          ${isTitled ? '<span class="note-card-tag titled">想法</span>' : ''}
+          ${itemCount > 0 ? `<span class="note-card-tag ai">✦ ${itemCount}</span>` : ''}
+          ${statusTag}
+        </div>
+      </div>
+      <button class="note-card-del" onclick="event.stopPropagation(); deleteNote('${n.id}')" title="删除">🗑</button>
+    </div>
+  `;
+}
+
+function filterNotes(keyword) {
+  const grid = document.getElementById('notes-grid');
+  if (!grid) return;
+  const kw = keyword.trim().toLowerCase();
+  grid.querySelectorAll('.note-card').forEach(card => {
+    if (!kw) { card.style.display = ''; return; }
+    const title = (card.dataset.title || '').toLowerCase();
+    const content = (card.dataset.content || '').toLowerCase();
+    card.style.display = (title.includes(kw) || content.includes(kw)) ? '' : 'none';
+  });
+}
+
+function showNoteContextMenu(event, noteId) {
+  event.preventDefault();
+  closeContextMenu();
+  const menu = document.createElement('div');
+  menu.className = 'context-menu'; menu.id = 'context-menu';
+  menu.innerHTML = `
+    <div class="context-menu-item" onclick="closeContextMenu(); openNoteEdit('${noteId}')"><span>↗</span> 打开编辑</div>
+    <div class="context-menu-item danger" onclick="closeContextMenu(); deleteNote('${noteId}')"><span>🗑</span> 删除</div>
+  `;
+  document.body.appendChild(menu);
+  menu.style.left = event.clientX + 'px'; menu.style.top = event.clientY + 'px';
+  setTimeout(() => document.addEventListener('click', closeContextMenu, { once: true }), 0);
+}
+
+function renderCalendarView(main) {
+  if (!State.calendarMonth) {
+    const t = new Date();
+    State.calendarMonth = { year: t.getFullYear(), month: t.getMonth() };
+  }
+  const { year, month } = State.calendarMonth;
+  const firstDay = new Date(year, month, 1);
+  const lastDay = new Date(year, month + 1, 0);
+  const daysInMonth = lastDay.getDate();
+  const firstWeekday = (firstDay.getDay() + 6) % 7;
+  const prevMonthDays = new Date(year, month, 0).getDate();
+  const today = new Date(); today.setHours(0,0,0,0);
+
+  const itemsByDate = {};
+  State.items.forEach(item => {
+    if (!item.datetime) return;
+    const d = new Date(item.datetime);
+    const key = `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+    if (!itemsByDate[key]) itemsByDate[key] = [];
+    itemsByDate[key].push(item);
+  });
+  Object.values(itemsByDate).forEach(arr => arr.sort((a,b) => new Date(a.datetime) - new Date(b.datetime)));
+
+  const cells = [];
+  for (let i = firstWeekday - 1; i >= 0; i--) {
+    cells.push({ date: new Date(year, month - 1, prevMonthDays - i), otherMonth: true });
+  }
+  for (let d = 1; d <= daysInMonth; d++) {
+    cells.push({ date: new Date(year, month, d), otherMonth: false });
+  }
+  while (cells.length < 42) {
+    const last = cells[cells.length - 1].date;
+    const next = new Date(last.getFullYear(), last.getMonth(), last.getDate() + 1);
+    cells.push({ date: next, otherMonth: next.getMonth() !== month });
+  }
+
+  main.innerHTML = `
+    <div class="main-header">
+      <div class="main-title-row">
+        <h1 class="main-title">日历</h1>
+        <div class="main-date">${year} 年 ${month + 1} 月</div>
+      </div>
+      <div class="main-subtitle">点击任意一天查看详情</div>
+    </div>
+    ${renderQuickInput()}
+    <div class="main-body">
+      <div class="cal-wrap">
+        <div class="cal-head">
+          <div class="cal-month-title">${year} 年 ${month + 1} 月</div>
+          <div class="cal-nav">
+            <button onclick="calNav(-1)">‹</button>
+            <button class="cal-today-btn" onclick="calToToday()">今天</button>
+            <button onclick="calNav(1)">›</button>
+          </div>
+        </div>
+        <div class="cal-weekday-row">
+          <div class="cal-weekday">一</div><div class="cal-weekday">二</div><div class="cal-weekday">三</div>
+          <div class="cal-weekday">四</div><div class="cal-weekday">五</div>
+          <div class="cal-weekday weekend">六</div><div class="cal-weekday weekend">日</div>
+        </div>
+        <div class="cal-grid">
+          ${cells.map(cell => {
+            const d = cell.date;
+            const key = `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+            const dayItems = itemsByDate[key] || [];
+            const isToday = d.getTime() === today.getTime();
+            const visible = dayItems.slice(0, 3);
+            const more = dayItems.length - visible.length;
+            return `
+              <div class="cal-cell ${cell.otherMonth ? 'other-month' : ''} ${isToday ? 'today' : ''}"
+                onclick="openDayDetail(${d.getFullYear()}, ${d.getMonth()}, ${d.getDate()})">
+                <span class="cal-day-num">${d.getDate()}</span>
+                <div class="cal-events">
+                  ${visible.map(it => `
+                    <div class="cal-event ${it.priority === 'high' ? 'high' : it.type === 'event' ? 'event' : ''} ${it.done ? 'done' : ''}" title="${escapeHtml(it.title)}">
+                      ${formatHM(it.datetime)} ${escapeHtml(it.title)}
+                    </div>
+                  `).join('')}
+                  ${more > 0 ? `<div class="cal-event-more">+${more} 项</div>` : ''}
+                  ${dayItems.slice(0, 5).map(it => `
+                    <span class="cal-mobile-dot ${it.priority === 'high' ? 'high' : it.type === 'event' ? 'event' : ''} ${it.done ? 'done' : ''}"></span>
+                  `).join('')}
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    </div>
+  `;
+  bindQuickInput();
+}
+
+function renderSchedItem(item) {
+  const cls = item.priority === 'high' ? 'high' : item.type === 'event' ? 'event' : '';
+  const time = item.datetime ? formatHM(item.datetime) : '';
+  const dateStr = item.datetime ? formatDate(item.datetime) : '';
+  
+  // 移动端的紧凑元信息：时间 · 优先级 · 类型
+  const metaParts = [];
+  if (time) metaParts.push(time);
+  if (item.priority === 'high') metaParts.push('高优先级');
+  if (item.type === 'event') metaParts.push('日程');
+  else if (item.type === 'reminder') metaParts.push('提醒');
+  const mobileMeta = metaParts.join(' · ');
+  
+  // 是否能跳转笔记
+  const hasNote = !!item.noteId;
+  const clickable = hasNote ? `onclick="openNoteByItem('${item.id}')" style="cursor:pointer"` : '';
+  
+  return `
+    <div class="sched-item" ${clickable} oncontextmenu="showItemContextMenu(event, '${item.id}'); return false;">
+      <div class="sched-time">${time || '—'}</div>
+      <div class="sched-content ${cls} ${item.done ? 'done' : ''}">
+        <div class="sched-name ${item.done ? 'done' : ''}">
+          <span>${escapeHtml(item.title)}</span>
+          ${item.priority === 'high' ? '<span class="item-badge high">高</span>' : ''}
+          ${item.type === 'event' ? '<span class="item-badge event">日程</span>' : ''}
+          ${(item.notes || []).map(n => `<span class="item-badge warn">${escapeHtml(n)}</span>`).join('')}
+          <div class="sched-actions" onclick="event.stopPropagation()">
+            <button class="icon-btn" onclick="event.stopPropagation(); toggleItemDone('${item.id}')" title="${item.done ? '取消完成' : '完成'}">${item.done ? '↶' : '✓'}</button>
+            <button class="icon-btn danger" onclick="event.stopPropagation(); deleteItem('${item.id}')" title="删除">🗑</button>
+          </div>
+        </div>
+        ${item.datetime ? `<div class="sched-detail"><span class="sched-meta-mobile">${mobileMeta}</span><span class="sched-meta-desktop">${dateStr}</span></div>` : ''}
+      </div>
+    </div>
+  `;
+}
+
+// 通过事项 ID 跳到对应的笔记
+function openNoteByItem(itemId) {
+  const item = State.items.find(i => i.id === itemId);
+  if (!item) return;
+  if (!item.noteId) {
+    toast('这是手动添加的事项，没有关联笔记');
+    return;
+  }
+  const note = State.notes.find(n => n.id === item.noteId);
+  if (!note) {
+    toast('找不到对应笔记（可能已删除）');
+    return;
+  }
+  openNoteEdit(item.noteId);
+}
+
+function renderQuickInput() {
+  return `
+    <div class="quick-input-wrap" id="quick-input-wrap">
+      <span class="quick-input-icon">✎</span>
+      <input type="text" class="quick-input" id="top-quick-input" 
+        placeholder="随手记一条... 比如：「明天9点开晨会」" 
+        onkeydown="if(event.key==='Enter')submitTopQuick()">
+      <span class="quick-input-hint">Enter</span>
+      <button class="quick-input-submit" onclick="submitTopQuick()">解析</button>
+    </div>
+  `;
+}
+
+function bindQuickInput() {
+  const input = document.getElementById('top-quick-input');
+  if (!input) return;
+  input.addEventListener('input', () => {
+    document.getElementById('quick-input-wrap').classList.toggle('has-content', input.value.trim().length > 0);
+  });
+}
+
+async function submitTopQuick() {
+  const input = document.getElementById('top-quick-input');
+  if (!input) return;
+  const content = input.value.trim();
+  if (!content) return;
+  const note = {
+    id: uid(), title: '', content: content,
+    folder: State.quickNoteFolder,
+    createdAt: Date.now(), updatedAt: Date.now(), itemIds: []
+  };
+  State.notes.unshift(note);
+  Storage.save();
+  input.value = '';
+  document.getElementById('quick-input-wrap')?.classList.remove('has-content');
+  toast('正在解析...');
+  await autoProcessNote(note.id, true, true);
+  renderAll();
+}
+
+// ============ 事项操作 ============
+function toggleItemDone(itemId) {
+  const item = State.items.find(i => i.id === itemId);
+  if (item) {
+    const main = document.getElementById('main');
+    const scrollTop = main ? main.scrollTop : 0;
+    item.done = !item.done;
+    Storage.save();
+    renderAll();
+    if (main) requestAnimationFrame(() => { main.scrollTop = scrollTop; });
+  }
+}
+
+function deleteItem(itemId, skipConfirm) {
+  const item = State.items.find(i => i.id === itemId);
+  if (!item) return;
+  if (!skipConfirm && !confirm(`删除事项「${item.title}」？`)) return;
+  const main = document.getElementById('main');
+  const scrollTop = main ? main.scrollTop : 0;
+  const note = State.notes.find(n => n.id === item.noteId);
+  if (note && note.itemIds) note.itemIds = note.itemIds.filter(id => id !== itemId);
+  State.items = State.items.filter(i => i.id !== itemId);
+  Storage.save();
+  renderAll();
+  if (main) requestAnimationFrame(() => { main.scrollTop = scrollTop; });
+  document.querySelectorAll('.modal-mask').forEach(m => {
+    if (m.querySelector('.day-detail')) m.remove();
+  });
+  toast('已删除');
+}
+
+function showItemContextMenu(event, itemId) {
+  event.preventDefault();
+  closeContextMenu();
+  const item = State.items.find(i => i.id === itemId);
+  if (!item) return;
+  const menu = document.createElement('div');
+  menu.className = 'context-menu'; menu.id = 'context-menu';
+  menu.innerHTML = `
+    <div class="context-menu-item" onclick="closeContextMenu(); toggleItemDone('${itemId}')">
+      <span>${item.done ? '↶' : '✓'}</span> ${item.done ? '取消完成' : '标记完成'}
+    </div>
+    <div class="context-menu-item danger" onclick="closeContextMenu(); deleteItem('${itemId}')">
+      <span>🗑</span> 删除
+    </div>
+  `;
+  document.body.appendChild(menu);
+  menu.style.left = event.clientX + 'px'; menu.style.top = event.clientY + 'px';
+  setTimeout(() => document.addEventListener('click', closeContextMenu, { once: true }), 0);
+}
+
+// ============ 笔记操作 ============
+function deleteNote(id, skipConfirm) {
+  if (!skipConfirm && !confirm('删除这条笔记？相关事项也会被删除。')) return;
+  const note = State.notes.find(n => n.id === id);
+  if (note) State.items = State.items.filter(i => !note.itemIds.includes(i.id));
+  State.notes = State.notes.filter(n => n.id !== id);
+  Storage.save();
+  renderAll();
+  toast('已删除');
+}
+
+function openNoteEdit(id) {
+  State.currentNoteId = id;
+  const note = State.notes.find(n => n.id === id);
+  if (!note) return;
+  const items = State.items.filter(i => i.noteId === id);
+  const mask = document.createElement('div');
+  mask.className = 'modal-mask';
+  mask.onclick = (e) => { if (e.target === mask) { mask.remove(); renderAll(); } };
+  
+  // AI 没识别到事项的提示
+  let noItemsAlert = '';
+  if (note.parseStatus === 'empty' && items.length === 0) {
+    noItemsAlert = `
+      <div class="no-items-alert">
+        <div class="no-items-alert-icon">⚠</div>
+        <div class="no-items-alert-body">
+          <div class="no-items-alert-title">AI 没识别到事项</div>
+          <div class="no-items-alert-desc">可能因为表达不够明确。你可以：</div>
+        </div>
+        <div class="no-items-alert-actions">
+          <button class="btn-ghost" style="font-size:11px; padding:6px 10px;" onclick="reparseFromModal('${id}')">重新解析</button>
+          <button class="btn-primary" style="font-size:11px; padding:6px 10px;" onclick="openAddItemForm('${id}')">手动添加</button>
+        </div>
+      </div>
+    `;
+  } else if (note.parseStatus === 'failed' && items.length === 0) {
+    noItemsAlert = `
+      <div class="no-items-alert" style="background: var(--rose-soft); border-color: rgba(159,18,57,0.15);">
+        <div class="no-items-alert-icon" style="color: var(--rose);">⚠</div>
+        <div class="no-items-alert-body">
+          <div class="no-items-alert-title" style="color: var(--rose);">解析失败</div>
+          <div class="no-items-alert-desc">网络或 AI 服务出问题了。</div>
+        </div>
+        <div class="no-items-alert-actions">
+          <button class="btn-ghost" style="font-size:11px; padding:6px 10px;" onclick="reparseFromModal('${id}')">重试</button>
+          <button class="btn-primary" style="font-size:11px; padding:6px 10px;" onclick="openAddItemForm('${id}')">手动添加</button>
+        </div>
+      </div>
+    `;
+  }
+  
+  mask.innerHTML = `
+    <div class="modal note-edit-modal">
+      <div class="modal-head">
+        <div class="modal-title">笔记</div>
+        <div style="display:flex; gap:8px;">
+          <button class="icon-btn" onclick="reparseFromModal('${id}')" title="重新解析">✦</button>
+          <button class="icon-btn danger" onclick="this.closest('.modal-mask').remove(); deleteNote('${id}')" title="删除">🗑</button>
+          <button class="icon-btn" onclick="this.closest('.modal-mask').remove(); renderAll();">✕</button>
+        </div>
+      </div>
+      <div class="note-edit-body">
+        <div class="note-edit-meta">${formatDate(note.createdAt)} · ${formatHM(note.createdAt)} · ${escapeHtml(note.folder)}</div>
+        <input type="text" class="note-edit-title" id="edit-title-${id}" placeholder="无标题" value="${escapeHtml(note.title)}"
+          oninput="updateNoteField('${id}', 'title', this.value)">
+        <textarea class="note-edit-content" id="edit-content-${id}" placeholder="..."
+          oninput="updateNoteField('${id}', 'content', this.value)">${escapeHtml(note.content)}</textarea>
+        
+        ${noItemsAlert}
+        
+        <div style="margin-top:20px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:8px; flex-wrap:wrap;">
+            <div style="font-size:11px; color:var(--ink-3); letter-spacing:0.08em; text-transform:uppercase;">
+              ${items.length > 0 ? `已识别 ${items.length} 个事项` : '事项'}
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button class="btn-ghost" style="font-size:11px; padding:6px 12px; display:flex; align-items:center; gap:4px;" onclick="reparseFromModal('${id}')" title="清空所有事项并让 AI 重新解析正文">
+                <span style="font-size:13px;">✦</span> 重新解析
+              </button>
+              <button class="btn-ghost" style="font-size:11px; padding:6px 12px;" onclick="openAddItemForm('${id}')">+ 手动添加</button>
+            </div>
+          </div>
+          ${items.map(it => `
+            <div class="item-card">
+              <div class="item-card-info">
+                <div class="item-card-title" style="${it.done ? 'text-decoration:line-through; color:var(--ink-4);' : ''}">${escapeHtml(it.title)}</div>
+                <div class="item-card-meta">
+                  ${it.datetime ? `<span>${formatDate(it.datetime)} ${formatHM(it.datetime)}</span>` : '<span>未指定时间</span>'}
+                  ${it.priority === 'high' ? '<span class="item-badge high">高</span>' : ''}
+                </div>
+              </div>
+              <button class="icon-btn danger" onclick="deleteItem('${it.id}', true); this.closest('.modal-mask').remove();" title="删除">🗑</button>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(mask);
+  setTimeout(() => document.getElementById(`edit-content-${id}`)?.focus(), 50);
+}
+
+function updateNoteField(id, field, value) {
+  const note = State.notes.find(n => n.id === id);
+  if (note) {
+    note[field] = value;
+    note.updatedAt = Date.now();
+    // 如果是手动改标题，标记为"用户主动标题"
+    if (field === 'title') {
+      note.userTitled = !!(value && value.trim());
+    }
+    Storage.save();
+  }
+}
+
+async function reparseFromModal(id) {
+  // 防止重复点击并发执行
+  if (_isReparsing) return;
+  const note = State.notes.find(n => n.id === id);
+  if (!note) return;
+  const existingItems = State.items.filter(i => i.noteId === id);
+
+  // 有事项时先确认
+  if (existingItems.length > 0) {
+    const ok = confirm(`将清空已识别的 ${existingItems.length} 个事项并重新让 AI 解析正文。确定继续？`);
+    if (!ok) return;
+  }
+
+  _isReparsing = true;  // 锁住 autoPull，防止云端数据在解析期间覆盖本地
+  try {
+    document.querySelectorAll('.modal-mask').forEach(m => m.remove());
+    toast('正在重新解析...');
+
+    // 清空该笔记原有事项
+    State.items = State.items.filter(i => i.noteId !== id);
+    note.itemIds = [];
+    note.parseStatus = null;
+    Storage.save();
+    renderAll();  // 立刻刷新 UI，让用户看到事项已清空
+
+    // 调 AI 重新解析（silent=true，toast 统一由本函数控制）
+    await autoProcessNote(id, false, true, true);
+
+    const newItems = State.items.filter(i => i.noteId === id);
+    if (newItems.length > 0) {
+      toast(`✅ 重新解析完成，识别出 ${newItems.length} 个事项`);
+    } else if (note.parseStatus === 'failed' || note.parseStatus === null) {
+      toast('⚠️ 解析失败，请检查 AI 设置');
+    } else {
+      toast('AI 没识别到事项');
+    }
+
+    renderAll();
+    openNoteEdit(id);  // 同步重新打开，无需延迟
+  } finally {
+    _isReparsing = false;  // 无论成功失败都解锁
+  }
+}
+
+// 手动添加事项表单
+function openAddItemForm(noteId) {
+  // 先关掉笔记编辑弹窗
+  document.querySelectorAll('.modal-mask').forEach(m => m.remove());
+  
+  const now = new Date();
+  // 默认日期为今天，时间为下一个整小时
+  const defaultDate = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+  const nextHour = now.getHours() + 1;
+  const defaultTime = `${String(nextHour > 23 ? 9 : nextHour).padStart(2,'0')}:00`;
+  
+  const mask = document.createElement('div');
+  mask.className = 'modal-mask';
+  mask.onclick = (e) => { if (e.target === mask) { mask.remove(); openNoteEdit(noteId); } };
+  mask.innerHTML = `
+    <div class="modal" style="width:440px;">
+      <div class="modal-head">
+        <div class="modal-title">手动添加事项</div>
+        <button class="icon-btn" onclick="this.closest('.modal-mask').remove(); openNoteEdit('${noteId}');">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label class="field-label">事项标题</label>
+          <input type="text" class="field-input" id="add-item-title" placeholder="比如：写完登录功能" autofocus>
+        </div>
+        <div class="field">
+          <label class="field-label">日期</label>
+          <input type="date" class="field-input" id="add-item-date" value="${defaultDate}">
+          <div class="field-hint">留空表示无具体日期</div>
+        </div>
+        <div class="field">
+          <label class="field-label">时间</label>
+          <input type="time" class="field-input" id="add-item-time" value="${defaultTime}">
+        </div>
+        <div class="field">
+          <label class="field-label">类型</label>
+          <div class="provider-tabs">
+            <div class="provider-tab small active" id="type-todo" onclick="selectItemType('todo')">待办</div>
+            <div class="provider-tab small" id="type-event" onclick="selectItemType('event')">日程</div>
+            <div class="provider-tab small" id="type-reminder" onclick="selectItemType('reminder')">提醒</div>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">优先级</label>
+          <div class="provider-tabs">
+            <div class="provider-tab small" id="prio-high" onclick="selectItemPriority('high')">高</div>
+            <div class="provider-tab small active" id="prio-normal" onclick="selectItemPriority('normal')">普通</div>
+            <div class="provider-tab small" id="prio-low" onclick="selectItemPriority('low')">低</div>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">注意事项（可选）</label>
+          <input type="text" class="field-input" id="add-item-notes" placeholder="比如：空腹、带身份证（用逗号分隔）">
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn-ghost" onclick="this.closest('.modal-mask').remove(); openNoteEdit('${noteId}');">取消</button>
+        <button class="btn-primary" onclick="saveManualItem('${noteId}')">保存事项</button>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(mask);
+  // 临时状态
+  State._addItemType = 'todo';
+  State._addItemPriority = 'normal';
+  setTimeout(() => document.getElementById('add-item-title')?.focus(), 50);
+}
+
+function selectItemType(type) {
+  State._addItemType = type;
+  ['todo', 'event', 'reminder'].forEach(t => {
+    document.getElementById('type-' + t)?.classList.toggle('active', t === type);
+  });
+}
+
+function selectItemPriority(p) {
+  State._addItemPriority = p;
+  ['high', 'normal', 'low'].forEach(x => {
+    document.getElementById('prio-' + x)?.classList.toggle('active', x === p);
+  });
+}
+
+function saveManualItem(noteId) {
+  const title = document.getElementById('add-item-title').value.trim();
+  if (!title) { toast('请输入事项标题'); return; }
+  const date = document.getElementById('add-item-date').value;
+  const time = document.getElementById('add-item-time').value;
+  const notesStr = document.getElementById('add-item-notes').value.trim();
+  const type = State._addItemType || 'todo';
+  const priority = State._addItemPriority || 'normal';
+  
+  let datetime = null;
+  if (date) {
+    datetime = time ? `${date}T${time}:00` : `${date}T09:00:00`;
+  }
+  
+  const itemNotes = notesStr 
+    ? notesStr.split(/[,，]/).map(s => s.trim()).filter(Boolean)
+    : [];
+  
+  const item = {
+    id: uid(),
+    noteId: noteId,
+    title: title,
+    type: type,
+    datetime: datetime,
+    priority: priority,
+    notes: itemNotes,
+    done: false,
+    manual: true  // 标记为手动添加
+  };
+  
+  State.items.push(item);
+  const note = State.notes.find(n => n.id === noteId);
+  if (note) {
+    note.itemIds.push(item.id);
+    note.parseStatus = 'parsed';  // 有事项了
+  }
+  Storage.save();
+  document.querySelectorAll('.modal-mask').forEach(m => m.remove());
+  toast('已添加事项');
+  scheduleNotifications();
+  renderAll();
+  // 回到笔记编辑界面
+  setTimeout(() => openNoteEdit(noteId), 100);
+}
+
+// ============ 日历操作 ============
+function calNav(delta) {
+  let { year, month } = State.calendarMonth;
+  month += delta;
+  if (month < 0) { month = 11; year--; }
+  if (month > 11) { month = 0; year++; }
+  State.calendarMonth = { year, month };
+  renderMain();
+}
+
+function calToToday() {
+  const t = new Date();
+  State.calendarMonth = { year: t.getFullYear(), month: t.getMonth() };
+  renderMain();
+}
+
+function openDayDetail(year, month, day) {
+  const d = new Date(year, month, day);
+  const dayItems = State.items.filter(it => {
+    if (!it.datetime) return false;
+    const id = new Date(it.datetime);
+    return id.getFullYear() === year && id.getMonth() === month && id.getDate() === day;
+  }).sort((a,b) => new Date(a.datetime) - new Date(b.datetime));
+
+  const mask = document.createElement('div');
+  mask.className = 'modal-mask';
+  mask.onclick = (e) => { if (e.target === mask) mask.remove(); };
+  mask.innerHTML = `
+    <div class="modal day-detail">
+      <div class="modal-head day-detail-head">
+        <div>
+          <div class="day-detail-date">${formatDate(d)}</div>
+          <div class="day-detail-rel">${relativeDay(d) || ''}</div>
+        </div>
+        <button class="icon-btn" onclick="this.closest('.modal-mask').remove()">✕</button>
+      </div>
+      <div class="modal-body">
+        ${dayItems.length === 0 ? `<div class="dd-empty">这一天没有事项</div>` : dayItems.map(it => {
+          const note = State.notes.find(n => n.id === it.noteId);
+          return `
+            <div class="dd-item" oncontextmenu="showItemContextMenu(event, '${it.id}'); return false;">
+              <div class="dd-time">${formatHM(it.datetime)}</div>
+              <div class="dd-content">
+                <div class="dd-title ${it.done ? 'done' : ''}">
+                  <span>${escapeHtml(it.title)}</span>
+                  ${it.priority === 'high' ? '<span class="item-badge high">高</span>' : ''}
+                  ${it.type === 'event' ? '<span class="item-badge event">日程</span>' : ''}
+                  ${(it.notes || []).map(n => `<span class="item-badge warn">${escapeHtml(n)}</span>`).join('')}
+                  <button class="icon-btn" style="margin-left:auto;" onclick="toggleItemDone('${it.id}'); this.closest('.modal-mask').remove(); openDayDetail(${year},${month},${day});">${it.done ? '↶' : '✓'}</button>
+                  <button class="icon-btn danger" onclick="deleteItem('${it.id}', true)">🗑</button>
+                </div>
+                ${note ? `<div class="dd-from">来自：<a onclick="this.closest('.modal-mask').remove(); toggleNotesPanel(); openNoteEdit('${note.id}');">${escapeHtml(note.title || '无标题')}</a></div>` : ''}
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    </div>
+  `;
+  document.body.appendChild(mask);
+}
+
+// ============ 设置 ============
+function openSettings() {
+  document.getElementById('sb-url-input').value = State.settings.sbUrl || '';
+  document.getElementById('sb-key-input').value = State.settings.sbKey || '';
+  document.getElementById('api-key-input').value = State.settings.apiKey || '';
+  document.getElementById('api-url-input').value = State.settings.apiUrl;
+  document.getElementById('api-model-input').value = State.settings.apiModel;
+  document.getElementById('dify-key-input').value = State.settings.difyKey || '';
+  document.getElementById('dify-url-input').value = State.settings.difyUrl || 'https://api.dify.ai/v1';
+  document.getElementById('toggle-notify').classList.toggle('on', State.settings.notify);
+  switchProvider(State.settings.provider || 'deepseek', true);
+  switchDifyType(State.settings.difyType || 'chat', true);
+  // 显示同步状态
+  const sbStatus = document.getElementById('sb-status');
+  if (Cloud.enabled) {
+    sbStatus.textContent = Cloud.lastError ? '⚠️ ' + Cloud.lastError : '✅ 云端已连接';
+    sbStatus.style.color = Cloud.lastError ? 'var(--rose)' : 'var(--teal)';
+  } else {
+    sbStatus.textContent = '';
+  }
+  document.getElementById('settings-modal').classList.remove('hidden');
+}
+
+function closeSettings() {
+  document.getElementById('settings-modal').classList.add('hidden');
+}
+
+function switchProvider(provider, isInit) {
+  if (!isInit) State.settings.provider = provider;
+  document.getElementById('provider-tab-deepseek').classList.toggle('active', provider === 'deepseek');
+  document.getElementById('provider-tab-dify').classList.toggle('active', provider === 'dify');
+  document.getElementById('provider-deepseek-fields').style.display = provider === 'deepseek' ? '' : 'none';
+  document.getElementById('provider-dify-fields').style.display = provider === 'dify' ? '' : 'none';
+}
+
+function switchDifyType(type, isInit) {
+  if (!isInit) State.settings.difyType = type;
+  document.getElementById('dify-type-chat').classList.toggle('active', type === 'chat');
+  document.getElementById('dify-type-workflow').classList.toggle('active', type === 'workflow');
+}
+
+async function saveSettings() {
+  let key = document.getElementById('api-key-input').value.trim();
+  State.settings.apiKey = key.replace(/[^\x21-\x7e]/g, '');
+  State.settings.apiUrl = document.getElementById('api-url-input').value.trim();
+  State.settings.apiModel = document.getElementById('api-model-input').value.trim();
+  let dkey = document.getElementById('dify-key-input').value.trim();
+  State.settings.difyKey = dkey.replace(/[^\x21-\x7e]/g, '');
+  State.settings.difyUrl = document.getElementById('dify-url-input').value.trim().replace(/\/$/, '');
+  
+  // Supabase 配置：自用版强制使用写死的值，不可在 UI 改
+  const sbChanged = false;
+  State.settings.sbUrl = SUPABASE_URL_DEFAULT;
+  State.settings.sbKey = SUPABASE_KEY_DEFAULT;
+  
+  Storage.save();
+  renderSidebar();
+  closeSettings();
+  toast('设置已保存');
+  
+  // 如果 Supabase 配置变了，重新初始化并首次同步
+  if (sbChanged) {
+    const ok = Cloud.init();
+    if (ok) {
+      Cloud.updateStatus('连接中...');
+      // 首次配置时，先看云端有没有数据：有就拉下来覆盖本地，没有就把本地推上去
+      try {
+        const { data, error } = await Cloud.client.from('notes').select('id').limit(1);
+        if (error) throw error;
+        if (data && data.length > 0) {
+          // 云端有数据，问用户是覆盖还是合并
+          const choice = confirm('云端已有数据。点"确定"用云端数据替换本地；点"取消"用本地数据覆盖云端。');
+          if (choice) {
+            await Cloud.pull();
+          } else {
+            await Cloud.pushAll();
+          }
+        } else {
+          // 云端没数据，直接把本地推上去
+          await Cloud.pushAll();
+        }
+        renderAll();
+        toast('✅ 云同步已开启');
+      } catch (e) {
+        Cloud.lastError = e.message;
+        Cloud.updateStatus('连接失败');
+        toast('⚠️ 云端连接失败：' + e.message);
+      }
+    } else if (!newSbUrl && !newSbKey) {
+      // 用户清空配置 = 关闭云同步
+      Cloud.updateStatus('本地模式');
+    }
+  }
+}
+
+function toggleNotification() {
+  const el = document.getElementById('toggle-notify');
+  const isOn = el.classList.contains('on');
+  if (!isOn) {
+    if ('Notification' in window) {
+      Notification.requestPermission().then(p => {
+        if (p === 'granted') {
+          State.settings.notify = true;
+          el.classList.add('on');
+          scheduleNotifications();
+        } else { toast('浏览器拒绝了通知权限'); }
+      });
+    }
+  } else {
+    State.settings.notify = false;
+    el.classList.remove('on');
+  }
+}
+
+// ============ 通知 ============
+let notificationTimers = [];
+function scheduleNotifications() {
+  notificationTimers.forEach(t => clearTimeout(t));
+  notificationTimers = [];
+  if (!State.settings.notify || Notification.permission !== 'granted') return;
+  const now = Date.now();
+  State.items.forEach(item => {
+    if (!item.datetime || item.done) return;
+    const target = new Date(item.datetime).getTime();
+    const remindAt = target - 30 * 60 * 1000;
+    const delay = remindAt - now;
+    if (delay > 0 && delay < 86400000 * 7) {
+      notificationTimers.push(setTimeout(() => {
+        new Notification('Notely · 事项提醒', {
+          body: `${item.title}\n${formatHM(item.datetime)} 即将开始${item.notes?.length ? '\n注意：' + item.notes.join('、') : ''}`
+        });
+      }, delay));
+    }
+  });
+}
+
+// ============ 全局事件 ============
+document.addEventListener('keydown', (e) => {
+  // N 快捷键：快速记笔记（输入框聚焦时不触发）
+  if (e.key === 'n' && !e.metaKey && !e.ctrlKey && !e.altKey) {
+    const active = document.activeElement;
+    if (active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA')) return;
+    e.preventDefault();
+    openQuickNote();
+  }
+  // ⌘+Enter 提交快速笔记
+  if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
+    if (!document.getElementById('quick-note-modal').classList.contains('hidden')) {
+      e.preventDefault();
+      submitQuickNote();
+    }
+  }
+  if (e.key === 'Escape') {
+    closeSettings();
+    closeContextMenu();
+    closeFolderDropdown();
+    if (!document.getElementById('quick-note-modal').classList.contains('hidden')) closeQuickNote();
+  }
+});
+
+// ============ 启动 ============
+async function init() {
+  Storage.load();
+  
+  // 清理历史脏数据：去掉笔记标题里残留的 <think> 标签
+  let cleaned = false;
+  State.notes.forEach(n => {
+    if (n.title && /<\/?think/i.test(n.title)) {
+      n.title = cleanThinkTags(n.title);
+      cleaned = true;
+    }
+  });
+  if (cleaned) Storage.save();
+  
+  if (State.notes.length === 0 && State.items.length === 0) {
+    // 第一次打开，显示欢迎事项
+    State.notes.push({
+      id: uid(),
+      title: '欢迎使用 Notely',
+      content: 'Notely 是一款日程为主的智能备忘录。\n\n你可以：\n- 按 N 快捷键随时记一条\n- 点右下角 ✎ 浮动按钮\n- 顶部输入框直接输入回车\n\n第一步：先去左下角「设置」配置 AI（DeepSeek 或 Dify）。\n\n☁️ 想多设备同步？设置里填上 Supabase URL 和 anon key 即可。',
+      folder: '工作',
+      createdAt: Date.now(),
+      updatedAt: Date.now(),
+      itemIds: []
+    });
+    Storage.save();
+  }
+  // 手机端启动时把视图归位到"今天"（即合并视图），避免落在"全部事项"等只在桌面有意义的视图
+  if (isMobile()) {
+    const validMobileViews = ['today', 'calendar', 'notes'];
+    if (!validMobileViews.includes(State.currentView)) {
+      State.currentView = 'today';
+    }
+  }
+  renderAll();
+  scheduleNotifications();
+  
+  // 初始化云端，并尝试拉取最新数据
+  if (Cloud.init()) {
+    Cloud.updateStatus('连接中...');
+    const ok = await Cloud.pull();
+    if (ok) renderAll();
+    // 启动自动同步
+    startAutoSync();
+  }
+}
+
+// ============ 自动同步机制 ============
+let _autoSyncTimer = null;
+let _isSyncing = false;
+let _isReparsing = false;  // 重新解析期间禁止 autoPull 覆盖数据
+
+async function autoPullAndRender() {
+  if (_isSyncing) return;        // 防止并发
+  if (_isReparsing) return;      // 重新解析期间不拉云端
+  if (!Cloud.enabled) return;     // 没配置就不要拉
+  if (document.hidden) return;    // 页面不可见不要拉
+  // 用户正在编辑笔记 / 修改设置 / 等 → 不要拉云端覆盖
+  if (document.querySelector('.modal-mask')) return;
+  
+  _isSyncing = true;
+  try {
+    const ok = await Cloud.pull();
+    if (ok) renderAll();
+  } catch (e) {
+    console.error('自动同步失败:', e);
+  } finally {
+    _isSyncing = false;
+  }
+}
+
+function startAutoSync() {
+  // 1. 每 10 秒拉一次
+  if (_autoSyncTimer) clearInterval(_autoSyncTimer);
+  _autoSyncTimer = setInterval(autoPullAndRender, 10000);
+  
+  // 2. 从后台切回前台 → 立刻拉一次
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) autoPullAndRender();
+  });
+  
+  // 3. 网络恢复 → 立刻拉一次
+  window.addEventListener('online', () => {
+    autoPullAndRender();
+  });
+}
+
+// 屏幕尺寸变化时（如手机旋转、桌面调整窗口）重新渲染
+let _resizeTimer = null;
+let _wasMobile = isMobile();
+window.addEventListener('resize', () => {
+  clearTimeout(_resizeTimer);
+  _resizeTimer = setTimeout(() => {
+    const nowMobile = isMobile();
+    if (nowMobile !== _wasMobile) {
+      _wasMobile = nowMobile;
+      if (nowMobile) {
+        const validMobileViews = ['today', 'calendar', 'notes'];
+        if (!validMobileViews.includes(State.currentView)) State.currentView = 'today';
+      }
+      renderAll();
+    }
+  }, 200);
+});
+
+init();
+</script>
+</body>
+</html>
