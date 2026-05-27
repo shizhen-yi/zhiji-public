@@ -1,5 +1,9 @@
 # 智记 (Zhiji)
 
+<p align="center">
+  <img src="assets/icon.png" alt="智记图标" width="128">
+</p>
+
 > 一个用 AI 把"随手记一句话"变成结构化日程的个人备忘录。单文件 HTML，零依赖，可部署在任何静态托管。
 
 ## 它能做什么
