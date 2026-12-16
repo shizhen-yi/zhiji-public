@@ -1,0 +1,8 @@
+{"id":"01","output":"[bad"}
+{"id":"02","output":{"items":[{"type":"todo","title":"给林老师发初稿","scheduled_time":"2026-12-29 09:00","due_time":null,"priority":null,"notes":["附件 v3"],"source":"明早给林老师发初稿。改一下，还是周三下午发，附件用 v3。"}],"questions":[]}}
+{"id":"03","output":{"items":[{"title":"和供应商吃饭","type":"event","scheduled_time":"2026-12-28 晚上","due_time":null,"priority":null,"notes":[],"source":"今晚和供应商吃饭"}],"questions":[]}}
+{"id":"05","output":{"items":[{"type":"reminder","title":"提交年度预算","scheduled_time":"2026-01-05","due_time":null,"priority":null,"notes":[],"source":"下周二提醒我提交年度预算。"}],"questions":[]}}
+{"id":"09","output":{"items":[],"questions":[]}}
+{"id":"10","output":{"items":[{"type":"reminder","title":"报销","scheduled_time":"2026-12-30 下午","due_time":null,"priority":null,"notes":["票据在蓝袋里"],"source":"周三下午提醒我在周五前报销，票据在蓝袋里。"}],"questions":[]}}
+{"id":"14","output":{"items":[{"type":"todo","title":"修复登录问题","scheduled_time":null,"due_time":"2026-12-28 下班前","priority":"高","notes":[],"source":"今天下班前修复登录问题，这件事优先级高。另外整理旧截图。"},{"type":"todo","title":"整理旧截图","scheduled_time":null,"due_time":null,"priority":"高","notes":[],"source":"今天下班前修复登录问题，这件事优先级高。另外整理旧截图。"}],"questions":[]}}
+{"id":"15","output":{"items":[{"type":"todo","title":"回电话","scheduled_time":"2027-01-04","due_time":null,"priority":null,"notes":["旧消息发送日期缺失，无法换算"],"source":"翻到一条上个月的旧消息，写着“下周一回电话”，看不到发送日期。"}],"questions":[]}}

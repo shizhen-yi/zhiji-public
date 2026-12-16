@@ -20,3 +20,14 @@ config.local.*
 .idea/
 *.swp
 *.swo
+
+# 本地测试与私有数据
+node_modules/
+.env
+.env.*
+*.log
+*.local.json
+*.tmp
+
+*-prompts.jsonl
+*-answers.jsonl

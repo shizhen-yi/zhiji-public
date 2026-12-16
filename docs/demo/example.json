@@ -1,0 +1,16 @@
+{
+  "items": [
+    {
+      "type": "todo",
+      "title": "给林老师发初稿",
+      "scheduled_time": "2026-12-30 下午",
+      "due_time": null,
+      "priority": null,
+      "notes": [
+        "附件 v3"
+      ],
+      "source": "明早给林老师发初稿。改一下，还是周三下午发，附件用 v3。"
+    }
+  ],
+  "questions": []
+}

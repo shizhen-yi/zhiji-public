@@ -1,0 +1,25 @@
+name: Local regression
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tests/check.cjs
+      - run: node tests/m2.cjs
+      - run: node eval/run.cjs --local
+      - name: Synthetic Chrome tests
+        run: |
+          export CHROME_PATH="$(command -v google-chrome || command -v google-chrome-stable)"
+          test -x "$CHROME_PATH"
+          node tests/browser/run.cjs

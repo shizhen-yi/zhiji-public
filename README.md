@@ -1,197 +1,69 @@
-# 智记 (Zhiji)
+# 智记 Zhiji
 
-<p align="center">
-  <img src="assets/icon.png" alt="智记图标" width="128">
-</p>
+**中文随手记，先核对，再安排。** 单文件网页可以离线整理和回查原文。独立 Skill 让已有助手使用相同的日期、改口和取消规则。两端可以通过计划 JSON 交换整理结果。
 
-> 一个用 AI 把"随手记一句话"变成结构化日程的个人备忘录。单文件 HTML，零依赖，可部署在任何静态托管。
+[下载项目 ZIP](https://github.com/shizhen-yi/zhiji-public/archive/refs/heads/main.zip) · [网页源码](index.html) · [44 秒操作演示](docs/demo/zhiji.mp4) · [Skill](skills/zhiji-chinese-planner/SKILL.md) · [评测说明](eval/README.md) · [验收记录](docs/test-report.md)
 
-## 它能做什么
+![合成演示首页](docs/demo/desktop.png)
 
-- **随手记一条**：在主输入框写一段话（比如「明天 9 点开晨会，下午 3 点取快递」）
-- **AI 自动解析**：用 DeepSeek / Dify 把这段话拆成事项（标题、时间、优先级、类型）
-- **结构化日程**：今天 / 即将到来 / 月历视图，事项按时间排序
-- **笔记保留**：解析结果挂在原始笔记下，点事项可跳回笔记原文
-- **云同步**：用 Supabase 当后端，多端同步（电脑、手机、平板）
-- **添加到主屏幕**：iOS / Android 都支持，像 App 一样用
+> **旧版用户**　新版本地保存，云端同步未启用。请先从旧版导出并保留原备份，再用独立副本预览恢复。不要在确认恢复结果前清除浏览器数据。[旧版代码与说明](https://github.com/shizhen-yi/zhiji-public/tree/0b699a826fccd9f4dab9a8a127b1b4de8344278e)
 
-## 使用流程
+## 一分钟试用
 
-```mermaid
-flowchart TD
-    Start([📱 打开智记]) --> Input["✍️ 写一句话<br/>明天9点开晨会<br/>下午3点取快递"]
-    Input --> AI{🤖 AI 解析}
+1. 下载并用现代浏览器打开 [index.html](index.html)，点击右上角的 **离线演示**。也可在本地页面地址末尾加 `#demo` 后重新加载。演示使用合成笔记和固定日期，刷新即重置，不读写笔记存储。
+2. 选 **修改时间**。原文里“明早”改成“周三下午”，新候选保留附件 v3。勾选准备移除的旧安排再确认。取消会保留所有原项。
+3. 选 **双时间**，查看提醒与截止的区别。选 **有冲突**，两个候选时间留在同一个问题里。选 **已取消**，不生成饭局或取消任务。
+4. 在月历打开任意有事项的日期，点“来自”回查原话。也可以直接点事项标题。
 
-    AI -->|成功| Parse["识别为事项<br/>标题 / 时间 / 优先级 / 类型"]
-    AI -->|失败/没识别| Manual["✋ 手动添加"]
+| 窄屏首页 | 核对改口 |
+|---|---|
+| ![离线演示](docs/demo/mobile.png) | ![核对改口](docs/demo/mobile-review.png) |
 
-    Parse --> Save[(💾 保存)]
-    Manual --> Save
+## 在自己的浏览器使用
 
-    Save --> Local[本地浏览器]
-    Save --> Cloud[("☁️ Supabase 云端")]
+普通页面的输入框按回车保存，按 N 可打开多行快记。在笔记中确认**写作日**，正文或日期变更后点“保存修改”。再选“离线整理”、手动添加，或粘贴来自助手的 JSON。每一次整理都先预览。未确认的候选不入库，正文不会被模型改写。已完成项和手工项不会被重解析移除。待确认问题通过“已核实”单独处理。
 
-    Local --> View{📅 查看视图}
-    Cloud --> View
+![提醒和期限分开保留](docs/demo/dual-time.png)
 
-    View --> Today[今天]
-    View --> Upcoming[即将到来]
-    View --> Calendar[月历]
-    View --> Notes[笔记]
+- **本地规则**适合明确的相对日期、改口、提醒及简单前后依赖。它使用写作日推算周一开始的自然周。纯日期不会补时刻，时段按原词显示。复杂转述、并列取消、跨句代词、绝对日期和罕见表达仍需人工核对。不依赖模型或第三方资源。
+- **可选远端 AI** 默认关闭。只有用户主动在本页配置可信 HTTPS 接口、逐次核对正文和目的地并确认后才发送。凭据仅留当前页面内存。服务会收到认证头、提示、正文、日期和请求参数，可能产生费用或遭遇跨域限制。本轮未连接真实服务。严格拒收缺字段的模型结果，合格候选也需主动勾选。Dify 对应工作流需自行满足 JSON 输出要求。
+- **页面通知**需单独开启权限并对具体事项勾选到点提醒。只对明确时刻有效。关闭页面、系统休眠或刷新后不保证送达。原文变更待复核或问题未决时暂停。无系统日历写入、定位或后台推送。
 
-    Today --> Tap{点击事项}
-    Upcoming --> Tap
-    Calendar --> Tap
+## Skill 与计划交换
 
-    Tap -->|主体| OpenNote[跳到原始笔记]
-    Tap -->|✓ 按钮| Done[标记完成]
-    Tap -->|🗑 按钮| Delete[删除]
+[独立技能目录](skills/zhiji-chinese-planner/) 中只有 `SKILL.md` 和原始许可。将整个目录交给支持该格式的宿主即可，本项目不自动安装。宿主的联网和隐私行为由宿主决定。
 
-    OpenNote --> Edit[编辑笔记]
-    Edit --> Save
+1. 给助手提供写作日、时区和原文，要求只返回计划 JSON。没有 JSON 要求时 Skill 默认给中文清单。
+2. 网页保存**同一段原文**，点“粘贴 JSON”核对。可用 [改口示例](docs/demo/example.json) 试验。原文为“明早给林老师发初稿。改一下，还是周三下午发，附件用 v3。”，写作日为 2026-12-28，上海。
+3. “查看计划 JSON”保留两个时间字段、优先级、附注、问题和连续原话，可复制或下载。缺少出处的手动项、已变化的旧原文需先复核，使用完整备份可保留这些数据。计划不含内部 ID、完成状态与提醒开关。
 
-    Cloud -.多端同步.-> Phone[📱 手机]
-    Cloud -.多端同步.-> Desktop[💻 电脑]
+## 备份、恢复与设备间文件交换
 
-    classDef start fill:#fde2e2,stroke:#e15554,color:#000
-    classDef ai fill:#fef3c7,stroke:#f59e0b,color:#000
-    classDef cloud fill:#dbeafe,stroke:#3b82f6,color:#000
-    classDef view fill:#e9d5ff,stroke:#9333ea,color:#000
+在普通页面的“设置与备份”导出文件。进入另一处独立的普通页面，点“导入与恢复”，选择文件、核对差异、确认合并。可用 [仅含合成笔记的备份](docs/demo/backup-example.json) 演练，勿在真实数据空间试验。演示空间禁用文件恢复。
 
-    class Start start
-    class AI ai
-    class Cloud cloud
-    class View view
+![导入冲突预览](docs/demo/restore.png)
+
+| 记录 | 默认处理 |
+|---|---|
+| 未见过的完整笔记及事项 | 预选新增，可取消。导入项的通知关闭 |
+| 相同笔记与事项 | 跳过，重复导入不增加副本 |
+| 同 ID 内容不同或本机已删除 | 默认跳过。显式选中时另存副本、重新分配 ID 并重建引用 |
+| 文件标记已删但本机仍有 | 提示差异，保留本机。仅在双方均无记录时携带防误恢复标记 |
+| 损坏、未知版本、孤立项、重复 ID、校验失败 | 拒绝写入。合法旧文件无校验值，明确提示 |
+
+导入后在本页下一次修改或刷新前可以撤销。不会直接覆盖整个本机库。备份格式 `zhiji.backup/1`，数据版本 4，以 SHA-256 检查意外损坏。**备份是明文，校验不提供加密或来源认证**。仅导入可信文件，单文件上限 8 MiB，浏览器可用空间可能更小。导出不含设置。文件夹按名称补充。请保留独立备份。
+
+本地存储使用 `zhiji-local-v4`。首次打开空库、且相同存储范围内检测到旧键时，可以主动复制旧记录，旧键与凭据保持原状。也可在首轮版先导出再从这里导入。不要依赖移动文件、更换浏览器或切换主屏后仍能访问原来的存储。多个标签页发现其他写入会停止保存，请先复制草稿再刷新。不保证并发事务一致性。**没有启用远端云同步**，设备之间仅支持手动文件交换。
+
+## 本地复测
+
+仅网页无需依赖。自动测试要求 Node.js 22 以上，浏览器测试还需本机桌面 Chrome。可用 `CHROME_PATH` 指定执行文件。无需 npm 安装、模型、密钥或测试账号。
+
+```sh
+node tests/check.cjs
+node tests/m2.cjs
+node eval/run.cjs --local
+node tests/browser/run.cjs
 ```
 
-## 截图
-
-> 等待补充
-
-## 快速开始
-
-### 1. 拿到这份 `index.html`
-
-```bash
-# 克隆仓库
-git clone https://github.com/<你的用户名>/zhiji.git
-cd zhiji
-
-# 或者直接下载 index.html 单文件
-```
-
-也可以**双击本地 `index.html` 直接打开**——就能用了（数据存浏览器本地）。
-
-### 2.（可选）配置 AI 服务
-
-打开后点右上角 ⚙ 设置：
-
-**AI 提供商**：选 DeepSeek 或 Dify，填上自己的 API key。
-
-- DeepSeek：去 https://platform.deepseek.com 注册账号、充值（最低 1 元），生成 API key
-- Dify：自己搭一个工作流，把它的 endpoint + key 填进来
-
-### 3.（可选）配置云同步
-
-如果想多端同步，需要自己开一个 Supabase 项目：
-
-1. 去 https://supabase.com 注册（免费档够用）
-2. 新建 Project，选东京区域（中国大陆访问最快）
-3. 进 Project Settings → API Keys → 复制：
-   - Project URL（`https://xxxxx.supabase.co`）
-   - **Publishable key**（`sb_publishable_...` 开头，**不是** `anon` 那个旧 JWT！）
-4. 进 SQL Editor，执行下面的建表脚本：
-
-```sql
-create table notes (
-  id text primary key,
-  title text,
-  content text,
-  folder text,
-  "itemIds" jsonb default '[]'::jsonb,
-  "createdAt" bigint,
-  "updatedAt" bigint
-);
-
-create table items (
-  id text primary key,
-  title text,
-  type text,
-  priority text,
-  datetime timestamptz,
-  done boolean default false,
-  notes jsonb default '[]'::jsonb,
-  "noteId" text,
-  "createdAt" bigint,
-  "updatedAt" bigint
-);
-
-create table folders (
-  name text primary key,
-  "createdAt" bigint
-);
-
--- 开放 RLS（自用项目用，正式上线请配合鉴权）
-alter table notes enable row level security;
-alter table items enable row level security;
-alter table folders enable row level security;
-create policy "allow all" on notes for all using (true) with check (true);
-create policy "allow all" on items for all using (true) with check (true);
-create policy "allow all" on folders for all using (true) with check (true);
-```
-
-5. 回到智记，进设置，把 URL 和 publishable key 填进去 → 保存。
-
-### 4. 部署到云端（推荐 Cloudflare Pages）
-
-1. 注册 Cloudflare 账号（免费）
-2. 进 Workers & Pages → Create → Pages → Upload assets
-3. 把整个项目文件夹拖上去（要包含 `index.html`）
-4. 部署完后会给你一个 `xxx.pages.dev` 网址
-5. iPhone 用 Safari 打开这个网址 → 分享按钮 → 添加到主屏幕
-
-## 数据安全说明
-
-⚠️ **重要**：
-
-- 本项目代码里**不包含**任何 API key 或 Supabase 配置
-- 所有 key 都存在**你自己浏览器的 localStorage** 里（不上传）
-- 如果你自己 fork 了项目并改了顶部的 `SUPABASE_URL_DEFAULT` / `SUPABASE_KEY_DEFAULT` 常量来写死配置——**千万别再 push 回 GitHub**，否则别人就能读写你的数据库
-- 你的笔记内容存在你自己的 Supabase 数据库里，作者看不到、改不了
-
-## 技术栈
-
-- 纯 HTML/CSS/JS（无构建步骤、无依赖管理）
-- Supabase（PostgreSQL）做云端存储
-- AI 调用：兼容 OpenAI 格式的接口（DeepSeek / Dify 等）
-- 响应式：单一布局适配桌面 + 手机 + 平板
-
-## 文件结构
-
-```
-zhiji/
-├── index.html       # 整个应用就一个文件
-└── README.md        # 你正在看的
-```
-
-## 已知限制
-
-- 没有用户系统：任何能访问你 Supabase URL + key 的人都能读写——不要把你的 key 发到 GitHub
-- 没有同步冲突解决：多端同时改同一条笔记会以最后一次保存为准
-- iOS Safari 和"主屏图标"是**两个独立的 localStorage**：换浏览器/换入口都得重新填配置
-
-## 开发与定制
-
-代码全在 `index.html` 一个文件里，可以直接用编辑器打开改：
-
-- 改主题色：搜 `--accent`、`--rose`、`--teal`
-- 加新视图：在 `renderMain()` 里加 case
-- 改 AI 提示词：搜 `function buildPrompt`
-
-## License
-
-MIT License — 想干啥干啥，不保证质量。
-
-## 致谢
-
-灵感来自 Things 3、滴答清单、Apple Notes，以及对"少点交互、多点结构"的执念。
+15 题是固定合成回归集。固定规则通过 15 题。独立本机对照中，网页提示和 Skill 在 Qwen3 4B 上均通过 15 题格式检查、8 题语义检查。旧消息和多动作仍需人工复核。见[逐项测试范围](docs/test-report.md)。模型输出文件导入和负例见 [评测说明](eval/README.md)。本版基于 [上游提交](https://github.com/shizhen-yi/zhiji-public/commit/0b699a826fccd9f4dab9a8a127b1b4de8344278e) 做了独立改版。保留 [MIT 与原署名](LICENSE)，详见 [来源记录](docs/provenance.md)。

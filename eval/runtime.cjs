@@ -1,0 +1,11 @@
+'use strict';
+const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
+const root=path.resolve(__dirname,'..');
+const read=f=>fs.readFileSync(path.join(root,f),'utf8');
+const html=read('index.html');
+const core=html.match(/<script id="zhiji-core">([\s\S]*?)<\/script>/)[1];
+const Z=vm.runInNewContext(core+'\nZhiji',{crypto:require('node:crypto').webcrypto,TextEncoder});
+const input=JSON.parse(read('eval/zh-CN/v0.1/inputs.json'));
+const skill=read('skills/zhiji-chinese-planner/SKILL.md');
+if (!skill.includes(Z.rules))throw Error('Skill 和网页规则不一致');
+module.exports={read,Z,input,skill,html};

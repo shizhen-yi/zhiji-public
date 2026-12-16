@@ -1,0 +1,43 @@
+{
+  "notes": [
+    {
+      "id": "n1",
+      "title": "合成旧笔记",
+      "content": "今天把发票扫描件上传。",
+      "createdAt": 1798423200000,
+      "itemIds": [
+        "m",
+        "d"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "m",
+      "noteId": "n1",
+      "manual": true,
+      "datetime": "2026-12-28T18:00:00",
+      "title": "测试手动事项",
+      "type": "todo",
+      "notes": []
+    },
+    {
+      "id": "d",
+      "noteId": "n1",
+      "done": true,
+      "title": "测试已完成事项",
+      "notes": []
+    }
+  ],
+  "folders": [
+    "工作",
+    "项目"
+  ],
+  "settings": {
+    "provider": "chat",
+    "sbUrl": "invalid",
+    "sbKey": "IGNORED_FIXTURE",
+    "apiKey": "IGNORED_FIXTURE",
+    "notify": true
+  }
+}
