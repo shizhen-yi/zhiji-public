@@ -1,5 +1,7 @@
 # 智记 Zhiji
 
+[English guide](README.en.md)
+
 **[用合成笔记试一次改口 →](https://shizhen-yi.github.io/shizhen-yi/zhiji/)**　点“修改时间”，看看“明早发，改周三下午发”会留下哪条安排。无需密钥，刷新重置。
 
 **中文随手记，先核对，再安排。** 单文件网页可以离线整理和回查原文。独立 Skill 让已有助手使用相同的日期、改口和取消规则。两端可以通过计划 JSON 交换整理结果。
