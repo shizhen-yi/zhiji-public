@@ -1,8 +1,10 @@
 # 智记 Zhiji
 
-[English guide](README.en.md)
+[Try rescheduling in English](https://shizhen-yi.github.io/shizhen-yi/zhiji/en.html) · [English guide](README.en.md)
 
 **[用合成笔记试一次改口 →](https://shizhen-yi.github.io/shizhen-yi/zhiji/)**　点“修改时间”，看看“明早发，改周三下午发”会留下哪条安排。无需密钥，刷新重置。
+
+[读智记 Skill](skills/zhiji-chinese-planner/SKILL.md) · [挑战两条都显示「0 项」的笔记](https://github.com/anthropics/skills/discussions/2401)。一条已取消，一条时间有冲突。哪条还得追问？
 
 **中文随手记，先核对，再安排。** 单文件网页可以离线整理和回查原文。独立 Skill 让已有助手使用相同的日期、改口和取消规则。两端可以通过计划 JSON 交换整理结果。
 
@@ -68,6 +70,9 @@ node tests/check.cjs
 node tests/m2.cjs
 node eval/run.cjs --local
 node tests/browser/run.cjs
+node tests/round10-regression.cjs
 ```
+
+[三条合成笔记与 Skill 输出](eval/round10-synthetic-regression.json)用来核对改期后附件、取消与冲突、跨年提醒和截止日。最后一条命令复测存档 JSON 的解析和关键字段。想换模型试一遍，可把写作日期设成 2026 年 12 月 28 日，时区选上海，逐条交给装好 Skill 的助手，要求返回计划 JSON，再与样例中的判据核对。
 
 15 题是固定合成回归集。固定规则通过 15 题。独立本机对照中，网页提示和 Skill 在 Qwen3 4B 上均通过 15 题格式检查、8 题语义检查。旧消息和多动作仍需人工复核。见[逐项测试范围](docs/test-report.md)。模型输出文件导入和负例见 [评测说明](eval/README.md)。本版基于 [上游提交](https://github.com/shizhen-yi/zhiji-public/commit/0b699a826fccd9f4dab9a8a127b1b4de8344278e) 做了独立改版。保留 [MIT 与原署名](LICENSE)，详见 [来源记录](docs/provenance.md)。

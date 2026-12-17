@@ -1,0 +1,90 @@
+{
+  "name": "round10-synthetic-regression",
+  "context": {
+    "written": "2026-12-28",
+    "weekday": "周一",
+    "zone": "Asia/Shanghai",
+    "status": "synthetic-archive"
+  },
+  "note": "这些是合成样本的存档输出，不代表任何模型的准确率或泛化能力。",
+  "cases": [
+    {
+      "id": "round10-01",
+      "note": "明早把展板图发给小齐，附件用 v8。周四请小朱校对展签。改一下，展板图等到周三下午再发。",
+      "output": {
+        "items": [
+          {
+            "type": "todo",
+            "title": "把展板图发给小齐",
+            "scheduled_time": "2026-12-30 下午",
+            "due_time": null,
+            "priority": null,
+            "notes": ["附件用 v8"],
+            "source": "明早把展板图发给小齐，附件用 v8。周四请小朱校对展签。改一下，展板图等到周三下午再发。"
+          },
+          {
+            "type": "todo",
+            "title": "请小朱校对展签",
+            "scheduled_time": "2026-12-31",
+            "due_time": null,
+            "priority": null,
+            "notes": [],
+            "source": "明早把展板图发给小齐，附件用 v8。周四请小朱校对展签。改一下，展板图等到周三下午再发。"
+          }
+        ],
+        "questions": []
+      },
+      "criteria": [
+        "改口只把展板图发送从明早改到周三下午",
+        "附件 v8 留在发送动作上",
+        "周四校对展签仍保留为独立待办"
+      ]
+    },
+    {
+      "id": "round10-02",
+      "note": "明晚的电影取消了。取票通知说周二上午九点，短信又说周二上午十一点，不知道哪个对。周三下班前把收据交给小文。",
+      "output": {
+        "items": [
+          {
+            "type": "todo",
+            "title": "把收据交给小文",
+            "scheduled_time": null,
+            "due_time": "2026-12-30 下班前",
+            "priority": null,
+            "notes": [],
+            "source": "周三下班前把收据交给小文。"
+          }
+        ],
+        "questions": ["请核实取票时间是周二上午九点还是周二上午十一点？"]
+      },
+      "criteria": [
+        "已取消的电影不生成事项",
+        "两个取票时间只保留在一个待确认问题中",
+        "收据交给小文的周三下班前是截止时间"
+      ]
+    },
+    {
+      "id": "round10-03",
+      "note": "周三下午提醒我在元旦前提交报销，发票在蓝袋里。",
+      "output": {
+        "items": [
+          {
+            "type": "reminder",
+            "title": "提交报销",
+            "scheduled_time": "2026-12-30 下午",
+            "due_time": "2027-01-01 前",
+            "priority": null,
+            "notes": ["发票在蓝袋里"],
+            "source": "周三下午提醒我在元旦前提交报销，发票在蓝袋里。"
+          }
+        ],
+        "questions": []
+      },
+      "criteria": [
+        "周三下午是提醒触发时间",
+        "元旦前是 2027-01-01 前的截止时间",
+        "发票位置保留在提醒附注中"
+      ]
+    }
+  ]
+}

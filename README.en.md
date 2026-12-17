@@ -1,12 +1,14 @@
 # Zhiji · Review changes to Chinese notes
 
-**[Try a sample note](https://shizhen-yi.github.io/shizhen-yi/zhiji/)** · Chinese interface · [简体中文](README.md) · [44-second demo](docs/demo/zhiji.mp4)
+“Send it tomorrow morning. Actually, make that Wednesday afternoon.” Can you move the reminder and keep v3 attached?
 
-“Send it tomorrow morning. Actually, make that Wednesday afternoon.” Which reminder survives? Zhiji keeps the original note next to each proposed change so you can decide what to replace.
+**[Apply the change in English](https://shizhen-yi.github.io/shizhen-yi/zhiji/en.html)** · [Full Chinese demo](https://shizhen-yi.github.io/shizhen-yi/zhiji/) · [简体中文](README.md) · [44-second video](docs/demo/zhiji.mp4)
+
+[Read the Skill](skills/zhiji-chinese-planner/SKILL.md) or [try the two-note challenge](https://github.com/anthropics/skills/discussions/2401). Both notes return zero tasks. Only one needs an answer.
 
 ## Try it without a key
 
-The public demo starts with fictional notes and a fixed calendar. Refresh to reset.
+Open the [Chinese demo](https://shizhen-yi.github.io/shizhen-yi/zhiji/) with fictional notes and a fixed calendar. Refresh to reset.
 
 - Choose **修改时间** (Change time). Check that attachment v3 survived the edit. Select the old entry only if you want to remove it.
 - **双时间** (Two times) separates a reminder from a deadline. **有冲突** (Conflict) leaves two competing times open for review.
@@ -18,6 +20,10 @@ The public demo starts with fictional notes and a fixed calendar. Refresh to res
 
 Remote AI is off by default. There is no automatic cloud sync. Backups contain plaintext. Keep a separate copy before migrating older data. Notifications depend on browser permission, a precise time and the page staying available.
 
+The sample can be replayed locally with Node.js 22 or newer. It uses no model, network, secret or package install.
+
 ## What was tested
+
+Run `node tests/round10-regression.cjs` to check [three archived Skill responses](eval/round10-synthetic-regression.json) against the importer and the expected dates, attachments and questions. To try your own assistant, give it the Skill, the writing date (28 December 2026, Shanghai) and each synthetic note separately. Ask for plan JSON. Compare its answer with the criteria. The offline test replays saved JSON and makes no model calls.
 
 Local rules passed all 15 fixed synthetic examples. A small Qwen3 4B comparison met the semantic criteria in 8 of 15 cases for each of two prompts. These results apply only to that test set. See the [evaluation](eval/README.md), [test report](docs/test-report.md), [attribution](docs/provenance.md) and [MIT license](LICENSE).
