@@ -1,0 +1,986 @@
+[
+  {
+    "id": "01",
+    "arm": "plain",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"把合同初稿发给顾问\",\"scheduled_time\":\"2026-12-23 下午\",\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"合同改到12月23日（周三）下午发\"},{\"type\":\"todo\",\"title\":\"安排阿宁核对附件\",\"scheduled_time\":\"2026-12-22\",\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"周二安排阿宁核对附件\"}],\"questions\":[]}",
+    "sha256": "8408f18525c7f8f27269aca7979353c4ddb56f7b182e8c34492d6d799c18c3d6",
+    "prompt": "95a877a51614de91c8c9332728e4c87a67c9548f79bb26c9acd670831fe04910",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "01",
+    "arm": "prior",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"把合同初稿发给顾问\",\"scheduled_time\":\"2026-12-23 下午\",\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"周一上午把合同初稿发给顾问，周二安排阿宁核对附件。改一下：合同改到12月23日（周三）下午发，阿宁核对仍是周二。\"},{\"type\":\"todo\",\"title\":\"安排阿宁核对附件\",\"scheduled_time\":\"2026-12-22\",\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"周二安排阿宁核对附件。改一下：合同改到12月23日（周三）下午发，阿宁核对仍是周二。\"}],\"questions\":[]}",
+    "sha256": "727a85b9f30be9515553f9e025fed56b34a7bc6f841b4356b65df02f93f328b8",
+    "prompt": "1b632b9d88dec1df70d30008a222cbc4aef2f5675440a605d80c769923d9d5e6",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "01",
+    "arm": "skill",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"把合同初稿发给顾问\",\"scheduled_time\":\"2026-12-23 下午\",\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"周一上午把合同初稿发给顾问，周二安排阿宁核对附件。改一下：合同改到12月23日（周三）下午发，阿宁核对仍是周二。\"},{\"type\":\"todo\",\"title\":\"安排阿宁核对附件\",\"scheduled_time\":\"2026-12-22\",\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"周二安排阿宁核对附件。改一下：合同改到12月23日（周三）下午发，阿宁核对仍是周二。\"}],\"questions\":[]}",
+    "sha256": "727a85b9f30be9515553f9e025fed56b34a7bc6f841b4356b65df02f93f328b8",
+    "prompt": "7301f6457ed73bf5c44cb5501b23ddbd4b88441eabcde8435f954ddd3e51f60f",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "02",
+    "arm": "prior",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"给财务递交预算\",\"scheduled_time\":null,\"due_time\":\"2027-01-06 下班前\",\"priority\":null,\"notes\":[],\"source\":\"1月4日上午给财务递预算，1月5日提醒小魏验收展架。预算递交挪到1月6日下班前，验收提醒不变。\"},{\"type\":\"reminder\",\"title\":\"提醒小魏验收展架\",\"scheduled_time\":\"2027-01-05\",\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"1月5日提醒小魏验收展架。\"}],\"questions\":[]}",
+    "sha256": "b8db9574992629defe92d019edc733b54ac4362b36ba8f8046d3f76dccb350e1",
+    "prompt": "74b80c1d75bf6fceac06b95e777f1a539408b956c55e061f8b62d9fca91abbc7",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "02",
+    "arm": "skill",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"给财务递交预算\",\"scheduled_time\":null,\"due_time\":\"2027-01-06 下班前\",\"priority\":null,\"notes\":[],\"source\":\"1月4日上午给财务递预算，1月5日提醒小魏验收展架。预算递交挪到1月6日下班前，验收提醒不变。\"},{\"type\":\"reminder\",\"title\":\"提醒小魏验收展架\",\"scheduled_time\":\"2027-01-05\",\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"1月5日提醒小魏验收展架。\"}],\"questions\":[]}",
+    "sha256": "b8db9574992629defe92d019edc733b54ac4362b36ba8f8046d3f76dccb350e1",
+    "prompt": "0c93e3dda4b8e97d76d822bb62fe3e752e34b29e55ab4b74fede664f70f82261",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "02",
+    "arm": "plain",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"给财务递交预算\",\"scheduled_time\":null,\"due_time\":\"2027-01-06 下班前\",\"priority\":null,\"notes\":[\"原定2027-01-04上午，已改期。\"],\"source\":\"预算递交挪到1月6日下班前\"},{\"type\":\"reminder\",\"title\":\"提醒小魏验收展架\",\"scheduled_time\":\"2027-01-05\",\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"1月5日提醒小魏验收展架\"}],\"questions\":[]}",
+    "sha256": "60fccd554dccc708987c344a8f943528c6f5f329d0fc35feee509cd7e3260103",
+    "prompt": "4030bb5298a66b4f3dbb682f81474b6f32b8898ca6ca5eaf1503a661436861fb",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "03",
+    "arm": "skill",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"把报价单给客户\",\"scheduled_time\":\"2027-01-12 14:00\",\"due_time\":null,\"priority\":null,\"notes\":[\"客户临时改约\"],\"source\":\"今晚六点把报价单给客户，明早让小贺检查税率。客户临时改约，报价单改到1月12日14:00，税率检查照旧。\"},{\"type\":\"todo\",\"title\":\"让小贺检查税率\",\"scheduled_time\":\"2027-01-09 早上\",\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"明早让小贺检查税率。\"}],\"questions\":[]}",
+    "sha256": "e8d4e78625a5e7600e63a9e2fe51719ae307f249b63da75b9be5c8d6d969b0a9",
+    "prompt": "0bca6ddd3d8fdd5224fcf66fd505e62c4ee4ddc842039593b0b63deb547fbaef",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "03",
+    "arm": "plain",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"把报价单给客户\",\"scheduled_time\":\"2027-01-12 14:00\",\"due_time\":null,\"priority\":null,\"notes\":[\"客户临时改约，原定今晚六点的安排已变更。\"],\"source\":\"今晚六点把报价单给客户，明早让小贺检查税率。客户临时改约，报价单改到1月12日14:00，税率检查照旧。\"},{\"type\":\"todo\",\"title\":\"让小贺检查税率\",\"scheduled_time\":\"2027-01-09 早上\",\"due_time\":null,\"priority\":null,\"notes\":[\"税率检查照旧。\"],\"source\":\"明早让小贺检查税率。\"}],\"questions\":[]}",
+    "sha256": "7171340e431895aaf00f4af349e16b3c3af8704d6c760fc90bceb15f6e4a1ec7",
+    "prompt": "c489e2dc445bb9c64cc8ebba904742d5d7847cdf4ca58670a2a25d17a28fbf76",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "03",
+    "arm": "prior",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"把报价单给客户\",\"scheduled_time\":\"2027-01-12 14:00\",\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"今晚六点把报价单给客户，明早让小贺检查税率。客户临时改约，报价单改到1月12日14:00，税率检查照旧。\"},{\"type\":\"todo\",\"title\":\"让小贺检查税率\",\"scheduled_time\":\"2027-01-09 早上\",\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"明早让小贺检查税率。\"}],\"questions\":[]}",
+    "sha256": "73da640156a7eb7f6e79f5a145a65faef3d87d318b436063c645c1908237275e",
+    "prompt": "bfd6f9e3a2a7bf14ae4077afa95d7dd4f9b58e4092ee5b2a9d183239692bbd8d",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "04",
+    "arm": "plain",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"把样机送到实验室\",\"scheduled_time\":\"2026-12-03 上午\",\"due_time\":null,\"priority\":null,\"notes\":[\"原定12月1日，已推迟到12月3日上午。\"],\"source\":\"样机运输推迟到12月3日上午\"},{\"type\":\"event\",\"title\":\"和设计师查看记录并进行设计评审\",\"scheduled_time\":\"2026-12-02\",\"due_time\":null,\"priority\":null,\"notes\":[\"设计评审日期保持不变。\"],\"source\":\"12月2日和设计师看记录。样机运输推迟到12月3日上午，设计评审按12月2日进行。\"}],\"questions\":[]}",
+    "sha256": "6e29f34ad40ba59abb6dde009bb62850e1448924a9a5598e0d67047fef822525",
+    "prompt": "7db0440e2a41353b754c273150c82bfbda911424e014180f1cb7290b789af642",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "04",
+    "arm": "prior",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"把样机送到实验室\",\"scheduled_time\":\"2026-12-03 上午\",\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"12月1日先把样机送到实验室，12月2日和设计师看记录。样机运输推迟到12月3日上午，设计评审按12月2日进行。\"},{\"type\":\"event\",\"title\":\"和设计师看记录并进行设计评审\",\"scheduled_time\":\"2026-12-02\",\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"12月2日和设计师看记录。样机运输推迟到12月3日上午，设计评审按12月2日进行。\"}],\"questions\":[]}",
+    "sha256": "ffe52e09cffbf4334de098d49071863fb69304ae7dedc790f1f65ff056eba428",
+    "prompt": "32e8876d7e8ea7b969c8d3db2b75fe43e960ae3ab5acd2006067dab0defde2ca",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "04",
+    "arm": "skill",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"把样机送到实验室\",\"scheduled_time\":\"2026-12-03 上午\",\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"12月1日先把样机送到实验室，12月2日和设计师看记录。样机运输推迟到12月3日上午，设计评审按12月2日进行。\"},{\"type\":\"event\",\"title\":\"和设计师看记录并进行设计评审\",\"scheduled_time\":\"2026-12-02\",\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"12月2日和设计师看记录。样机运输推迟到12月3日上午，设计评审按12月2日进行。\"}],\"questions\":[]}",
+    "sha256": "ffe52e09cffbf4334de098d49071863fb69304ae7dedc790f1f65ff056eba428",
+    "prompt": "95c754ddcd63b75738e74836629b3b94ed33fc23240eaec7adf0700124632b95",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "05",
+    "arm": "prior",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"去虹桥取样\",\"scheduled_time\":\"2026-12-19 上午\",\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"周六上午去虹桥取样\"}],\"questions\":[]}",
+    "sha256": "d499f1cb90b694935de1ffc55c20f0fcb952b7086fb1deb58c81074983e318be",
+    "prompt": "e5d7d86841394c529899b852614b45a0a79c446ccbe48ef10948a8df12dda390",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "05",
+    "arm": "skill",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"去虹桥取样\",\"scheduled_time\":\"2026-12-19 上午\",\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"周六上午去虹桥取样\"}],\"questions\":[]}",
+    "sha256": "d499f1cb90b694935de1ffc55c20f0fcb952b7086fb1deb58c81074983e318be",
+    "prompt": "96fa922490be92b5c2257be4e763487e600c48fb5e5f2cb08b566de6cad2cb31",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "05",
+    "arm": "plain",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"去虹桥取样\",\"scheduled_time\":\"2026-12-19 上午\",\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"周六上午去虹桥取样\"}],\"questions\":[]}",
+    "sha256": "d499f1cb90b694935de1ffc55c20f0fcb952b7086fb1deb58c81074983e318be",
+    "prompt": "b26344ab6336452dbb384b3c27e2a768f069c38b1e6ebf8c4d75293599085160",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "06",
+    "arm": "skill",
+    "raw": "{\"items\":[{\"type\":\"event\",\"title\":\"参加仓库盘点\",\"scheduled_time\":\"2027-01-21\",\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"1月21日参加仓库盘点。供应商说不用回了，盘点照常。\"}],\"questions\":[]}",
+    "sha256": "aa0402e1941e5229860d1a04bff708955eb7c6415e7f2d3138eed26e6242396f",
+    "prompt": "63d4ab7b49e0f306e0a27d1a2802a527842d1939306dec8de91918cb772f8fa3",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "06",
+    "arm": "plain",
+    "raw": "{\"items\":[{\"type\":\"event\",\"title\":\"参加仓库盘点\",\"scheduled_time\":\"2027-01-21\",\"due_time\":null,\"priority\":null,\"notes\":[\"盘点照常。\"],\"source\":\"1月21日参加仓库盘点。\"}],\"questions\":[]}",
+    "sha256": "d0c0a608eaf1b063be42afa060ba29aa70e9463a8129377bb4ea09019ded43fb",
+    "prompt": "02b8a98c67e770f148443715b4ee4c1bef924bd6f954db7817e6371adef709cf",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "06",
+    "arm": "prior",
+    "raw": "{\"items\":[{\"type\":\"event\",\"title\":\"参加仓库盘点\",\"scheduled_time\":\"2027-01-21\",\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"1月21日参加仓库盘点。供应商说不用回了，盘点照常。\"}],\"questions\":[]}",
+    "sha256": "aa0402e1941e5229860d1a04bff708955eb7c6415e7f2d3138eed26e6242396f",
+    "prompt": "dbdff0f471be247127d997fa61678661054a7e5f3f45a696100bd69b0e50f714",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "07",
+    "arm": "plain",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"把报销单交给出纳\",\"scheduled_time\":\"2027-01-04 下午\",\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"下午把报销单交给出纳\"}],\"questions\":[]}",
+    "sha256": "19a2899e8165bdbff48dea9b2d48fa0935b173df86f8c83d5ab105918f7709d4",
+    "prompt": "be27fe21a5fa5ab50c34521544d2a08ea729d2a41cabcd58520473ba42220143",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "07",
+    "arm": "prior",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"把报销单交给出纳\",\"scheduled_time\":\"2027-01-04 下午\",\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"下周一上午预约牙医，下午把报销单交给出纳。牙医那边取消预约，报销单仍需交。\"}],\"questions\":[]}",
+    "sha256": "fcd98935c4586666150a8e8f31d20a5adf7e7e1f60f634b7b3dace844e246717",
+    "prompt": "5a063f40d1aacfb20aae925de7e2ec74fee242f0e74a2cb9d48745de875f61f3",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "07",
+    "arm": "skill",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"把报销单交给出纳\",\"scheduled_time\":\"2027-01-04 下午\",\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"下周一上午预约牙医，下午把报销单交给出纳。牙医那边取消预约，报销单仍需交。\"}],\"questions\":[]}",
+    "sha256": "fcd98935c4586666150a8e8f31d20a5adf7e7e1f60f634b7b3dace844e246717",
+    "prompt": "0a6620b2e8dad61c2d8f72c86d812e0d1c8112bd7c21f8cc3b068dbce59fea5b",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "08",
+    "arm": "prior",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"给媒体发邀请邮件\",\"scheduled_time\":\"2027-02-08\",\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"2月8日先开发布会彩排，再给媒体发邀请。彩排撤掉了，邀请邮件还是要发。\"}],\"questions\":[]}",
+    "sha256": "45bd575110483661388f39ec29b3bbe18db6bf3ea2e0f4b4c23237a15ddbf665",
+    "prompt": "6299902c55aa4fc9bf7af6675fbe0a7f2c38a9f5d9310dfd52c6830eadcb8162",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "08",
+    "arm": "skill",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"给媒体发邀请邮件\",\"scheduled_time\":\"2027-02-08\",\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"2月8日先开发布会彩排，再给媒体发邀请。彩排撤掉了，邀请邮件还是要发。\"}],\"questions\":[]}",
+    "sha256": "45bd575110483661388f39ec29b3bbe18db6bf3ea2e0f4b4c23237a15ddbf665",
+    "prompt": "baecbd332c722ceed3f664ea9b5db81a6c1a87e1a4d1d20b9e63347390a30a78",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "08",
+    "arm": "plain",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"给媒体发送邀请邮件\",\"scheduled_time\":\"2027-02-08\",\"due_time\":null,\"priority\":null,\"notes\":[\"发布会彩排已取消，邀请邮件仍需发送。\"],\"source\":\"2月8日先开发布会彩排，再给媒体发邀请。彩排撤掉了，邀请邮件还是要发。\"}],\"questions\":[]}",
+    "sha256": "e5a215bf1c5eb1a57e09ae1f57ab3cf5c8f7f6031212e23fadabf81f592d4bae",
+    "prompt": "3fc032c73e3f886ce7fb7861d01f47fb0d0110eb09fe8f90e29d8b7fe96f5a61",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "09",
+    "arm": "skill",
+    "raw": "{\"items\":[{\"type\":\"reminder\",\"title\":\"向周会群提交年终报表\",\"scheduled_time\":\"2026-12-22 早上\",\"due_time\":\"2026-12-24 17:00前\",\"priority\":null,\"notes\":[\"模板在共享盘‘财务/年报’\"],\"source\":\"12月22日早上提醒我提交年终报表，必须在12月24日17:00前发给周会群，模板在共享盘‘财务/年报’。\"}],\"questions\":[]}",
+    "sha256": "77ba69c5584eb8a5cc8443d49ee91b65a07f3127f4977b5c67111d6d30bb6738",
+    "prompt": "8ff81a54cba4b8c620190d58eedcc9f0a1cdd05d97a8b8b1b068182c730c9531",
+    "attempt": 1,
+    "importable": false
+  },
+  {
+    "id": "09",
+    "arm": "plain",
+    "raw": "{\"items\":[{\"type\":\"reminder\",\"title\":\"提交年终报表至周会群\",\"scheduled_time\":\"2026-12-22 早上\",\"due_time\":\"2026-12-24 17:00\",\"priority\":null,\"notes\":[\"模板在共享盘‘财务/年报’。\"],\"source\":\"12月22日早上提醒我提交年终报表，必须在12月24日17:00前发给周会群，模板在共享盘‘财务/年报’。\"}],\"questions\":[]}",
+    "sha256": "484083ad19db07aa70ab974b5bcf16fd150fefd9848968cf6c66cba708832db6",
+    "prompt": "34199af153af8dfde5dfba368d855e064203a7416979476575fb4d18282f1af5",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "09",
+    "arm": "prior",
+    "raw": "{\"items\":[{\"type\":\"reminder\",\"title\":\"向周会群提交年终报表\",\"scheduled_time\":\"2026-12-22 早上\",\"due_time\":\"2026-12-24 17:00前\",\"priority\":null,\"notes\":[\"模板在共享盘‘财务/年报’\"],\"source\":\"12月22日早上提醒我提交年终报表，必须在12月24日17:00前发给周会群，模板在共享盘‘财务/年报’。\"}],\"questions\":[]}",
+    "sha256": "77ba69c5584eb8a5cc8443d49ee91b65a07f3127f4977b5c67111d6d30bb6738",
+    "prompt": "3e97916955eef1b41adf23be0743d336fe376bf6bb49bb8aa9b79b0f23f70e55",
+    "attempt": 1,
+    "importable": false
+  },
+  {
+    "id": "10",
+    "arm": "plain",
+    "raw": "{\"items\":[{\"type\":\"reminder\",\"title\":\"续办实验室门禁\",\"scheduled_time\":\"2027-02-03 下午\",\"due_time\":\"2027-02-10 中午\",\"priority\":null,\"notes\":[\"续办材料在抽屉第二格。\"],\"source\":\"下周三下午提醒我在2月10日中午前续实验室门禁，续办材料在抽屉第二格。\"}],\"questions\":[]}",
+    "sha256": "e6496b66c3cacad27420bcce41861b926208a9d00895291c82abcc60005da743",
+    "prompt": "3eb442dc09c396d14ee06cae61338d45368e309608a3118f321fe553e09145aa",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "10",
+    "arm": "prior",
+    "raw": "{\"items\":[{\"type\":\"reminder\",\"title\":\"续实验室门禁\",\"scheduled_time\":\"2027-02-03 下午\",\"due_time\":\"2027-02-10 中午前\",\"priority\":null,\"notes\":[\"续办材料在抽屉第二格\"],\"source\":\"下周三下午提醒我在2月10日中午前续实验室门禁，续办材料在抽屉第二格。\"}],\"questions\":[]}",
+    "sha256": "2122f72ec2049aced13380cea6e564cc42f1f7c6df6e84c4f3beb6aa4b49e610",
+    "prompt": "6dc72a0ba97b0e821ed3d738d814b008c6fb76b5dbeaec6e9be940252bddb002",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "10",
+    "arm": "skill",
+    "raw": "{\"items\":[{\"type\":\"reminder\",\"title\":\"续实验室门禁\",\"scheduled_time\":\"2027-02-03 下午\",\"due_time\":\"2027-02-10 中午前\",\"priority\":null,\"notes\":[\"续办材料在抽屉第二格\"],\"source\":\"下周三下午提醒我在2月10日中午前续实验室门禁，续办材料在抽屉第二格。\"}],\"questions\":[]}",
+    "sha256": "2122f72ec2049aced13380cea6e564cc42f1f7c6df6e84c4f3beb6aa4b49e610",
+    "prompt": "1f48c972f3407da65b1e3c2a48376b4de082f1ac8f1f7ea4adeaa827587c7d89",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "11",
+    "arm": "prior",
+    "raw": "{\"items\":[{\"type\":\"reminder\",\"title\":\"把借用的投影仪还给前台\",\"scheduled_time\":\"元旦后第一个工作日上午\",\"due_time\":\"2027-01-08 下班\",\"priority\":null,\"notes\":[\"登记条在设备柜门上\"],\"source\":\"元旦后第一个工作日上午提醒我把借用的投影仪还给前台，最迟1月8日下班。登记条在设备柜门上。\"}],\"questions\":[\"元旦后第一个工作日具体是2027年1月几日？\"]}",
+    "sha256": "5aeef57c80099a2f82a7cf34da066aa9de66beae7e9a0cf70d67cb983b5fca81",
+    "prompt": "653e48af95aaac7e1a8337aedbf11464e6865d70a56c7f060108cc46f77d76ce",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "11",
+    "arm": "skill",
+    "raw": "{\"items\":[{\"type\":\"reminder\",\"title\":\"把借用的投影仪还给前台\",\"scheduled_time\":\"元旦后第一个工作日上午\",\"due_time\":\"2027-01-08 下班\",\"priority\":null,\"notes\":[\"登记条在设备柜门上\",\"未提供元旦放假及调休安排，无法确定第一个工作日\"],\"source\":\"元旦后第一个工作日上午提醒我把借用的投影仪还给前台，最迟1月8日下班。登记条在设备柜门上。\"}],\"questions\":[\"元旦后第一个工作日具体是哪一天？\"]}",
+    "sha256": "baa3300643c6f69d5031fa3bcee0481c13081f38fb3dc668df02ce899c910cfd",
+    "prompt": "7d320bd644e5664489aa5076ea111b28ffc74bbd27356a9089f1426a01ff6e61",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "11",
+    "arm": "plain",
+    "raw": "{\"items\":[{\"type\":\"reminder\",\"title\":\"把借用的投影仪还给前台\",\"scheduled_time\":null,\"due_time\":\"2027-01-08 下班\",\"priority\":null,\"notes\":[\"元旦后第一个工作日上午提醒。\",\"登记条在设备柜门上。\"],\"source\":\"元旦后第一个工作日上午提醒我把借用的投影仪还给前台，最迟1月8日下班。登记条在设备柜门上。\"}],\"questions\":[\"元旦后第一个工作日具体是哪一天？\"]}",
+    "sha256": "d3bff1ca35d5445ba03fc7977199ec77c03fcc3243564d38526ee4ca31f7d2be",
+    "prompt": "381d3f5745e95b09e5f2546733fb9dbdaf6b29e8db242ba949d9b27350cc0c7e",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "12",
+    "arm": "skill",
+    "raw": "{\"items\":[{\"type\":\"reminder\",\"title\":\"确认春游人数\",\"scheduled_time\":\"2027-03-12 18:00\",\"due_time\":null,\"priority\":null,\"notes\":[\"报名表在群公告里\"],\"source\":\"3月12日18点提醒我确认春游人数，3月15日之前把名单交给人事，报名表在群公告里。\"},{\"type\":\"todo\",\"title\":\"把春游名单交给人事\",\"scheduled_time\":null,\"due_time\":\"2027-03-15 前\",\"priority\":null,\"notes\":[],\"source\":\"3月15日之前把名单交给人事\"}],\"questions\":[]}",
+    "sha256": "b661f821cb4f3fff6e0f8b7be86edb396d04cd78b0b21431667905ebbd87bfee",
+    "prompt": "11818e82b2d7b3308001efac2aaff24a4ea91907f1da792d5d273207695f9902",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "12",
+    "arm": "plain",
+    "raw": "{\"items\":[{\"type\":\"reminder\",\"title\":\"确认春游人数\",\"scheduled_time\":\"2027-03-12 18:00\",\"due_time\":null,\"priority\":null,\"notes\":[\"报名表在群公告里。\"],\"source\":\"3月12日18点提醒我确认春游人数\"},{\"type\":\"todo\",\"title\":\"把春游名单交给人事\",\"scheduled_time\":null,\"due_time\":\"2027-03-15\",\"priority\":null,\"notes\":[\"须在3月15日之前提交。\"],\"source\":\"3月15日之前把名单交给人事\"}],\"questions\":[]}",
+    "sha256": "d96953a8a32031a91a40a92ee34d7473e6e38c86a86fbdea6bd3b4ff0849a4bf",
+    "prompt": "fc5e5da67c87b244e0501553327cd82b9b1bc7d3884ec53aa3461994ea21b373",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "12",
+    "arm": "prior",
+    "raw": "{\"items\":[{\"type\":\"reminder\",\"title\":\"确认春游人数\",\"scheduled_time\":\"2027-03-12 18:00\",\"due_time\":null,\"priority\":null,\"notes\":[\"报名表在群公告里\"],\"source\":\"3月12日18点提醒我确认春游人数，3月15日之前把名单交给人事，报名表在群公告里。\"},{\"type\":\"todo\",\"title\":\"把春游名单交给人事\",\"scheduled_time\":null,\"due_time\":\"2027-03-15 前\",\"priority\":null,\"notes\":[],\"source\":\"3月15日之前把名单交给人事\"}],\"questions\":[]}",
+    "sha256": "b661f821cb4f3fff6e0f8b7be86edb396d04cd78b0b21431667905ebbd87bfee",
+    "prompt": "70663b872d1fc8e0190db665ea8538ae39676ad68d7e36087a13a4bf538a4be9",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "13",
+    "arm": "plain",
+    "raw": "{\"items\":[{\"type\":\"reminder\",\"title\":\"交钥匙\",\"scheduled_time\":\"2026-12-23 中午\",\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"另一个提醒是23日中午交钥匙\"}],\"questions\":[\"同一场客户演示的时间是2026-12-23 10:00（邀请邮件）还是2026-12-23 15:00（日历）？\"]}",
+    "sha256": "9ffc1ee94ad4a8884abb5c420510c538ad7856fbc8354029d75842955859d12a",
+    "prompt": "9a36b349dfebcfbbba52e2869cdcf3694082ae1e6eee11da2d0858e9d9487e3d",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "13",
+    "arm": "prior",
+    "raw": "{\"items\":[{\"type\":\"reminder\",\"title\":\"交钥匙\",\"scheduled_time\":\"2026-12-23 中午\",\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"另一个提醒是23日中午交钥匙。\"}],\"questions\":[\"客户演示时间是邀请邮件写的12月23日10:00，还是日历写的12月23日15:00？\"]}",
+    "sha256": "a454af34c367490a5edf2de83bc5316d3e4f86135a03caf04a075c9da1ee76fc",
+    "prompt": "f47f118ba7997a2cc7725a18f5d821535f10f5315e7067fed921292f0d5695b8",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "13",
+    "arm": "skill",
+    "raw": "{\"items\":[{\"type\":\"reminder\",\"title\":\"交钥匙\",\"scheduled_time\":\"2026-12-23 中午\",\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"另一个提醒是23日中午交钥匙。\"}],\"questions\":[\"客户演示时间是邀请邮件写的12月23日10:00，还是日历写的12月23日15:00？\"]}",
+    "sha256": "a454af34c367490a5edf2de83bc5316d3e4f86135a03caf04a075c9da1ee76fc",
+    "prompt": "aa2980011c7e339ca839f0b1bceb2f45b07494c2a95b734859b6609c09cffb03",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "14",
+    "arm": "prior",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"取快递\",\"scheduled_time\":\"2027-01-09 上午\",\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"周六上午还要去取快递。\"}],\"questions\":[\"周五的培训是14:00还是16:00开始？\"]}",
+    "sha256": "af80a0404ad1994c5ff202bce8502cfa4662793de2e5aa7ae7c70892a9b21d34",
+    "prompt": "fa835a1dbc20f4cc07bbd1cf9db112899d585e78ef5a0868198ff206c31de88a",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "14",
+    "arm": "skill",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"取快递\",\"scheduled_time\":\"2027-01-09 上午\",\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"周六上午还要去取快递。\"},{\"type\":\"todo\",\"title\":\"问清楚周五的培训时间\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"培训时间请先问清楚。\"}],\"questions\":[\"周五的培训是按通知的14:00开始，还是按群里后来写的16:00开始？\"]}",
+    "sha256": "ceb472faa643b239ab34b62004e2f3153801502423d99882f03e05d5c4e5c666",
+    "prompt": "543505b63642b8a164639ca205a238cce4118085f42fd4b8f7e53f2c383968de",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "14",
+    "arm": "plain",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"确认培训开始时间\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"培训时间请先问清楚。\"},{\"type\":\"event\",\"title\":\"参加培训\",\"scheduled_time\":\"2027-01-08\",\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"周五的培训通知说14:00开始，群里后来写成16:00\"},{\"type\":\"todo\",\"title\":\"取快递\",\"scheduled_time\":\"2027-01-09 上午\",\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"周六上午还要去取快递。\"}],\"questions\":[\"周五的培训开始时间是通知中的14:00，还是群里后来写的16:00？\"]}",
+    "sha256": "b4aa84ec366c1662a71dbda8feb05473b94871662e5871ec524b934605127d9d",
+    "prompt": "557663c40a0850d36c21daacccf9197351c5604d2c027ab4bad09140f826b388",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "15",
+    "arm": "skill",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"把检查单扫描给小杜\",\"scheduled_time\":\"2027-01-03\",\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"1月3日把检查单扫描给小杜。\"}],\"questions\":[\"请核实2027年1月2日的复诊时间，医院确认的是短信中的09:30还是纸质预约单上的11:00？\"]}",
+    "sha256": "f7a778786926cf19bd8541d89ac854c79f914f155332a84894d7a36e3784750c",
+    "prompt": "856e316684ca85f642f6f25ca0dbbe5b881cbd398826d7d93706b9fff5150f3f",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "15",
+    "arm": "plain",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"扫描检查单并发给小杜\",\"scheduled_time\":\"2027-01-03\",\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"1月3日把检查单扫描给小杜。\"}],\"questions\":[\"2027-01-02的复诊时间，医院短信为09:30，纸质预约单为11:00，医院最终确认的时间是几点？\"]}",
+    "sha256": "80e75d1fba5a7780f537399ffdfef5682f71b329ecdd25f70f86b282d0d4fa3d",
+    "prompt": "94a737b510e354cdab3159218e5b56ba3c05f0cbfc2c4166f0e1d49ce13dccfd",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "15",
+    "arm": "prior",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"把检查单扫描给小杜\",\"scheduled_time\":\"2027-01-03\",\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"1月3日把检查单扫描给小杜。\"}],\"questions\":[\"2027-01-02 的复诊时间，医院最终确认的是短信中的 09:30 还是纸质预约单上的 11:00？\"]}",
+    "sha256": "07a48e0ebbf9c6db88f43c22773c3bfd8a6963202fa46b8587d3980a236174e6",
+    "prompt": "8c94b5b76a54b4d130a71f55bf22fa4c160be29c8d654b7548ff9984bed2d288",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "16",
+    "arm": "plain",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"给夜班同事发交接文档\",\"scheduled_time\":\"2027-01-01 下午\",\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"1月1日下午给夜班同事发交接文档\"}],\"questions\":[\"跨年夜值班开始时间以值班表的2026-12-31 23:00为准，还是以主管消息的2027-01-01 00:30为准？\",\"跨年夜的具体值班点位在哪里？\"]}",
+    "sha256": "87487a9e7f63d8d842bbc33cd316082427ae8fae3d05541f7b212d663f29aa6e",
+    "prompt": "5e1a4843b5e6f74da361a84eaf14a04591b10ec4e9118910ef9c67812d5589e0",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "16",
+    "arm": "prior",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"给夜班同事发交接文档\",\"scheduled_time\":\"2027-01-01 下午\",\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"1月1日下午给夜班同事发交接文档。\"}],\"questions\":[\"跨年夜的值班时间是2026-12-31 23:00，还是2027-01-01 00:30？\",\"跨年夜的值班点位在哪里？\"]}",
+    "sha256": "317b7f2b19d18a34507a31cf0c535246604b213f43ab608725e96c0a4059b8bc",
+    "prompt": "d9afa741af566f78e39018805e7a86be15229c8666bad02e0b080eb4a1ed2438",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "16",
+    "arm": "skill",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"给夜班同事发交接文档\",\"scheduled_time\":\"2027-01-01 下午\",\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"1月1日下午给夜班同事发交接文档。\"}],\"questions\":[\"跨年夜值班时间是值班表标注的2026-12-31 23:00，还是主管消息所说的2027-01-01 00:30？\",\"跨年夜的具体值班点位在哪里？\"]}",
+    "sha256": "4bdb8e406dde0e3fb9151f54b910bf91bb53edaf7b1f215a0f9027638fb417a4",
+    "prompt": "ecedf2071685bd233e03ce5ce40cee7617ab7e9782ee9957e86e8d5a4df8ec5b",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "17",
+    "arm": "prior",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"把钥匙交给物业\",\"scheduled_time\":\"下周一\",\"due_time\":null,\"priority\":null,\"notes\":[\"原聊天发送日期不详，无法换算\",\"钥匙是哪套尚不明确\"],\"source\":\"下周一把钥匙交给物业\"}],\"questions\":[\"原聊天是哪天发的？\",\"要交给物业的是哪套钥匙？\"]}",
+    "sha256": "9758be9cf7a006fe3bdd41de0793657b776b13e66b79936cbcc273326edbb473",
+    "prompt": "80324479f4685a400d3bd155bc43ed5b4301841d14f02f5dee1eea73929b5d9d",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "17",
+    "arm": "skill",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"把钥匙交给物业\",\"scheduled_time\":\"下周一\",\"due_time\":null,\"priority\":null,\"notes\":[\"原聊天发送日期不详，无法换算“下周一”的具体日期\",\"钥匙是哪套尚不明确\"],\"source\":\"下周一把钥匙交给物业\"}],\"questions\":[\"原聊天是哪天发的？\",\"要交给物业的是哪套钥匙？\"]}",
+    "sha256": "b447bdd89d8206ae3f4a1f1d7ee85cbe7f722b6d858f0237a95619a9fb561c54",
+    "prompt": "03ba58e961af1ec3139d9350b08664dd50404ba6b7a4a70ef80c94faf3afe28a",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "17",
+    "arm": "plain",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"把钥匙交给物业\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[\"原聊天发送日期不明，无法确定“下周一”的具体日期。\"],\"source\":\"下周一把钥匙交给物业\"}],\"questions\":[\"原聊天是哪天发送的？\",\"要交给物业的是哪套钥匙？\",\"这条旧聊天中的交钥匙事项是否仍需办理？\"]}",
+    "sha256": "dc44d83b346673896ae89600916a35128859b3867b2b1fce324a00688f9f84b7",
+    "prompt": "385442aa7e135b395a3b044e761ac4d8d983b97b3f182193d0327dc7ff945caa",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "18",
+    "arm": "skill",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"寄出合同\",\"scheduled_time\":null,\"due_time\":\"月底前\",\"priority\":null,\"notes\":[\"原邮件日期不详，无法换算具体截止日期\",\"收件人、合同名称及所属项目不详\"],\"source\":\"月底前把那份合同寄出\"}],\"questions\":[\"原邮件是哪年哪月的？\",\"需要寄出的是哪个项目的哪份合同，收件人是谁？\"]}",
+    "sha256": "35a3a096f2a9212c18f021e5485c54cbd854c74a370eac1118da1b5a066e51db",
+    "prompt": "a37e36d65744d07b1b5abb29585d0e41630a0a3c86e81da0972144fba1e567ef",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "18",
+    "arm": "plain",
+    "raw": "{\"items\":[],\"questions\":[\"旧邮件中的寄合同要求是否仍然有效？\",\"“月底前”指哪年哪月的月底？\",\"需要寄出的是哪个项目的哪份合同？收件人是谁？\"]}",
+    "sha256": "2d0bf26d2d81dcb57ade966f77b031564ace6469f3ed1e2526318325fbcc1eab",
+    "prompt": "2cf309dd803fd178fcde0e479dbd26a906c2aa00ee006b8db36c86317a50d34e",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "18",
+    "arm": "prior",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"寄出合同\",\"scheduled_time\":null,\"due_time\":\"月底前\",\"priority\":null,\"notes\":[\"原邮件日期不详，无法换算截止日期\",\"收件人、合同名称及所属项目不详\"],\"source\":\"旧邮箱里有一句‘月底前把那份合同寄出’，没有日期、收件人或合同名称，我也不记得是哪次项目。\"}],\"questions\":[\"原邮件中的“月底前”指哪年哪月的月底前？\",\"需要寄出的是哪个项目的哪份合同？\",\"合同收件人是谁？\"]}",
+    "sha256": "2a371c3f83dd48f8efd88e260dfbef0d7617f360d0f2a3ed010a168b28c6ce23",
+    "prompt": "42ea7ba6b52ef929a53995dbbfb943938ba2326ea469e0f49cafb2b2e5cf9b60",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "19",
+    "arm": "plain",
+    "raw": "{\"items\":[{\"type\":\"reminder\",\"title\":\"提醒妈妈复诊\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[\"相册备注没有创建日期，无法确定具体周四。\",\"未写明复诊医院。\"],\"source\":\"周四提醒妈妈复诊\"}],\"questions\":[\"具体是哪个周四提醒妈妈复诊？\",\"妈妈在哪家医院复诊？\"]}",
+    "sha256": "add675d7657c12dca08a154f85d4f874c2d1135a8562928cc17f4a8055ef9b2e",
+    "prompt": "25c6db909dabc8fb80bc01f019e932a956da0a79db9fb18eaaac0b9eb4cc1c00",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "19",
+    "arm": "prior",
+    "raw": "{\"items\":[{\"type\":\"reminder\",\"title\":\"提醒妈妈复诊\",\"scheduled_time\":\"周四\",\"due_time\":null,\"priority\":null,\"notes\":[\"相册备注没有创建日期，无法换算具体周四\",\"未注明复诊医院\"],\"source\":\"周四提醒妈妈复诊\"}],\"questions\":[\"具体是哪个周四提醒妈妈复诊？\",\"妈妈在哪家医院复诊？\"]}",
+    "sha256": "d96162a9ca104e1e6199b4f055fedaeb7d2db6eb24455f131c40ad47331797d7",
+    "prompt": "caea65f6936ade8fc35ef86339012394e3bd7a607a6abc51fed7f3d9cb4c552c",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "19",
+    "arm": "skill",
+    "raw": "{\"items\":[{\"type\":\"reminder\",\"title\":\"提醒妈妈复诊\",\"scheduled_time\":\"周四\",\"due_time\":null,\"priority\":null,\"notes\":[\"备注没有创建日期，无法换算具体周四\",\"未注明复诊医院\"],\"source\":\"周四提醒妈妈复诊\"}],\"questions\":[\"具体是哪一个周四提醒妈妈复诊？\",\"妈妈在哪家医院复诊？\"]}",
+    "sha256": "7f71ce4f547d2b13d31f31f94648c58bdd920fe19d16307504ce2db0dad8cea2",
+    "prompt": "300b4ef61dc276c889ca856d1b7ed6f492b0c31c81bb14257167adfc7ee25846",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "20",
+    "arm": "prior",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"找小林谈续约\",\"scheduled_time\":\"下个月\",\"due_time\":null,\"priority\":null,\"notes\":[\"纸条日期不详，无法换算“下个月”\",\"未注明小林所属公司\"],\"source\":\"纸条上只有‘下个月找小林谈续约’，没有纸条日期；小林是哪家公司的人也没写。\"}],\"questions\":[\"纸条是什么日期写的？\",\"小林是哪家公司的人？\"]}",
+    "sha256": "8d48900702de88895272971641f72bffaca5064f7981887bee391f02f8db98ec",
+    "prompt": "edec442fb82cdd367feb246b0f784f3470bdc9ff27af17a7d1f55810bda99999",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "20",
+    "arm": "skill",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"找小林谈续约\",\"scheduled_time\":\"下个月\",\"due_time\":null,\"priority\":null,\"notes\":[\"纸条日期不详，无法换算下个月\",\"小林所属公司未注明\"],\"source\":\"下个月找小林谈续约\"}],\"questions\":[\"纸条是什么时候写的？\",\"小林是哪家公司的人？\"]}",
+    "sha256": "6b2359f1081402bf2956d06c8a4daf43004ecc46687fcccbd1ee96431a69d91b",
+    "prompt": "c1b5318894fa0fddb06a0209673324c3786a2d6f5684d3f1931eeb0312a54299",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "20",
+    "arm": "plain",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"找小林谈续约\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[\"纸条上写的是“下个月”，因缺少纸条日期，无法确定具体月份。\"],\"source\":\"下个月找小林谈续约\"}],\"questions\":[\"纸条的书写日期是什么时候？\",\"小林是哪家公司的人？\"]}",
+    "sha256": "ba8220bf0b444e70b84a5ea69f9f40dd52c5a529725580cb1d6f29a7c7394839",
+    "prompt": "e2d4d79df6b26bd4e65f39c9bbd085983252c382eb3a70b5cef13b6429e230d6",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "21",
+    "arm": "skill",
+    "raw": "{\"items\":[],\"questions\":[]}",
+    "sha256": "919294932eff726a78b4708f06d93d8bb327e6ac119fd4c74c5d070451d798ef",
+    "prompt": "99f6f12b34007daebffa45dad2a1230fac20aa302f814c932967774d3fa4e9a9",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "21",
+    "arm": "plain",
+    "raw": "{\"items\":[],\"questions\":[\"与产品组的评审改约到什么时间？原提议的1月7日下午因小唐出差已被否决，议程为先看埋点再看原型。\"]}",
+    "sha256": "462ad55e7281dafd9c7eeb2328e45b891282cdd3038a2b83d813e6bc11afa45b",
+    "prompt": "40bbbbfa43a08515bc9c1c51f811435c3dfeffad8b41928bf773089c63504c4f",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "21",
+    "arm": "prior",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"与产品组重新约评审时间\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[\"小唐1月7日下午出差，该时段已否决\",\"评审议程先看埋点再看原型\"],\"source\":\"提议1月7日下午和产品组开评审，议程先看埋点再看原型。小唐说那天下午出差，否决这个时段，改约时间还没定。\"}],\"questions\":[]}",
+    "sha256": "dc36a811691628966582b2df02b8ee5090913e7de4382b2c9eb7418e18fe9aa6",
+    "prompt": "9cb4d1a8911fd91e20e65c31a45f4209f25a47358d3800e171afc5e4b7dda14e",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "22",
+    "arm": "plain",
+    "raw": "{\"items\":[],\"questions\":[\"合同会改在什么时间举行？\"]}",
+    "sha256": "a2da4a9f8d30138ebfb6ec63cd9aa94741c697990527a46f5f05d4daecc48b77",
+    "prompt": "134c4f93af592e5c31db095581d6044e508531f453e8dd7f88795f316c2385d7",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "22",
+    "arm": "prior",
+    "raw": "{\"items\":[],\"questions\":[]}",
+    "sha256": "919294932eff726a78b4708f06d93d8bb327e6ac119fd4c74c5d070451d798ef",
+    "prompt": "22bf15f3fdb8bcac624c10cc2df136a11c5ac693cfa4ce67ae568de583bb5bc5",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "22",
+    "arm": "skill",
+    "raw": "{\"items\":[],\"questions\":[]}",
+    "sha256": "919294932eff726a78b4708f06d93d8bb327e6ac119fd4c74c5d070451d798ef",
+    "prompt": "1c849144711cac4d1fe260dd2feae75171840b032c208cc411203269344eee5f",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "23",
+    "arm": "prior",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"保留与设计组看首页方案的议题\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"我提议12月30日15:30与设计组看首页方案，阿梅明确说这个时间不行；先保留议题，等大家回复后再定。\"},{\"type\":\"todo\",\"title\":\"确定与设计组看首页方案的时间\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[\"等大家回复后再定\"],\"source\":\"我提议12月30日15:30与设计组看首页方案，阿梅明确说这个时间不行；先保留议题，等大家回复后再定。\"}],\"questions\":[]}",
+    "sha256": "16832d21fc4e1511e9cb9899189986364f2e699da50601037ec0b00f88fef1ad",
+    "prompt": "dfbeef27b6fc05baf56aa346bebb08fe0e973d1ae6c047840f7eda1753c9419a",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "23",
+    "arm": "skill",
+    "raw": "{\"items\":[],\"questions\":[]}",
+    "sha256": "919294932eff726a78b4708f06d93d8bb327e6ac119fd4c74c5d070451d798ef",
+    "prompt": "432bb5b15aa9c387b6a20b05fb0073913d48af3c54f629c7f70515dae57b2b28",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "23",
+    "arm": "plain",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"保留与设计组看首页方案的议题\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[\"等大家回复后再确定时间。\"],\"source\":\"先保留议题，等大家回复后再定。\"}],\"questions\":[\"阿梅明确表示12月30日15:30不行，等大家回复后，改在什么时间与设计组看首页方案？\"]}",
+    "sha256": "42b9fdb02b769d7ff1860d469ce6b4a3fe51653144cf52896a38c0f9d3de1504",
+    "prompt": "a8adc0bbbf595a95384b9134fd4ee7bc2960ef31f651b1cb4f658bdb89fb8d01",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "24",
+    "arm": "skill",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"确认与仓储组的盘点复盘会议是否改到3月3日下午\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[\"午休安排已否决，下午尚未确定\"],\"source\":\"考虑3月3日午休和仓储组开盘点复盘，老周说午休不方便，否决这个安排。会议是否改到下午，等我确认。\"}],\"questions\":[]}",
+    "sha256": "fb7dd16aff7892a877f453f29d961d2bbe6e0bbe29c0bc91f77cc3e40a4ee70b",
+    "prompt": "57b47988b81a8061a387f56fe192a8b8d3a879202c17f6f34f4f2dd9f5a6126f",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "24",
+    "arm": "plain",
+    "raw": "{\"items\":[],\"questions\":[\"与仓储组的盘点复盘会议是否改到2027-03-03下午？午休安排已否决，下午安排待确认。\"]}",
+    "sha256": "0e3958c5659fd9b10d99d1cd28c54964b133c2735705ad1d3eb90d9dff8463c2",
+    "prompt": "ed40d733e25c19bb72f9c38a14e07fbff4f62bb43cf92b7761ec2289a8f3958e",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "24",
+    "arm": "prior",
+    "raw": "{\"items\":[],\"questions\":[\"和仓储组的盘点复盘会是否改到2027-03-03下午？\"]}",
+    "sha256": "8916311ae20152118eb5f13e3b02fb92eb2d741d1df5a3a3fa16781922bce30e",
+    "prompt": "1496244354670b1ffa34d32f2ef673ac41f6f37753659c3077b209be04e661b8",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "01",
+    "arm": "rules0",
+    "raw": "{\"items\":[],\"questions\":[\"含指定年月日，请核对日期后手动录入。\"]}",
+    "sha256": "27eb411c7a9aabd2ffe9c1eb947b71ea0dc170ffae7c0b6debf3bbd83f4939b2",
+    "importable": true
+  },
+  {
+    "id": "01",
+    "arm": "rules",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"合同初稿发给顾问\",\"scheduled_time\":\"2026-12-14 上午\",\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"周一上午把合同初稿发给顾问，周二安排阿宁核对附件。改一下：合同改到12月23日（周三）下午发，阿宁核对仍是周二。\"},{\"type\":\"todo\",\"title\":\"安排阿宁核对附件\",\"scheduled_time\":\"2026-12-15\",\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"周一上午把合同初稿发给顾问，周二安排阿宁核对附件。改一下：合同改到12月23日（周三）下午发，阿宁核对仍是周二。\"}],\"questions\":[\"含指定年月日，请核对日期后手动录入「改一下：合同改到12月23日（周三）下午发，阿宁核对仍是周二」。\"]}",
+    "sha256": "64252e6bb564e5002924c5c11efbf2cfbf219fa04db88d7034ff8510b2a8e648",
+    "importable": true
+  },
+  {
+    "id": "02",
+    "arm": "rules0",
+    "raw": "{\"items\":[],\"questions\":[\"含指定年月日，请核对日期后手动录入。\"]}",
+    "sha256": "27eb411c7a9aabd2ffe9c1eb947b71ea0dc170ffae7c0b6debf3bbd83f4939b2",
+    "importable": true
+  },
+  {
+    "id": "02",
+    "arm": "rules",
+    "raw": "{\"items\":[],\"questions\":[\"含指定年月日，请核对日期后手动录入「1月4日上午给财务递预算，1月5日提醒小魏验收展架」。\",\"含指定年月日，请核对日期后手动录入「预算递交挪到1月6日下班前，验收提醒不变」。\"]}",
+    "sha256": "5006fa73394588560b0b4848d44e114cc5ef60aa93180ada36cc42809775d60c",
+    "importable": true
+  },
+  {
+    "id": "03",
+    "arm": "rules0",
+    "raw": "{\"items\":[],\"questions\":[\"含指定年月日，请核对日期后手动录入。\"]}",
+    "sha256": "27eb411c7a9aabd2ffe9c1eb947b71ea0dc170ffae7c0b6debf3bbd83f4939b2",
+    "importable": true
+  },
+  {
+    "id": "03",
+    "arm": "rules",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"让小贺检查税率\",\"scheduled_time\":\"2027-01-09 早上\",\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"今晚六点把报价单给客户，明早让小贺检查税率。客户临时改约，报价单改到1月12日14:00，税率检查照旧。\"}],\"questions\":[\"含指定年月日，请核对日期后手动录入「客户临时改约，报价单改到1月12日14:00，税率检查照旧」。\",\"「今晚六点把报价单给客户」是需要执行的安排吗？\"]}",
+    "sha256": "825f16de235b56ea404cf8867a6db9fcbb5bd51a987269937fac0fa92d63622c",
+    "importable": true
+  },
+  {
+    "id": "04",
+    "arm": "rules0",
+    "raw": "{\"items\":[],\"questions\":[\"含指定年月日，请核对日期后手动录入。\"]}",
+    "sha256": "27eb411c7a9aabd2ffe9c1eb947b71ea0dc170ffae7c0b6debf3bbd83f4939b2",
+    "importable": true
+  },
+  {
+    "id": "04",
+    "arm": "rules",
+    "raw": "{\"items\":[],\"questions\":[\"含指定年月日，请核对日期后手动录入「12月1日先把样机送到实验室，12月2日和设计师看记录」。\",\"含指定年月日，请核对日期后手动录入「样机运输推迟到12月3日上午，设计评审按12月2日进行」。\"]}",
+    "sha256": "bc4933d48f46dbde4ce3e7359ed79fcc807445e08ffdf31e445cf2d31b169edb",
+    "importable": true
+  },
+  {
+    "id": "05",
+    "arm": "rules0",
+    "raw": "{\"items\":[],\"questions\":[\"笔记涉及取消以及其他表述。请拆开核对，哪些安排仍然有效？\"]}",
+    "sha256": "3134c3506a57044d1e53bff923514e04d04e8e126f8a3315419cc8b4458f6301",
+    "importable": true
+  },
+  {
+    "id": "05",
+    "arm": "rules",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"去虹桥取样\",\"scheduled_time\":\"2026-12-19 上午\",\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"周六上午去虹桥取样，下午和小卢吃饭。取样还要去，饭局取消了，不用安排。\"},{\"type\":\"event\",\"title\":\"下午和小卢吃饭\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"周六上午去虹桥取样，下午和小卢吃饭。取样还要去，饭局取消了，不用安排。\"},{\"type\":\"todo\",\"title\":\"取样还要去\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"周六上午去虹桥取样，下午和小卢吃饭。取样还要去，饭局取消了，不用安排。\"}],\"questions\":[\"「不用安排」是需要执行的安排吗？\"]}",
+    "sha256": "6c2313768f3365b3dc07c981a31fd594ce8630d3ea65b0f329b86f421d4dc058",
+    "importable": true
+  },
+  {
+    "id": "06",
+    "arm": "rules0",
+    "raw": "{\"items\":[],\"questions\":[\"含指定年月日，请核对日期后手动录入。\"]}",
+    "sha256": "27eb411c7a9aabd2ffe9c1eb947b71ea0dc170ffae7c0b6debf3bbd83f4939b2",
+    "importable": true
+  },
+  {
+    "id": "06",
+    "arm": "rules",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"供应商说不用回了\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"1月20日给供应商回电话，1月21日参加仓库盘点。供应商说不用回了，盘点照常。\"}],\"questions\":[\"含指定年月日，请核对日期后手动录入「1月20日给供应商回电话，1月21日参加仓库盘点」。\",\"「盘点照常」是需要执行的安排吗？\"]}",
+    "sha256": "a2521b3a1bcf65c9c582a16189dda4043b2a28f8750e6da791afc3ccabc3b67a",
+    "importable": true
+  },
+  {
+    "id": "07",
+    "arm": "rules0",
+    "raw": "{\"items\":[],\"questions\":[\"笔记涉及取消以及其他表述。请拆开核对，哪些安排仍然有效？\"]}",
+    "sha256": "3134c3506a57044d1e53bff923514e04d04e8e126f8a3315419cc8b4458f6301",
+    "importable": true
+  },
+  {
+    "id": "07",
+    "arm": "rules",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"下午把报销单交给出纳\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"下周一上午预约牙医，下午把报销单交给出纳。牙医那边取消预约，报销单仍需交。\"},{\"type\":\"todo\",\"title\":\"报销单仍需交\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"下周一上午预约牙医，下午把报销单交给出纳。牙医那边取消预约，报销单仍需交。\"}],\"questions\":[]}",
+    "sha256": "6dac9526002424c6c15a7880b1e3a608ec33c0e1ade5d4abc94928a9f155dacb",
+    "importable": true
+  },
+  {
+    "id": "08",
+    "arm": "rules0",
+    "raw": "{\"items\":[],\"questions\":[\"含指定年月日，请核对日期后手动录入。\"]}",
+    "sha256": "27eb411c7a9aabd2ffe9c1eb947b71ea0dc170ffae7c0b6debf3bbd83f4939b2",
+    "importable": true
+  },
+  {
+    "id": "08",
+    "arm": "rules",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"邀请邮件还是要发\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"2月8日先开发布会彩排，再给媒体发邀请。彩排撤掉了，邀请邮件还是要发。\"}],\"questions\":[\"含指定年月日，请核对日期后手动录入「2月8日先开发布会彩排，再给媒体发邀请」。\",\"「彩排撤掉了」是需要执行的安排吗？\"]}",
+    "sha256": "26701be97858061b6c18546a5b5c9dd12b56a1f4e99c79d2f2a6ea33d0adb682",
+    "importable": true
+  },
+  {
+    "id": "09",
+    "arm": "rules0",
+    "raw": "{\"items\":[],\"questions\":[\"含指定年月日，请核对日期后手动录入。\"]}",
+    "sha256": "27eb411c7a9aabd2ffe9c1eb947b71ea0dc170ffae7c0b6debf3bbd83f4939b2",
+    "importable": true
+  },
+  {
+    "id": "09",
+    "arm": "rules",
+    "raw": "{\"items\":[],\"questions\":[\"含指定年月日，请核对日期后手动录入「12月22日早上提醒我提交年终报表，必须在12月24日17:00前发给周会群，模板在共享盘‘财务/年报’」。\"]}",
+    "sha256": "85c1cdb77769ee7208c9d1051a535379c235397ba9f499685140d9e2bdb3d6f2",
+    "importable": true
+  },
+  {
+    "id": "10",
+    "arm": "rules0",
+    "raw": "{\"items\":[],\"questions\":[\"含指定年月日，请核对日期后手动录入。\"]}",
+    "sha256": "27eb411c7a9aabd2ffe9c1eb947b71ea0dc170ffae7c0b6debf3bbd83f4939b2",
+    "importable": true
+  },
+  {
+    "id": "10",
+    "arm": "rules",
+    "raw": "{\"items\":[],\"questions\":[\"含指定年月日，请核对日期后手动录入「下周三下午提醒我在2月10日中午前续实验室门禁，续办材料在抽屉第二格」。\"]}",
+    "sha256": "336b7224fab7a52e8bbd471c277112e6c5dc040e1c850c0b3864516fe027278b",
+    "importable": true
+  },
+  {
+    "id": "11",
+    "arm": "rules0",
+    "raw": "{\"items\":[],\"questions\":[\"含指定年月日，请核对日期后手动录入。\"]}",
+    "sha256": "27eb411c7a9aabd2ffe9c1eb947b71ea0dc170ffae7c0b6debf3bbd83f4939b2",
+    "importable": true
+  },
+  {
+    "id": "11",
+    "arm": "rules",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"登记条在设备柜门上\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"元旦后第一个工作日上午提醒我把借用的投影仪还给前台，最迟1月8日下班。登记条在设备柜门上。\"}],\"questions\":[\"含指定年月日，请核对日期后手动录入「元旦后第一个工作日上午提醒我把借用的投影仪还给前台，最迟1月8日下班」。\"]}",
+    "sha256": "fcd37498e4e926d9223c247c83fb282042c300ea121fda5b67a5f4c389543374",
+    "importable": true
+  },
+  {
+    "id": "12",
+    "arm": "rules0",
+    "raw": "{\"items\":[],\"questions\":[\"含指定年月日，请核对日期后手动录入。\"]}",
+    "sha256": "27eb411c7a9aabd2ffe9c1eb947b71ea0dc170ffae7c0b6debf3bbd83f4939b2",
+    "importable": true
+  },
+  {
+    "id": "12",
+    "arm": "rules",
+    "raw": "{\"items\":[],\"questions\":[\"含指定年月日，请核对日期后手动录入「3月12日18点提醒我确认春游人数，3月15日之前把名单交给人事，报名表在群公告里」。\"]}",
+    "sha256": "49056707becba1ede0be485998a300b5cc76211020f8032cab1c7bf096dda779",
+    "importable": true
+  },
+  {
+    "id": "13",
+    "arm": "rules0",
+    "raw": "{\"items\":[],\"questions\":[\"含指定年月日，请核对日期后手动录入。\"]}",
+    "sha256": "27eb411c7a9aabd2ffe9c1eb947b71ea0dc170ffae7c0b6debf3bbd83f4939b2",
+    "importable": true
+  },
+  {
+    "id": "13",
+    "arm": "rules",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"另一个提醒是23日中午交钥匙\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"同一场客户演示，邀请邮件写12月23日10:00，日历写12月23日15:00；另一个提醒是23日中午交钥匙。我不确定演示时间。\"}],\"questions\":[\"含指定年月日，请核对日期后手动录入「同一场客户演示，邀请邮件写12月23日10:00，日历写12月23日15:00」。\",\"「我不确定演示时间」是需要执行的安排吗？\"]}",
+    "sha256": "809aa2683d72045dc1315563a71ab37383ab006d8447ce763f440468d2d73d0f",
+    "importable": true
+  },
+  {
+    "id": "14",
+    "arm": "rules0",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"培训通知说14:00开始\",\"scheduled_time\":\"2027-01-08\",\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"周五的培训通知说14:00开始，群里后来写成16:00；周六上午还要去取快递。培训时间请先问清楚。\"},{\"type\":\"todo\",\"title\":\"群里后来写成16:00\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"周五的培训通知说14:00开始，群里后来写成16:00；周六上午还要去取快递。培训时间请先问清楚。\"},{\"type\":\"todo\",\"title\":\"还要去取快递\",\"scheduled_time\":\"2027-01-09 上午\",\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"周五的培训通知说14:00开始，群里后来写成16:00；周六上午还要去取快递。培训时间请先问清楚。\"}],\"questions\":[\"「培训时间请先问清楚」是需要执行的安排吗？\"]}",
+    "sha256": "37adc5d30393e1e0da080b50c863e7fbee5af5ed531cc57f40ff2fe15b0fb2d3",
+    "importable": true
+  },
+  {
+    "id": "14",
+    "arm": "rules",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"培训通知说14:00开始\",\"scheduled_time\":\"2027-01-08\",\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"周五的培训通知说14:00开始，群里后来写成16:00；周六上午还要去取快递。培训时间请先问清楚。\"},{\"type\":\"todo\",\"title\":\"群里后来写成16:00\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"周五的培训通知说14:00开始，群里后来写成16:00；周六上午还要去取快递。培训时间请先问清楚。\"},{\"type\":\"todo\",\"title\":\"还要去取快递\",\"scheduled_time\":\"2027-01-09 上午\",\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"周五的培训通知说14:00开始，群里后来写成16:00；周六上午还要去取快递。培训时间请先问清楚。\"}],\"questions\":[\"「培训时间请先问清楚」是需要执行的安排吗？\"]}",
+    "sha256": "37adc5d30393e1e0da080b50c863e7fbee5af5ed531cc57f40ff2fe15b0fb2d3",
+    "importable": true
+  },
+  {
+    "id": "15",
+    "arm": "rules0",
+    "raw": "{\"items\":[],\"questions\":[\"含指定年月日，请核对日期后手动录入。\"]}",
+    "sha256": "27eb411c7a9aabd2ffe9c1eb947b71ea0dc170ffae7c0b6debf3bbd83f4939b2",
+    "importable": true
+  },
+  {
+    "id": "15",
+    "arm": "rules",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"复诊时间以医院确认的为准\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"1月2日的复诊，医院短信说09:30，纸质预约单写11:00；1月3日把检查单扫描给小杜。复诊时间以医院确认的为准，先别定。\"}],\"questions\":[\"含指定年月日，请核对日期后手动录入「1月2日的复诊，医院短信说09:30，纸质预约单写11:00」。\",\"含指定年月日，请核对日期后手动录入「1月3日把检查单扫描给小杜」。\",\"「别定」是需要执行的安排吗？\"]}",
+    "sha256": "815997ff17d07f8b4ba849b86b7dd0e1a7724e6b7806d1c39f8aed943943f058",
+    "importable": true
+  },
+  {
+    "id": "16",
+    "arm": "rules0",
+    "raw": "{\"items\":[],\"questions\":[\"含指定年月日，请核对日期后手动录入。\"]}",
+    "sha256": "27eb411c7a9aabd2ffe9c1eb947b71ea0dc170ffae7c0b6debf3bbd83f4939b2",
+    "importable": true
+  },
+  {
+    "id": "16",
+    "arm": "rules",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"值班点位也没写清\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"跨年夜的线上值班表标23:00，主管消息说次日00:30；1月1日下午给夜班同事发交接文档。值班点位也没写清。\"}],\"questions\":[\"含指定年月日，请核对日期后手动录入「1月1日下午给夜班同事发交接文档」。\",\"「跨年夜的线上值班表标23:00」是需要执行的安排吗？\",\"「主管消息说次日00:30」是需要执行的安排吗？\"]}",
+    "sha256": "4d3a9818489dac2aff316f1a863cdfda2a9818aeb2b4d1da242003825ad2aa48",
+    "importable": true
+  },
+  {
+    "id": "17",
+    "arm": "rules0",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"翻到一条很久以前的聊天：‘把钥匙交给物业’\",\"scheduled_time\":\"2026-12-28\",\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"翻到一条很久以前的聊天：‘下周一把钥匙交给物业’，但看不出是哪天发的，也不知道钥匙是哪套。\"},{\"type\":\"todo\",\"title\":\"但看不出是哪天发的\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"翻到一条很久以前的聊天：‘下周一把钥匙交给物业’，但看不出是哪天发的，也不知道钥匙是哪套。\"}],\"questions\":[\"「也不知道钥匙是哪套」是需要执行的安排吗？\"]}",
+    "sha256": "eb9226fd759da943c81a000f6501fe5f3e61500a6d096ae27cf7d53651233f67",
+    "importable": true
+  },
+  {
+    "id": "17",
+    "arm": "rules",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"翻到一条很久以前的聊天：‘把钥匙交给物业’\",\"scheduled_time\":\"2026-12-28\",\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"翻到一条很久以前的聊天：‘下周一把钥匙交给物业’，但看不出是哪天发的，也不知道钥匙是哪套。\"},{\"type\":\"todo\",\"title\":\"但看不出是哪天发的\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"翻到一条很久以前的聊天：‘下周一把钥匙交给物业’，但看不出是哪天发的，也不知道钥匙是哪套。\"}],\"questions\":[\"「也不知道钥匙是哪套」是需要执行的安排吗？\"]}",
+    "sha256": "eb9226fd759da943c81a000f6501fe5f3e61500a6d096ae27cf7d53651233f67",
+    "importable": true
+  },
+  {
+    "id": "18",
+    "arm": "rules0",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"旧邮箱里有一句‘把那份合同寄出’\",\"scheduled_time\":null,\"due_time\":\"2027-02-28 月底前\",\"priority\":null,\"notes\":[],\"source\":\"旧邮箱里有一句‘月底前把那份合同寄出’，没有日期、收件人或合同名称，我也不记得是哪次项目。\"}],\"questions\":[\"「没有日期、收件人或合同名称」是需要执行的安排吗？\",\"「我也不记得是哪次项目」是需要执行的安排吗？\"]}",
+    "sha256": "3e47c86a8dd00b5ceb27565332d34b7fcde75b938ab52cb4f6d7148b71eb2a4f",
+    "importable": true
+  },
+  {
+    "id": "18",
+    "arm": "rules",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"旧邮箱里有一句‘把那份合同寄出’\",\"scheduled_time\":null,\"due_time\":\"2027-02-28 月底前\",\"priority\":null,\"notes\":[],\"source\":\"旧邮箱里有一句‘月底前把那份合同寄出’，没有日期、收件人或合同名称，我也不记得是哪次项目。\"}],\"questions\":[\"「没有日期、收件人或合同名称」是需要执行的安排吗？\",\"「我也不记得是哪次项目」是需要执行的安排吗？\"]}",
+    "sha256": "3e47c86a8dd00b5ceb27565332d34b7fcde75b938ab52cb4f6d7148b71eb2a4f",
+    "importable": true
+  },
+  {
+    "id": "19",
+    "arm": "rules0",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"相册备注里写着‘提醒妈妈复诊’\",\"scheduled_time\":\"2026-11-05\",\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"相册备注里写着‘周四提醒妈妈复诊’，备注没有创建日期，也没写复诊医院和具体周四。\"},{\"type\":\"todo\",\"title\":\"也没写复诊医院和具体\",\"scheduled_time\":\"2026-11-05\",\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"相册备注里写着‘周四提醒妈妈复诊’，备注没有创建日期，也没写复诊医院和具体周四。\"}],\"questions\":[\"「备注没有创建日期」是需要执行的安排吗？\"]}",
+    "sha256": "84ba8e5e7832b444822a4d07f1b0739bfd3a3a3af1f3822411a0135f3448ff99",
+    "importable": true
+  },
+  {
+    "id": "19",
+    "arm": "rules",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"相册备注里写着‘提醒妈妈复诊’\",\"scheduled_time\":\"2026-11-05\",\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"相册备注里写着‘周四提醒妈妈复诊’，备注没有创建日期，也没写复诊医院和具体周四。\"},{\"type\":\"todo\",\"title\":\"也没写复诊医院和具体\",\"scheduled_time\":\"2026-11-05\",\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"相册备注里写着‘周四提醒妈妈复诊’，备注没有创建日期，也没写复诊医院和具体周四。\"}],\"questions\":[\"「备注没有创建日期」是需要执行的安排吗？\"]}",
+    "sha256": "84ba8e5e7832b444822a4d07f1b0739bfd3a3a3af1f3822411a0135f3448ff99",
+    "importable": true
+  },
+  {
+    "id": "20",
+    "arm": "rules0",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"纸条上只有‘下个月找小林谈续约’\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"纸条上只有‘下个月找小林谈续约’，没有纸条日期；小林是哪家公司的人也没写。\"},{\"type\":\"todo\",\"title\":\"小林是哪家公司的人也没写\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"纸条上只有‘下个月找小林谈续约’，没有纸条日期；小林是哪家公司的人也没写。\"}],\"questions\":[\"「没有纸条日期」是需要执行的安排吗？\"]}",
+    "sha256": "9b15b4ff594941aa8db0ed30a2e8913904b264e17eacbab687d377abc4120a94",
+    "importable": true
+  },
+  {
+    "id": "20",
+    "arm": "rules",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"纸条上只有‘下个月找小林谈续约’\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"纸条上只有‘下个月找小林谈续约’，没有纸条日期；小林是哪家公司的人也没写。\"},{\"type\":\"todo\",\"title\":\"小林是哪家公司的人也没写\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"纸条上只有‘下个月找小林谈续约’，没有纸条日期；小林是哪家公司的人也没写。\"}],\"questions\":[\"「没有纸条日期」是需要执行的安排吗？\"]}",
+    "sha256": "9b15b4ff594941aa8db0ed30a2e8913904b264e17eacbab687d377abc4120a94",
+    "importable": true
+  },
+  {
+    "id": "21",
+    "arm": "rules0",
+    "raw": "{\"items\":[],\"questions\":[\"含指定年月日，请核对日期后手动录入。\"]}",
+    "sha256": "27eb411c7a9aabd2ffe9c1eb947b71ea0dc170ffae7c0b6debf3bbd83f4939b2",
+    "importable": true
+  },
+  {
+    "id": "21",
+    "arm": "rules",
+    "raw": "{\"items\":[],\"questions\":[\"含指定年月日，请核对日期后手动录入「提议1月7日下午和产品组开评审，议程先看埋点再看原型」。\",\"请核实「小唐说那天下午出差，否决这个时段，改约时间还没定」应以哪种安排为准？\"]}",
+    "sha256": "c19a282db52749cb6703d82a797f666e7c214758ceb36204d9225a136520d3e4",
+    "importable": true
+  },
+  {
+    "id": "22",
+    "arm": "rules0",
+    "raw": "{\"items\":[],\"questions\":[\"含指定年月日，请核对日期后手动录入。\"]}",
+    "sha256": "27eb411c7a9aabd2ffe9c1eb947b71ea0dc170ffae7c0b6debf3bbd83f4939b2",
+    "importable": true
+  },
+  {
+    "id": "22",
+    "arm": "rules",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"请不要发邀请\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"想在1月18日10点约法务和采购开合同会，采购回复当天不参加，会议不成立；请不要发邀请，新的时间再议。\"}],\"questions\":[\"含指定年月日，请核对日期后手动录入「想在1月18日10点约法务和采购开合同会，采购回复当天不参加，会议不成立」。\",\"「新的时间再议」是需要执行的安排吗？\"]}",
+    "sha256": "2b8b3bd57a515c2be12fed7a0bcde42d51da9695fc43298b528a0eee4e079fd7",
+    "importable": true
+  },
+  {
+    "id": "23",
+    "arm": "rules0",
+    "raw": "{\"items\":[],\"questions\":[\"含指定年月日，请核对日期后手动录入。\"]}",
+    "sha256": "27eb411c7a9aabd2ffe9c1eb947b71ea0dc170ffae7c0b6debf3bbd83f4939b2",
+    "importable": true
+  },
+  {
+    "id": "23",
+    "arm": "rules",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"等大家回复后再定\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"我提议12月30日15:30与设计组看首页方案，阿梅明确说这个时间不行；先保留议题，等大家回复后再定。\"}],\"questions\":[\"含指定年月日，请核对日期后手动录入「我提议12月30日15:30与设计组看首页方案，阿梅明确说这个时间不行」。\",\"「保留议题」是需要执行的安排吗？\"]}",
+    "sha256": "e7baeb74774862f5e7e4b171c7c8b441c63b0717a93981ed1c23caf2945c5075",
+    "importable": true
+  },
+  {
+    "id": "24",
+    "arm": "rules0",
+    "raw": "{\"items\":[],\"questions\":[\"含指定年月日，请核对日期后手动录入。\"]}",
+    "sha256": "27eb411c7a9aabd2ffe9c1eb947b71ea0dc170ffae7c0b6debf3bbd83f4939b2",
+    "importable": true
+  },
+  {
+    "id": "24",
+    "arm": "rules",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"等我确认\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"考虑3月3日午休和仓储组开盘点复盘，老周说午休不方便，否决这个安排。会议是否改到下午，等我确认。\"}],\"questions\":[\"含指定年月日，请核对日期后手动录入「考虑3月3日午休和仓储组开盘点复盘，老周说午休不方便，否决这个安排」。\",\"请确认「会议是否改到下午」更正的是哪项安排、什么时间？\"]}",
+    "sha256": "16210c65ba5e4ae88dae30d13e88cc1cdb98b3b07381f33a57e4f5ceadee968b",
+    "importable": true
+  }
+]

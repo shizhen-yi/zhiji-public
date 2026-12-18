@@ -63,3 +63,6 @@ assert.equal(Z.instant('2026-12-28'),null);
 assert.equal(Z.instant('2026-12-30 下午'),null);
 console.log('PASS 15/15 × 3 envelopes | 16 items, 2 questions | legacy + invalid data | no model inference');
 require('./round10-regression.cjs');
+require('./corrections.cjs');
+require('./release-cases.cjs');
+require('./contrast.cjs');

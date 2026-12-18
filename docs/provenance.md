@@ -2,6 +2,10 @@
 
 本目录为智记 Zhiji 的第二轮预览版，内部标识 M2。上游为 [shizhen-yi/zhiji-public](https://github.com/shizhen-yi/zhiji-public/commit/0b699a826fccd9f4dab9a8a127b1b4de8344278e)，基线提交 `0b699a826fccd9f4dab9a8a127b1b4de8344278e`，原 index.html 的 SHA-256 为 `046929ca94dc20bebd1298f406d13d7dd74a06ccab6c0f2d3b005ef76677d3bd`。
 
+## 连续变更与否决语句复核
+
+2026-12-18 的复核以 [a8ed86d](https://github.com/shizhen-yi/zhiji-public/commit/a8ed86d034a2976a709e2a3c3b8a2c6df3963588) 为基线。公开的 [研究包](../eval/contrast/README.md) 含虚构笔记、旧版与候选代码快照、模型回答和匿名 AI 评语。默认技能与许可保留。网页采用了复核之后的修订代码。预览 Skill 仅另行提供。原有商品页、本机安装与云端设置均未改动。
+
 ## 改动范围
 
 - 从基线取出单文件与许可证。在隔离目录重写本地网页的界面、存储和交互，保留单文件运行方式、侧栏与月历、笔记到事项关系、两类服务入口和旧数据读取选项。以新数据空间、逐次发送确认、差异核对和选择性提交代替旧版的自动网络调用和全量重写。

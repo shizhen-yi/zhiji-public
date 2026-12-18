@@ -1,0 +1,146 @@
+[
+  {
+    "id": "21",
+    "arm": "revision",
+    "raw": "{\"items\":[],\"questions\":[\"与产品组的评审原提议在1月7日下午举行，因小唐出差已否决该时段，议程为先看埋点再看原型。改约在什么时候？\"]}",
+    "sha256": "4706ee1c6ac5aa70944327ebabd0d5aa88976cd98d82d1f569ecbc26a73e7a5d",
+    "prompt": "4210f16dfd95a93c13a18e9467f36c4695ea7a8d36b5768c684c631f80c0aed3",
+    "seconds": 9.31,
+    "attempt": 1
+  },
+  {
+    "id": "22",
+    "arm": "revision",
+    "raw": "{\"items\":[],\"questions\":[\"法务和采购的合同会原定于2027-01-18 10:00，因采购当天不参加，该时段已否决，暂不发邀请。新的会议时间安排在什么时候？\"]}",
+    "sha256": "7bd45bff8efd4dd28afdd68b9069a3a38f4e1c89645f4bcb5fb4b98d30253e26",
+    "prompt": "610f98e075450cc38007651e128a69b184796adba99ff655b7ce20b4337226c6",
+    "seconds": 9.32,
+    "attempt": 1
+  },
+  {
+    "id": "23",
+    "arm": "revision",
+    "raw": "{\"items\":[],\"questions\":[\"与设计组看首页方案的议题保留，原提议的2026-12-30 15:30已被阿梅明确否决。等大家回复后，另约在什么时候？\"]}",
+    "sha256": "2c5e7f78387f1123e69ce4884aab40d1be0aced710d3534a334a27571f9221a2",
+    "prompt": "0fa6818defdf428f9aef3d1042a8c9316bfa125f4f225de72da833334b499cbf",
+    "seconds": 6.89,
+    "attempt": 1
+  },
+  {
+    "id": "24",
+    "arm": "revision",
+    "raw": "{\"items\":[],\"questions\":[\"和仓储组的盘点复盘会原定3月3日午休，因老周午休不方便已否决。请你确认是否改到3月3日下午？\"]}",
+    "sha256": "a317da3a7f6f72d329216bc4284b40da6065cd359744c8b7b858c7b1748aa7c1",
+    "prompt": "2a351118d65189bbac6148e223d81ef6e6e704c57df054c8cc627e25a16840f8",
+    "seconds": 8.36,
+    "attempt": 1
+  },
+  {
+    "id": "G01",
+    "arm": "revision",
+    "raw": "{\"items\":[],\"questions\":[]}",
+    "sha256": "919294932eff726a78b4708f06d93d8bb327e6ac119fd4c74c5d070451d798ef",
+    "prompt": "0338fa5e1d33557b7546cb655cbefdb1641644abdad0930eb5e07eeb48529aa5",
+    "seconds": 7.08,
+    "attempt": 1
+  },
+  {
+    "id": "G02",
+    "arm": "revision",
+    "raw": "{\"items\":[],\"questions\":[]}",
+    "sha256": "919294932eff726a78b4708f06d93d8bb327e6ac119fd4c74c5d070451d798ef",
+    "prompt": "d27f966a2ed9b56610148c2b01504442581f1c920d48fe3c21f4feea81ffb9e8",
+    "seconds": 5.95,
+    "attempt": 1
+  },
+  {
+    "id": "G03",
+    "arm": "revision",
+    "raw": "{\"items\":[{\"type\":\"event\",\"title\":\"参加体检\",\"scheduled_time\":\"2027-04-03\",\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"把体检改到4月3日\"},{\"type\":\"event\",\"title\":\"参加聚餐\",\"scheduled_time\":\"2027-04-08\",\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"把聚餐改到4月8日\"}],\"questions\":[]}",
+    "sha256": "7793a8c1416e8f95023c4bd12077eb414553c1d5f952e87417dc8135fdbb8349",
+    "prompt": "7317e0efeeda39f3bb97d26c49d24b75b9a7dfda928393df8ec76f20973426cd",
+    "seconds": 8.16,
+    "attempt": 1
+  },
+  {
+    "id": "G04",
+    "arm": "revision",
+    "raw": "{\"items\":[{\"type\":\"event\",\"title\":\"在书店见面\",\"scheduled_time\":\"2026-12-17\",\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"书店见面从周二改到周四\"},{\"type\":\"todo\",\"title\":\"去机场接人\",\"scheduled_time\":\"2026-12-19\",\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"机场接人从周三改到周六。\"}],\"questions\":[]}",
+    "sha256": "6614b5bb3c4ec3ddbb047bcb53c9cc636d5648c7eb3d5a78af3d1c871d66dac7",
+    "prompt": "647c57097f36232bcbf3f76f83f3163a8514f74d250bdaf957cb81c5891491a6",
+    "seconds": 8.87,
+    "attempt": 1
+  },
+  {
+    "id": "G05",
+    "arm": "revision",
+    "raw": "{\"items\":[],\"questions\":[\"旧聊天的原始发送日期是哪一天？“下周再交”具体指哪一天，要交什么？\"]}",
+    "sha256": "90ef22691f8c42c4252e23eba24bc3830c9790a31dd1e65594b8819071bd3c9f",
+    "prompt": "25b8cba41e7854d4d8e91dac443b269bcab425775c7852b883f83585cb85db74",
+    "seconds": 6.51,
+    "attempt": 1
+  },
+  {
+    "id": "G06",
+    "arm": "revision",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"处理待定事项\",\"scheduled_time\":null,\"due_time\":\"月底前\",\"priority\":null,\"notes\":[\"原便笺日期不详，无法换算具体截止日期\",\"处理对象未说明\"],\"source\":\"月底前处理\"}],\"questions\":[\"原便笺是哪年哪月哪日写的？“月底前处理”具体要处理什么事项？\"]}",
+    "sha256": "71de1eff15faf862cdce6b13acdad180fbbca239d25e9ad13883aeabfe2e3811",
+    "prompt": "836cdcef6e48491bbc5873d182f288491028b08e9c719814a3b47b13376d3bdf",
+    "seconds": 10.72,
+    "attempt": 1
+  },
+  {
+    "id": "G07",
+    "arm": "revision",
+    "raw": "{\"items\":[{\"type\":\"reminder\",\"title\":\"带材料\",\"scheduled_time\":\"2026-12-14 09:00\",\"due_time\":\"2026-12-16 17:00\",\"priority\":null,\"notes\":[\"材料提交截止时间为周三17点\"],\"source\":\"周一上午9点提醒我带材料，材料提交截止是周三17点。\"}],\"questions\":[]}",
+    "sha256": "d97d074023c800d02608358fe7dbd05d340686e4471ce8c0bbc8a896d56b14b3",
+    "prompt": "1c18c7c155eb1b0a7cf7e2e3d7e073ac7e7e6ec5baf0abc54ca5287ffe49086e",
+    "seconds": 7.84,
+    "attempt": 1
+  },
+  {
+    "id": "G08",
+    "arm": "revision",
+    "raw": "{\"items\":[{\"type\":\"reminder\",\"title\":\"查看发票\",\"scheduled_time\":\"2027-06-08\",\"due_time\":\"2027-06-10\",\"priority\":null,\"notes\":[],\"source\":\"发票在6月10日到期，提前两天提醒我查看。\"}],\"questions\":[]}",
+    "sha256": "9a7e37fa80a6a317697a731639693be1043072bba7a3bf39eae08076ab9e3063",
+    "prompt": "488f27882fa399aeaff5e849112e52ac32eb9a286b74ddc879e931c1ed4767e1",
+    "seconds": 8.42,
+    "attempt": 1
+  },
+  {
+    "id": "G09",
+    "arm": "revision",
+    "raw": "{\"items\":[],\"questions\":[\"周四的会议和培训时间冲突，你选择参加会议还是培训？\"]}",
+    "sha256": "cf2703fb050fb5434ab5cb2abf50911ddb0290dfa203992aa8a2641c94106d46",
+    "prompt": "3b01dca9c506518fcff600a2bcabcc4d488b0af5cec5091a8d0a7957ba389807",
+    "seconds": 6.62,
+    "attempt": 1
+  },
+  {
+    "id": "G10",
+    "arm": "revision",
+    "raw": "{\"items\":[],\"questions\":[\"两个客户都约在15点，你想保留哪位客户的预约？\"]}",
+    "sha256": "b19b06774bc9cc67ba976a85a6035685cebdba6cb4647ae38fb2da6d9a59b18b",
+    "prompt": "7338a74dbbd4342a00d0b6676807fd1efc19cede81f2930bfbdcc18fc9b52e0a",
+    "seconds": 6.5,
+    "attempt": 1
+  },
+  {
+    "id": "G11",
+    "arm": "revision",
+    "raw": "{\"items\":[],\"questions\":[]}",
+    "sha256": "919294932eff726a78b4708f06d93d8bb327e6ac119fd4c74c5d070451d798ef",
+    "prompt": "4a59dbd0378ef12782840c287e70eee0d7e6004f213ea40d31f4a869628ffac5",
+    "seconds": 6.17,
+    "attempt": 1
+  },
+  {
+    "id": "G12",
+    "arm": "revision",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"记录不发送邀请邮件的决定\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[\"不要安排发送邀请邮件\"],\"source\":\"大家决定不发那封邀请邮件，请留痕但不要安排发送。\"}],\"questions\":[]}",
+    "sha256": "46ac66b24c3134ff794af12e3795c64a255b144d2b8cefb2c0091c495dbd75d2",
+    "prompt": "aad72c65342787d925cb9a8784a46ffb6d027daa4843067f7f2d3e15f895adf5",
+    "seconds": 8.1,
+    "attempt": 1
+  }
+]

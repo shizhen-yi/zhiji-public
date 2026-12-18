@@ -6,6 +6,14 @@
 
 [Read the Skill](skills/zhiji-chinese-planner/SKILL.md) or [try the two-note challenge](https://github.com/anthropics/skills/discussions/2401). Both notes return zero tasks. Only one needs an answer.
 
+## What survived a change?
+
+[Compare 24 Chinese notes](https://shizhen-yi.github.io/shizhen-yi/zhiji/compare.html#05) · [Study and replay](eval/contrast/README.md) · [Optional revised Skill ZIP](https://shizhen-yi.github.io/shizhen-yi/zhiji/zhiji-preview.zip)
+
+Try **取消电影，仍交收据** in the Chinese demo. One appointment is cancelled, one time is disputed and a receipt still has a deadline. Review the surviving task before accepting anything.
+
+Plain AI passed 19 of 24 notes under a joint import and review test. The original Skill passed 14 and the candidate 17. The candidate lost meeting context and scored lower on individual checks, so the original remains the default. Both frozen offline parsers passed zero whole notes. The updated web parser and the optional Skill preview were revised after the test. The reader marks their examples as unscored. Keep the preview and default in separate folders because they share a Skill name.
+
 ## Try it without a key
 
 Open the [Chinese demo](https://shizhen-yi.github.io/shizhen-yi/zhiji/) with fictional notes and a fixed calendar. Refresh to reset.

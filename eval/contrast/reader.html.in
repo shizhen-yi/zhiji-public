@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none';base-uri 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';form-action 'none'"
+  />
+  <title>智记 · 24 条笔记 / Zhiji field notes</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    :root {
+      --black: #2d3029;
+      --red: #a03320;
+      --line: #cbc9b9;
+      --paper: #fcfbf5;
+      --sub: #5d6057;
+      --green: #1d5f52;
+    }
+    body {
+      background: #f2f0e6;
+      color: var(--black);
+      margin: 0;
+      font:
+        16px/1.7 system-ui,
+        sans-serif;
+      overflow-wrap: anywhere;
+    }
+    main,
+    nav {
+      width: min(1050px, 92%);
+      margin: auto;
+    }
+    nav,
+    footer,
+    .line,
+    .control,
+    .tabs {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    nav {
+      padding: 17px 0;
+      border-bottom: 2px solid;
+    }
+    nav b,
+    .line h2,
+    footer b {
+      margin-right: auto;
+    }
+    button,
+    select {
+      cursor: pointer;
+      font: inherit;
+      color: inherit;
+      background: var(--paper);
+      border: 1px solid #999b88;
+      border-radius: 4px;
+      padding: 7px 13px;
+      min-height: 42px;
+      max-width: 100%;
+      min-width: 0;
+    }
+    button:hover {
+      border-color: var(--red);
+    }
+    button[aria-pressed="true"] {
+      background: #294e45;
+      color: white;
+      border-color: #294e45;
+    }
+    a {
+      color: var(--green);
+      text-underline-offset: 4px;
+    }
+    :focus-visible {
+      outline: 3px solid #b44920;
+      outline-offset: 3px;
+    }
+    h1,
+    h2,
+    h3 {
+      font-family: Georgia, "Songti SC", serif;
+      line-height: 1.27;
+      margin: 0;
+    }
+    h1 {
+      font-size: clamp(32px, 4vw, 54px);
+      margin: 26px 0 8px;
+    }
+    h2 {
+      font-size: clamp(22px, 3vw, 30px);
+    }
+    h3 {
+      font-size: 21px;
+    }
+    p {
+      margin: 9px 0;
+    }
+    small,
+    nav b,
+    .mono {
+      font:
+        600 13px/1.6 ui-monospace,
+        monospace;
+      letter-spacing: 0.04em;
+    }
+    #lead {
+      max-width: 82ch;
+      color: var(--sub);
+    }
+    .control {
+      margin: 23px 0 12px;
+    }
+    #pick {
+      flex: 1;
+    }
+    #slip {
+      background:
+        linear-gradient(90deg, transparent 28px, #c88d786b 28px 29px, transparent 29px),
+        repeating-linear-gradient(0deg, #fffef6 0 35px, #d9e0d1 35px 36px);
+      border: 1px solid var(--line);
+      padding: 18px 42px 24px;
+      box-shadow: 0 4px 0 #e2dfcf;
+    }
+    #slip b {
+      color: var(--red);
+    }
+    #slip p {
+      font:
+        600 clamp(18px, 2.2vw, 23px) / 36px Georgia,
+        "Kaiti SC",
+        serif;
+      margin: 7px 0 0;
+    }
+    .tabs {
+      gap: 6px;
+      margin: 23px 0 12px;
+    }
+    .tabs button {
+      font-size: 15px;
+    }
+    #pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    article {
+      padding: 19px 23px;
+      min-width: 0;
+      background: var(--paper);
+      border-top: 3px solid var(--green);
+    }
+    article:first-child {
+      border-color: var(--red);
+    }
+    article h3 {
+      margin-bottom: 9px;
+    }
+    .task {
+      margin-top: 14px;
+      padding: 12px 0 3px;
+      border-top: 1px solid var(--line);
+    }
+    .task b {
+      display: block;
+    }
+    .task p,
+    article p {
+      margin: 4px 0;
+    }
+    .ask {
+      background: #f4e9d8;
+      padding: 9px 13px;
+      color: #743620;
+    }
+    details {
+      border-top: 1px solid var(--line);
+      margin-top: 14px;
+    }
+    summary {
+      color: var(--green);
+      cursor: pointer;
+      padding: 10px 0;
+      font-weight: 600;
+    }
+    pre {
+      font:
+        14px/1.55 ui-monospace,
+        monospace;
+      overflow-wrap: anywhere;
+      white-space: pre-wrap;
+    }
+    .sub,
+    #caution,
+    footer {
+      color: var(--sub);
+      font-size: 14px;
+    }
+    #caution {
+      padding: 8px 0;
+    }
+    section {
+      margin-top: 32px;
+      border-top: 2px solid;
+      padding: 22px 0;
+    }
+    #table {
+      display: grid;
+      grid-template-columns: 1.5fr repeat(4, 1fr);
+      font-size: 15px;
+      font-variant-numeric: tabular-nums;
+      margin: 18px 0;
+    }
+    #table > * {
+      padding: 9px 6px;
+      border-bottom: 1px solid var(--line);
+    }
+    #table div {
+      background: #e2e6d9;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    #table > *:nth-child(5n + 2) {
+      color: var(--green);
+      font-weight: 650;
+    }
+    #limits {
+      border-left: 3px solid var(--red);
+      padding: 7px 14px;
+      margin: 19px 0;
+    }
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 20px 0 42px;
+    }
+    @media (max-width: 680px) {
+      #pair {
+        grid-template-columns: 1fr;
+      }
+      nav {
+        font-size: 14px;
+        gap: 8px;
+      }
+      nav b {
+        font-size: 12px;
+      }
+      #pick {
+        flex-basis: 70%;
+        max-width: calc(100% - 112px);
+      }
+      .control {
+        gap: 6px;
+      }
+      button,
+      select {
+        padding: 6px 10px;
+      }
+      .tabs button {
+        padding: 6px 8px;
+        font-size: 14px;
+      }
+      .tabs {
+        gap: 4px;
+      }
+      #slip {
+        padding: 14px 14px 20px 26px;
+        background-position: -12px 0;
+      }
+      article {
+        padding: 16px;
+      }
+      #table,
+      #table div {
+        font-size: 13px;
+        line-height: 1.45;
+      }
+      #table > * {
+        padding: 9px 2px;
+      }
+      #table {
+        grid-template-columns: 1.18fr repeat(4, 1fr);
+      }
+    }
+  </style>
+  <nav><b>智记　/　ZHIJI</b><a href="#results" id="jump"></a><button id="lang"></button></nav>
+  <main>
+    <h1 id="title"></h1>
+    <p id="lead"></p>
+    <div class="control">
+      <button id="prev" aria-label="上一条 / Previous">←</button
+      ><select id="pick" aria-label="笔记 / Note"></select
+      ><button id="next" aria-label="下一条 / Next">→</button>
+    </div>
+    <div id="slip">
+      <b id="date" class="mono"></b>
+      <p id="note"></p>
+    </div>
+    <div class="tabs" id="modes"></div>
+    <p id="caution"></p>
+    <div id="pair" aria-live="polite"></div>
+    <details id="criteria">
+      <summary id="review"></summary>
+      <ol id="checks"></ol>
+    </details>
+    <section id="results">
+      <div class="line">
+        <h2 id="score"></h2>
+        <small>24 × 5　/　2026.12.18</small>
+      </div>
+      <p id="verdict"></p>
+      <div id="table"></div>
+      <div id="defs" class="sub"></div>
+      <p id="limits"></p>
+    </section>
+    <footer>
+      <b>ZHIJI　·　P01</b
+      ><a id="source" href="https://github.com/shizhen-yi/zhiji-public/tree/main/eval/contrast"></a
+      ><a id="demo" href="https://shizhen-yi.github.io/shizhen-yi/zhiji/"></a>
+    </footer>
+  </main>
+  <script type="application/json" id="payload">
+    __BLIND__
+  </script>
+  <script>
+    (() => {
+      const $ = (id) => document.getElementById(id),
+        put = (id, text) => ($(id).textContent = text);
+      const node = (t, text = "", c = "") => {
+        const n = document.createElement(t);
+        n.className = c;
+        n.textContent = text;
+        return n;
+      };
+      const { paper, rows, post, results } = JSON.parse($("payload").textContent);
+      const match = () => location.hash.match(/^#(0[1-9]|1[0-9]|2[0-4])$/)?.[1];
+      let id = match() || "05",
+        mode = 0,
+        zh = navigator.language.startsWith("zh");
+      const L = (c, e) => (zh ? c : e);
+      const langs = [
+        "Rescheduling",
+        "Partial cancellation",
+        "Two dates",
+        "Conflicting times",
+        "Old messages",
+        "Meeting proposals",
+      ];
+      function label(a) {
+        return {
+          plain: L("普通 AI", "Plain AI"),
+          prior: L("原版 Skill", "Original Skill"),
+          skill: L("候选 Skill", "Trial Skill"),
+          rules0: L("原网页规则", "Original rules"),
+          rules: L("候选网页规则", "Trial rules"),
+          shipped: L("修订后网页", "Revised rules"),
+          preview: L("修订后 Skill 预览", "Revised Skill preview"),
+        }[a];
+      }
+      function report(a) {
+        const r = rows.find((x) => x.id === id && x.arm === a),
+          p = post.find((x) => x.id === id);
+        const raw = r ? r.raw : a === "preview" ? p.preview : JSON.stringify(p.output);
+        const card = node("article"),
+          o = JSON.parse(raw);
+        card.append(node("h3", label(a)));
+        card.append(
+          node(
+            "small",
+            r
+              ? (r.importable ? L("可导入", "Import OK") : L("导入未过", "Import failed")) +
+                  " · " +
+                  r.score +
+                  " / 4"
+              : L("看过题目后修订 · 不计分", "Post-study revision · unscored"),
+          ),
+        );
+        if (!o.items.length) card.append(node("p", L("没有生成事项。", "No items created."), "sub"));
+        for (const i of o.items) {
+          const t = node("div", "", "task");
+          t.append(node("b", i.title));
+          for (const [k, v] of [
+            [i.type === "reminder" ? L("提醒", "Alert") : L("安排", "Time"), i.scheduled_time],
+            [L("截止", "Due"), i.due_time],
+            [L("附注", "Notes"), i.notes.join(" · ")],
+          ])
+            if (v) t.append(node("p", k + "　" + v, "sub"));
+          card.append(t);
+        }
+        for (const q of o.questions) card.append(node("p", q, "ask"));
+        if (r) {
+          const e = node("details");
+          e.append(node("summary", L("查看两位评审的理由", "Reviewer notes")));
+          for (const [name, g] of Object.entries(r.grades))
+            e.append(
+              node(
+                "p",
+                name + "　" + g.bits.replaceAll("1", "✓").replaceAll("0", "×") + "　" + g.note,
+                "sub",
+              ),
+            );
+          card.append(e);
+        }
+        const el = node("details");
+        el.append(
+          node("summary", L("查看 JSON 与出处", "JSON and source quotes")),
+          node("pre", JSON.stringify(o, null, 2)),
+        );
+        card.append(el);
+        return card;
+      }
+      function show() {
+        const q = paper[Number(id) - 1];
+        $("pick").value = id;
+        put("note", q.content);
+        put("date", "Nº " + id + " / 24　　 " + q.written + "　·　" + L("上海", "Shanghai"));
+        const options = [
+          [L("网页修订", "Web fix"), "rules", "shipped"],
+          [L("普通 AI 与候选", "AI vs Skill"), "plain", "skill"],
+          [L("两版 Skill", "Skills"), "prior", "skill"],
+          [L("两版规则", "Rules"), "rules0", "rules"],
+        ];
+        if (+id >= 21) options.push([L("会议补测", "Follow-up"), "skill", "preview"]);
+        if (mode >= options.length) mode = 0;
+        $("modes").replaceChildren(
+          ...options.map(([title], k) => {
+            const b = node("button", title);
+            b.onclick = () => {
+              mode = k;
+              show();
+              $("modes").children[k].focus();
+            };
+            b.setAttribute("aria-pressed", String(mode === k));
+            return b;
+          }),
+        );
+        $("pair").replaceChildren(...options[mode].slice(1).map(report));
+        put(
+          "caution",
+          mode === 0 || mode === 4
+            ? L(
+                "左侧或上方是盲测原件，另一份是揭盲后复测。只对原件评分。",
+                "The first plan is the frozen submission. The revision was tested after unblinding and is unscored.",
+              )
+            : L(
+                "以下为同一条原话的盲测记录。每题四项，展示两位评审均分。",
+                "Two frozen submissions. Each score is the mean of two reviews across four checks.",
+              ),
+        );
+        $("checks").replaceChildren(...q.checks.map((t) => node("li", t)));
+      }
+      function go(i) {
+        id = paper[(i + 24) % 24].id;
+        show();
+        location.hash = id;
+      }
+      function render() {
+        document.documentElement.lang = zh ? "zh-CN" : "en";
+        put("lang", L("English", "中文"));
+        put("jump", L("盲测总表", "Results"));
+        put("title", L("饭局取消了，取样还去吗？", "Lunch is off. What about the pickup?"));
+        put(
+          "lead",
+          L(
+            "翻看 24 条合成笔记，比较同一句话怎样变成不同的待办。选第 21 条，看被否决的会议为什么还值得追问。",
+            "Compare 24 synthetic Chinese notes. Try note 21 to see why a rejected time can still leave an open question. Notes, answers and ratings are shown in their original Chinese.",
+          ),
+        );
+        $("pick").replaceChildren(
+          ...paper.map(
+            (q, i) =>
+              new Option(
+                q.id + "　" + L(q.group, langs[Math.floor(i / 4)]) + " · " + ((i % 4) + 1),
+                q.id,
+              ),
+          ),
+        );
+        put("review", L("本题四项判据", "The four original checks"));
+        put("score", L("五组盲测结果", "Five blind conditions"));
+        put(
+          "verdict",
+          L(
+            "在这批题里，普通 AI 严格通过 19 题。候选 Skill 通过 17 题，原版 14 题。候选在会议题丢了未决议题，原版继续作为默认。",
+            "Plain AI passed 19 notes, the trial Skill 17 and the original Skill 14. The trial lost unresolved meeting topics. The original remains the default.",
+          ),
+        );
+        const tab = $("table");
+        tab.replaceChildren();
+        for (const h of [
+          L("组别", "Group"),
+          L("全过 /24", "Pass /24"),
+          L("导入 /24", "Load /24"),
+          L("均分 /96", "Mean /96"),
+          L("一致 /96", "Agree /96"),
+        ])
+          tab.append(node("div", h));
+        for (const [k, x] of Object.entries(results.totals)) {
+          for (const value of [label(k), x.joint, x.importable, x.score, x.agreement])
+            tab.append(node("span", value));
+        }
+        put(
+          "defs",
+          L(
+            "全过要求原导入检查通过且两位匿名 AI 评审都认可全部四项。均分按每人 96 个检查点计，另列两人判定相同的数量。三组模型使用相同模型和日期表，两组网页规则完全离线。",
+            "Pass requires the original import check and full marks from both anonymous AI reviewers. Mean counts 96 checks per reviewer. Agreement counts matching decisions. The three model arms used the same model and date table. The two rule engines ran offline.",
+          ),
+        );
+        put(
+          "limits",
+          L(
+            "两版离线规则均未整题通过。评审对空结果有分歧。第 11 题把工作日预设为周一，但没有给放假安排。原分保留。修订版的结果只作回归参考。",
+            "Neither offline engine passed a full note. Reviewers differed on empty answers. Note 11 assumes a Monday workday without a holiday calendar. Scores stand as recorded. Revisions are regression examples only.",
+          ),
+        );
+        put("source", L("数据与复算脚本 ↗", "Data and replay ↗"));
+        put("demo", L("试用智记 ↗", "Try Zhiji ↗"));
+        show();
+      }
+      $("lang").onclick = () => {
+        zh = !zh;
+        render();
+      };
+      $("pick").onchange = () => go(+$("pick").value - 1);
+      $("prev").onclick = () => go(+id - 2);
+      $("next").onclick = () => go(+id);
+      window.onhashchange = () => {
+        if (match() && id !== match()) {
+          id = match();
+          show();
+        }
+      };
+      render();
+    })();
+  </script>
+</html>
