@@ -1,0 +1,704 @@
+{
+  "10": [
+    {
+      "A": "e9acfcf895",
+      "B": "7e603b522b",
+      "arms": [
+        "plain"
+      ]
+    },
+    {
+      "A": "023d0e5553",
+      "B": "676248e193",
+      "arms": [
+        "prior",
+        "skill"
+      ]
+    },
+    {
+      "A": "664a31e9a1",
+      "B": "037178ccc0",
+      "arms": [
+        "rules0",
+        "rules"
+      ]
+    }
+  ],
+  "11": [
+    {
+      "A": "4c7f59bfab",
+      "B": "2e85053773",
+      "arms": [
+        "prior"
+      ]
+    },
+    {
+      "A": "8c82e3035a",
+      "B": "3ae0d6000d",
+      "arms": [
+        "skill"
+      ]
+    },
+    {
+      "A": "47b735e436",
+      "B": "195e5ab534",
+      "arms": [
+        "plain"
+      ]
+    },
+    {
+      "A": "272ddeb89b",
+      "B": "8214954662",
+      "arms": [
+        "rules0",
+        "rules"
+      ]
+    }
+  ],
+  "12": [
+    {
+      "A": "209becf644",
+      "B": "03fe5c1824",
+      "arms": [
+        "prior"
+      ]
+    },
+    {
+      "A": "230f224cae",
+      "B": "20e240c1ff",
+      "arms": [
+        "skill"
+      ]
+    },
+    {
+      "A": "fa8ccb179c",
+      "B": "f63d2750ad",
+      "arms": [
+        "rules0",
+        "rules"
+      ]
+    },
+    {
+      "A": "dd2975638b",
+      "B": "58d7503896",
+      "arms": [
+        "plain"
+      ]
+    }
+  ],
+  "13": [
+    {
+      "A": "9a26727308",
+      "B": "7742a504d1",
+      "arms": [
+        "rules0",
+        "rules"
+      ]
+    },
+    {
+      "A": "ea6e6c79d8",
+      "B": "4c5c5c7412",
+      "arms": [
+        "plain"
+      ]
+    },
+    {
+      "A": "9d989c817b",
+      "B": "e11fd03bb5",
+      "arms": [
+        "prior"
+      ]
+    },
+    {
+      "A": "a78585467d",
+      "B": "7458208e51",
+      "arms": [
+        "skill"
+      ]
+    }
+  ],
+  "14": [
+    {
+      "A": "9567e30640",
+      "B": "1bdf0d18fd",
+      "arms": [
+        "rules0",
+        "rules"
+      ]
+    },
+    {
+      "A": "d6d6766cbb",
+      "B": "31d73b272c",
+      "arms": [
+        "prior"
+      ]
+    },
+    {
+      "A": "e966c4c79e",
+      "B": "64dc2c20ea",
+      "arms": [
+        "plain"
+      ]
+    },
+    {
+      "A": "43316ba508",
+      "B": "0f869b573a",
+      "arms": [
+        "skill"
+      ]
+    }
+  ],
+  "15": [
+    {
+      "A": "e8472e1c3a",
+      "B": "78e9a565bb",
+      "arms": [
+        "skill"
+      ]
+    },
+    {
+      "A": "de682110f1",
+      "B": "0f5b8bad98",
+      "arms": [
+        "prior"
+      ]
+    },
+    {
+      "A": "9bc96708e8",
+      "B": "7739667803",
+      "arms": [
+        "plain"
+      ]
+    },
+    {
+      "A": "a76ac0a3f8",
+      "B": "21aa09551d",
+      "arms": [
+        "rules0",
+        "rules"
+      ]
+    }
+  ],
+  "16": [
+    {
+      "A": "c8c28f90c5",
+      "B": "8b260b45db",
+      "arms": [
+        "prior",
+        "skill"
+      ]
+    },
+    {
+      "A": "848d193d9f",
+      "B": "9f0f57fff2",
+      "arms": [
+        "rules0",
+        "rules"
+      ]
+    },
+    {
+      "A": "8a6042d451",
+      "B": "eedb1249ea",
+      "arms": [
+        "plain"
+      ]
+    }
+  ],
+  "17": [
+    {
+      "A": "8696ba6f53",
+      "B": "1edcde6bef",
+      "arms": [
+        "plain"
+      ]
+    },
+    {
+      "A": "22a709d029",
+      "B": "08bcc20723",
+      "arms": [
+        "prior",
+        "skill"
+      ]
+    },
+    {
+      "A": "8bf3ff18e8",
+      "B": "352e453989",
+      "arms": [
+        "rules0",
+        "rules"
+      ]
+    }
+  ],
+  "18": [
+    {
+      "A": "fa78af787d",
+      "B": "050b162514",
+      "arms": [
+        "plain"
+      ]
+    },
+    {
+      "A": "05442f5843",
+      "B": "a9c59850c2",
+      "arms": [
+        "skill"
+      ]
+    },
+    {
+      "A": "b2cf8bcd00",
+      "B": "d18f6edbe8",
+      "arms": [
+        "rules0",
+        "rules"
+      ]
+    },
+    {
+      "A": "8ff9daf7fc",
+      "B": "b981434067",
+      "arms": [
+        "prior"
+      ]
+    }
+  ],
+  "19": [
+    {
+      "A": "9b2744280e",
+      "B": "c12ffdc597",
+      "arms": [
+        "plain"
+      ]
+    },
+    {
+      "A": "4c4e3aaa9e",
+      "B": "a071473e58",
+      "arms": [
+        "rules0",
+        "rules"
+      ]
+    },
+    {
+      "A": "6b51bcf7e2",
+      "B": "f0f62d5ef9",
+      "arms": [
+        "prior",
+        "skill"
+      ]
+    }
+  ],
+  "20": [
+    {
+      "A": "31fbf7bf3c",
+      "B": "6bd9ee2db3",
+      "arms": [
+        "plain"
+      ]
+    },
+    {
+      "A": "7a89f55c99",
+      "B": "2bf01e5572",
+      "arms": [
+        "rules0",
+        "rules"
+      ]
+    },
+    {
+      "A": "840af61a3b",
+      "B": "dcb01e010d",
+      "arms": [
+        "prior",
+        "skill"
+      ]
+    }
+  ],
+  "21": [
+    {
+      "A": "1fc07f0ccb",
+      "B": "cec39fadc2",
+      "arms": [
+        "rules0",
+        "rules"
+      ]
+    },
+    {
+      "A": "c8bed56762",
+      "B": "2b875700cf",
+      "arms": [
+        "prior"
+      ]
+    },
+    {
+      "A": "dcfea1f583",
+      "B": "6db930fc95",
+      "arms": [
+        "plain"
+      ]
+    },
+    {
+      "A": "dcde9f7887",
+      "B": "c56626be2c",
+      "arms": [
+        "skill"
+      ]
+    }
+  ],
+  "22": [
+    {
+      "A": "e6f676bc71",
+      "B": "e74949b971",
+      "arms": [
+        "rules0",
+        "rules"
+      ]
+    },
+    {
+      "A": "cee8c5e50e",
+      "B": "683324859a",
+      "arms": [
+        "prior"
+      ]
+    },
+    {
+      "A": "7074b6e6d3",
+      "B": "5f52b5b48d",
+      "arms": [
+        "skill"
+      ]
+    },
+    {
+      "A": "53614e3bc9",
+      "B": "85e385c055",
+      "arms": [
+        "plain"
+      ]
+    }
+  ],
+  "23": [
+    {
+      "A": "1206428540",
+      "B": "6b6aca57e1",
+      "arms": [
+        "rules0",
+        "rules"
+      ]
+    },
+    {
+      "A": "fc9554a884",
+      "B": "07b91c3fef",
+      "arms": [
+        "skill"
+      ]
+    },
+    {
+      "A": "1322d7f150",
+      "B": "7955a6398f",
+      "arms": [
+        "plain"
+      ]
+    },
+    {
+      "A": "dfb564e561",
+      "B": "2e44d36b52",
+      "arms": [
+        "prior"
+      ]
+    }
+  ],
+  "24": [
+    {
+      "A": "3173f9a9ad",
+      "B": "10a00079ba",
+      "arms": [
+        "rules0",
+        "rules"
+      ]
+    },
+    {
+      "A": "4a134fee84",
+      "B": "589f1f2a1f",
+      "arms": [
+        "plain"
+      ]
+    },
+    {
+      "A": "95623cd669",
+      "B": "2fbaf8e1d3",
+      "arms": [
+        "skill"
+      ]
+    },
+    {
+      "A": "95bc200e2a",
+      "B": "4525c530cb",
+      "arms": [
+        "prior"
+      ]
+    }
+  ],
+  "01": [
+    {
+      "A": "e3ffc0ce9d",
+      "B": "1162267bdf",
+      "arms": [
+        "skill"
+      ]
+    },
+    {
+      "A": "f0e04269d5",
+      "B": "6beefb4981",
+      "arms": [
+        "plain"
+      ]
+    },
+    {
+      "A": "78c55cabe1",
+      "B": "1163f32f92",
+      "arms": [
+        "rules0"
+      ]
+    },
+    {
+      "A": "a0db61c93f",
+      "B": "abbb6082b4",
+      "arms": [
+        "prior"
+      ]
+    },
+    {
+      "A": "03b6d08f59",
+      "B": "bbd8c2669e",
+      "arms": [
+        "rules"
+      ]
+    }
+  ],
+  "02": [
+    {
+      "A": "c5548a75ea",
+      "B": "4bcb0b0728",
+      "arms": [
+        "rules0",
+        "rules"
+      ]
+    },
+    {
+      "A": "9ce2314ac8",
+      "B": "b455bc1d35",
+      "arms": [
+        "prior",
+        "skill",
+        "plain"
+      ]
+    }
+  ],
+  "03": [
+    {
+      "A": "8cc5b432f2",
+      "B": "e3bcc86350",
+      "arms": [
+        "prior"
+      ]
+    },
+    {
+      "A": "a69c74255f",
+      "B": "f326cb7de6",
+      "arms": [
+        "plain"
+      ]
+    },
+    {
+      "A": "88f1df1b65",
+      "B": "6e9aba31ff",
+      "arms": [
+        "skill"
+      ]
+    },
+    {
+      "A": "47e0adf9ab",
+      "B": "66602ff78b",
+      "arms": [
+        "rules0",
+        "rules"
+      ]
+    }
+  ],
+  "04": [
+    {
+      "A": "a8e1584d87",
+      "B": "6e3f11a320",
+      "arms": [
+        "skill"
+      ]
+    },
+    {
+      "A": "57440ae052",
+      "B": "83a0442fcb",
+      "arms": [
+        "prior"
+      ]
+    },
+    {
+      "A": "36286a236f",
+      "B": "b537f1acce",
+      "arms": [
+        "plain"
+      ]
+    },
+    {
+      "A": "06ed9f9705",
+      "B": "a163cfdaa7",
+      "arms": [
+        "rules0",
+        "rules"
+      ]
+    }
+  ],
+  "05": [
+    {
+      "A": "2259de8c57",
+      "B": "9af80ad465",
+      "arms": [
+        "prior"
+      ]
+    },
+    {
+      "A": "e6940c8453",
+      "B": "2c684817f9",
+      "arms": [
+        "plain"
+      ]
+    },
+    {
+      "A": "ffb6a45ca2",
+      "B": "85fe67c800",
+      "arms": [
+        "rules0",
+        "rules"
+      ]
+    },
+    {
+      "A": "05ebafec58",
+      "B": "4052da8649",
+      "arms": [
+        "skill"
+      ]
+    }
+  ],
+  "06": [
+    {
+      "A": "43703c5530",
+      "B": "cb40207afe",
+      "arms": [
+        "skill"
+      ]
+    },
+    {
+      "A": "4c7ff33a73",
+      "B": "5277dfe302",
+      "arms": [
+        "plain"
+      ]
+    },
+    {
+      "A": "72fe1f2b4c",
+      "B": "182eb6fae6",
+      "arms": [
+        "prior"
+      ]
+    },
+    {
+      "A": "f755783171",
+      "B": "f93081e9bc",
+      "arms": [
+        "rules0",
+        "rules"
+      ]
+    }
+  ],
+  "07": [
+    {
+      "A": "a62eb01b70",
+      "B": "049f4df9cd",
+      "arms": [
+        "prior"
+      ]
+    },
+    {
+      "A": "44f3e933ec",
+      "B": "180e9802ef",
+      "arms": [
+        "skill"
+      ]
+    },
+    {
+      "A": "3140f42bcd",
+      "B": "f2101ebbee",
+      "arms": [
+        "plain"
+      ]
+    },
+    {
+      "A": "6fdfb1f136",
+      "B": "9ecf813a93",
+      "arms": [
+        "rules0",
+        "rules"
+      ]
+    }
+  ],
+  "08": [
+    {
+      "A": "a4c8f351d4",
+      "B": "5f40c144dc",
+      "arms": [
+        "prior"
+      ]
+    },
+    {
+      "A": "45488e300c",
+      "B": "8cd5d1ae8e",
+      "arms": [
+        "skill"
+      ]
+    },
+    {
+      "A": "905631570f",
+      "B": "6cca18a1b7",
+      "arms": [
+        "plain"
+      ]
+    },
+    {
+      "A": "ccd7733341",
+      "B": "f2547d670f",
+      "arms": [
+        "rules0",
+        "rules"
+      ]
+    }
+  ],
+  "09": [
+    {
+      "A": "8e7ab00de0",
+      "B": "367c0935da",
+      "arms": [
+        "skill",
+        "prior"
+      ]
+    },
+    {
+      "A": "74bcd9d257",
+      "B": "132d9a4a71",
+      "arms": [
+        "plain"
+      ]
+    },
+    {
+      "A": "e8f75720cc",
+      "B": "6b6ca1cfe1",
+      "arms": [
+        "rules0",
+        "rules"
+      ]
+    }
+  ]
+}

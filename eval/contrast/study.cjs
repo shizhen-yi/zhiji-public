@@ -178,8 +178,7 @@ function reproduce(data) {
     }
   }
 }
-function post(data) {
-  const { Z } = require('../runtime.cjs');
+function post(data, Z = require('../runtime.cjs').Z) {
   return data.paper.map((q) => ({
     id: q.id,
     output: JSON.parse(local(Z, q)),
@@ -187,7 +186,9 @@ function post(data) {
   }));
 }
 function page(data, rows, results) {
-  const text = JSON.stringify({ paper: data.paper, rows, results, post: post(data) })
+  // Preserve the published 16th-round comparison. --local still uses today's parser.
+  const release = require('../decisions/old.cjs');
+  const text = JSON.stringify({ paper: data.paper, rows, results, post: post(data, release) })
     .replaceAll('<', '\\u003c')
     .replaceAll('>', '\\u003e')
     .replaceAll('&', '\\u0026');

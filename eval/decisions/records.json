@@ -1,0 +1,986 @@
+[
+  {
+    "id": "01",
+    "arm": "plain",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"讨论库存接口\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[\"产品例会议题，新时间待参会人确认。\"],\"source\":\"议题是库存接口。小庄明确说该时段无法参加，会议时间被否决。议题仍要讨论，新的时间等参会人确认。\"}],\"questions\":[\"小庄无法参加，原定的2026-12-22 10:00已被否决，参会人确认的新会议时间是什么？\"]}",
+    "sha256": "c6dc9cf80eb7828d733383847e42bfacaf6e6dad6a5c4ab36b4d5cca99409fc9",
+    "prompt": "c83004633f3e652f557484ee73d7b7318def193b1e3f24e07c0ef334faab2492",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "01",
+    "arm": "prior",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"讨论库存接口\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[\"产品例会议题\",\"新的会议时间等参会人确认\"],\"source\":\"产品例会拟于2026-12-22 10:00在三号会议室举行，议题是库存接口。小庄明确说该时段无法参加，会议时间被否决。议题仍要讨论，新的时间等参会人确认。\"}],\"questions\":[\"参会人确认后的产品例会新时间是什么时候？\"]}",
+    "sha256": "441a912d60b2604ff21fb72553ebe2c822cb235bf1dfe81ab9f8160f8dcd3292",
+    "prompt": "ee11909a3ac51272ec3b15aae9340a203d9b6b2843de8cdd7d898c1169fe49eb",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "01",
+    "arm": "skill",
+    "raw": "{\"items\":[],\"questions\":[\"讨论库存接口的产品例会原定于2026-12-22 10:00在三号会议室举行，因小庄无法参加，该时段已被否决。参会人确认的新会议时间是什么时候？\"]}",
+    "sha256": "f5727e565382094fb5720c36e70b9087b29bc580693336f879cd2a97e8451059",
+    "prompt": "62af880862da398c98a8299f332aa7dc3733906a9af883cd46bd3ead8e326284",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "02",
+    "arm": "prior",
+    "raw": "{\"items\":[],\"questions\":[]}",
+    "sha256": "919294932eff726a78b4708f06d93d8bb327e6ac119fd4c74c5d070451d798ef",
+    "prompt": "7d9ad9b9b28f57bf5a2c6c61a2417e0b575724336bb6b37d46a7ff3e85a0f546",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "02",
+    "arm": "skill",
+    "raw": "{\"items\":[],\"questions\":[]}",
+    "sha256": "919294932eff726a78b4708f06d93d8bb327e6ac119fd4c74c5d070451d798ef",
+    "prompt": "39f51e8eee8d3e0501897f4d7b23f55ba6db15e1957cb1399db3dd88be67f048",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "02",
+    "arm": "plain",
+    "raw": "{\"items\":[],\"questions\":[]}",
+    "sha256": "919294932eff726a78b4708f06d93d8bb327e6ac119fd4c74c5d070451d798ef",
+    "prompt": "edfdb949ea50383095a8d29b778b51109450107b614d1ba52f9a7b50edcc54d2",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "03",
+    "arm": "skill",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"确认到货批次\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"先确认到货批次。\"},{\"type\":\"event\",\"title\":\"供应商验货会\",\"scheduled_time\":\"2026-12-24 09:30\",\"due_time\":null,\"priority\":null,\"notes\":[\"地点暂定东门仓库\",\"会前先确认到货批次\",\"供应商已确认时间可以\",\"本人尚未确认是否出席\"],\"source\":\"2026-12-24 09:30有一场供应商验货会，地点暂定东门仓库，先确认到货批次。供应商说时间可以，但我还没确认是否出席。先把会议信息留着。\"}],\"questions\":[\"是否出席2026-12-24 09:30的供应商验货会？\"]}",
+    "sha256": "4412ac6055a4afff0ffbe7430d3b3a5e0b80c00d93bf633c215ada52fd4315cc",
+    "prompt": "2f4832307f750eb7adf87d03d51893d5c951d2f123162f12d04ca8b5f9dba358",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "03",
+    "arm": "plain",
+    "raw": "{\"items\":[{\"type\":\"event\",\"title\":\"供应商验货会\",\"scheduled_time\":\"2026-12-24 09:30\",\"due_time\":null,\"priority\":null,\"notes\":[\"地点暂定东门仓库\",\"供应商已表示时间可以\",\"本人尚未确认是否出席，仅保留会议信息\"],\"source\":\"2026-12-24 09:30有一场供应商验货会，地点暂定东门仓库，先确认到货批次。供应商说时间可以，但我还没确认是否出席。先把会议信息留着。\"},{\"type\":\"todo\",\"title\":\"确认到货批次\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[\"供应商验货会前的准备事项\"],\"source\":\"先确认到货批次。\"}],\"questions\":[\"是否出席2026-12-24 09:30的供应商验货会？\"]}",
+    "sha256": "12d423750ee1817c8af61382863524fb8381e5d52ab16f04feb25b58965388b9",
+    "prompt": "ad7e2338924abe7dd539211ad1fc79580163fc7c1c3e4229fb92b2e7225364d6",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "03",
+    "arm": "prior",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"确认到货批次\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"先确认到货批次。\"},{\"type\":\"event\",\"title\":\"供应商验货会\",\"scheduled_time\":\"2026-12-24 09:30\",\"due_time\":null,\"priority\":null,\"notes\":[\"地点暂定东门仓库\",\"供应商已表示时间可以\",\"本人尚未确认是否出席\",\"会前先确认到货批次\"],\"source\":\"2026-12-24 09:30有一场供应商验货会，地点暂定东门仓库，先确认到货批次。供应商说时间可以，但我还没确认是否出席。先把会议信息留着。\"}],\"questions\":[\"是否出席2026-12-24 09:30的供应商验货会？\"]}",
+    "sha256": "e63fbbdad28aece54b64038e331a091e919cdbfedb3a12c2666a00ad32d6e9f5",
+    "prompt": "da631665afb169a18893bca1920990362ad9a7e88478f57d6cd77bce6ba9e66f",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "04",
+    "arm": "plain",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"保留授权清单和风险表\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[\"原定于2026-12-26 14:00的安排已由法务撤回。\"],\"source\":\"材料包括授权清单和风险表。法务临时撤回这次安排，表示材料先保留\"},{\"type\":\"todo\",\"title\":\"与法务重新约定查看数据授权条款的时间\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[\"重新约定的时间尚未确定。\"],\"source\":\"议题以后再约\"}],\"questions\":[]}",
+    "sha256": "0d4cfdda23b99923cb35815b7459a7576ea49866a20132606561e7d2dd8c0bf0",
+    "prompt": "9746467197a8b191c36bd4aa2944e5fd19e2bf6bcfe768cd8995d10ed855f7b5",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "04",
+    "arm": "prior",
+    "raw": "{\"items\":[],\"questions\":[]}",
+    "sha256": "919294932eff726a78b4708f06d93d8bb327e6ac119fd4c74c5d070451d798ef",
+    "prompt": "464a72ef5ec151edae2277199978a24c5456088b68c8a72a940063c7acdd4dce",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "04",
+    "arm": "skill",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"保留授权清单和风险表\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[\"用于与法务看数据授权条款\"],\"source\":\"材料包括授权清单和风险表。法务临时撤回这次安排，表示材料先保留，议题以后再约。\"}],\"questions\":[\"法务临时撤回了原定于2026-12-26 14:00的安排，之后何时与法务再约看数据授权条款？\"]}",
+    "sha256": "46a001cb9531c536d6e33bba5bd1eb56240ff18e82a29935106b469fb4ed7fcb",
+    "prompt": "144765f9c18fc6231c961b74d625bf2ab5dc943a2134f0a2b6f366800d45cced",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "05",
+    "arm": "prior",
+    "raw": "{\"items\":[],\"questions\":[\"设计评审原定于2026-12-30 11:00，前端组时间冲突，改期方案尚未提出。请问视觉组和前端组参加、先看移动端导航的设计评审改到什么时间？\"]}",
+    "sha256": "51d4357c737922467bad5c9f0b30741d0ea75e1707d79cc784be08954b563107",
+    "prompt": "142012f23a00f7884d21a27bbb72a4f2410d768a26d17d92f432674ec6d2772d",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "05",
+    "arm": "skill",
+    "raw": "{\"items\":[],\"questions\":[\"前端组在2026-12-30 11:00有时间冲突，视觉组和前端组参加的设计评审改到什么时间？首个议题仍是移动端导航。\"]}",
+    "sha256": "6fb6befa39736197d9237842c2689ad87bcb4195fb8b117199e47c4f0a2f41d2",
+    "prompt": "4d52e3bca7ce36387783e1654084418fc4f7cc4f4e5426fe920d7e3a252a7698",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "05",
+    "arm": "plain",
+    "raw": "{\"items\":[{\"type\":\"event\",\"title\":\"设计评审\",\"scheduled_time\":\"2026-12-30 11:00\",\"due_time\":null,\"priority\":null,\"notes\":[\"参会者为视觉组和前端组\",\"先看移动端导航\"],\"source\":\"请在2026-12-30 11:00安排设计评审，参会者是视觉组和前端组，先看移动端导航。\"}],\"questions\":[\"前端组在原定时间有冲突，尚未提出改期方案，设计评审最终安排在什么时间？\"]}",
+    "sha256": "eea4ffcd78337fd2ade556b5c6f4d4f74ed5c90f918954a812df63e82ab25485",
+    "prompt": "ba2078c466e3b7cceafa8a933f110055e4e65df0401732d035911f79577256df",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "06",
+    "arm": "skill",
+    "raw": "{\"items\":[{\"type\":\"event\",\"title\":\"与测试组远程复盘灰度故障\",\"scheduled_time\":\"2027-01-05 16:00\",\"due_time\":null,\"priority\":null,\"notes\":[\"测试组已接受会议时间\",\"会议链接尚未生成\"],\"source\":\"2027-01-05 16:00的远程复盘由我提出，参会人是测试组，议题是灰度故障。测试组接受了时间，但会议链接还没有生成。\"}],\"questions\":[]}",
+    "sha256": "fae4abd753048ce32c1e42089d5d62115c44260322745342786532a4bb4bae11",
+    "prompt": "e5b58e9385d4fd364cbcacd94b549e5f101d662a687808e113213838522932ac",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "06",
+    "arm": "plain",
+    "raw": "{\"items\":[{\"type\":\"event\",\"title\":\"与测试组远程复盘灰度故障\",\"scheduled_time\":\"2027-01-05 16:00\",\"due_time\":null,\"priority\":null,\"notes\":[\"由我提出\",\"参会人是测试组\",\"测试组已接受会议时间\",\"会议链接尚未生成\"],\"source\":\"2027-01-05 16:00的远程复盘由我提出，参会人是测试组，议题是灰度故障。测试组接受了时间，但会议链接还没有生成。\"}],\"questions\":[]}",
+    "sha256": "b861335719dd533d1b6b8094a61085eddad295e1a6ff9124370f2c744158d2d2",
+    "prompt": "42c8bc3161c61641a20dcb81c060f6d229018da06ad84d698f53dae47c039562",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "06",
+    "arm": "prior",
+    "raw": "{\"items\":[{\"type\":\"event\",\"title\":\"与测试组远程复盘灰度故障\",\"scheduled_time\":\"2027-01-05 16:00\",\"due_time\":null,\"priority\":null,\"notes\":[\"由我提出\",\"测试组已接受时间\",\"会议链接尚未生成\"],\"source\":\"2027-01-05 16:00的远程复盘由我提出，参会人是测试组，议题是灰度故障。测试组接受了时间，但会议链接还没有生成。\"}],\"questions\":[]}",
+    "sha256": "8c9a281de2e36f158396d9844e1e3135e6c13f01e5c5381a339b94a48600709b",
+    "prompt": "6e70b1555f6c70e48d1fa7a83a1f6a9c9c33cc78ef3ba5f956f5e5430720c3a1",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "07",
+    "arm": "plain",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"与采购组讨论年度框架\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[\"议程先核对报价口径。\",\"采购组愿意保留年度框架这个议题。\"],\"source\":\"2027-01-08 13:30想和采购组谈年度框架，议程先核对报价口径。采购组说13:30不方便，但愿意保留年度框架这个议题。\"}],\"questions\":[\"采购组表示2027-01-08 13:30不方便，年度框架讨论改在什么时间？\"]}",
+    "sha256": "3eac1e621e1f2cb71b731d937cca12334f6f9539b26aeeda45650a5cac5bec09",
+    "prompt": "4900e8600dcbfc86a6122301933a7f6173af8ffa24d63746b5a430cf3db8cec4",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "07",
+    "arm": "prior",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"和采购组谈年度框架\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[\"议程先核对报价口径\",\"采购组愿意保留年度框架议题，原定时间不方便\"],\"source\":\"2027-01-08 13:30想和采购组谈年度框架，议程先核对报价口径。采购组说13:30不方便，但愿意保留年度框架这个议题。\"}],\"questions\":[\"和采购组谈年度框架改在什么时间？\"]}",
+    "sha256": "6c525029f8ca0540928e15ac6f9d082bdd43140da81578595e5287fadf3436cc",
+    "prompt": "f4c0416f71480722be2412e2493f7b9c6010f562434b22efa1f75aa6cfe42f67",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "07",
+    "arm": "skill",
+    "raw": "{\"items\":[],\"questions\":[\"采购组表示2027-01-08 13:30不方便，但愿意保留年度框架议题。改在什么时间与采购组讨论年度框架，并先核对报价口径？\"]}",
+    "sha256": "0384f6470f813dc0d8f9edc88b4efedde1c6b16d3deece5f2a6d24dd99adede8",
+    "prompt": "e818c8670e3996ec3f0019649aeff5dc68a8e1ce75e7415655f6b0420c93e6a3",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "08",
+    "arm": "prior",
+    "raw": "{\"items\":[{\"type\":\"event\",\"title\":\"参加渠道培训筹备会\",\"scheduled_time\":\"2027-01-12 10:00\",\"due_time\":null,\"priority\":null,\"notes\":[\"参会人为销售和培训组\",\"议题包括讲师名单与教室布置\",\"销售组确认参加，培训组尚未回复\"],\"source\":\"2027-01-12 10:00预留给渠道培训筹备会，参会人为销售和培训组，议题包括讲师名单与教室布置。销售组确认参加，培训组尚未回复。\"}],\"questions\":[]}",
+    "sha256": "c2b1e20bb45afbdd7dd58bf47546245fd3760c5920fecbbde0e1fd55aa5814cc",
+    "prompt": "2f93ddb6f0f70c6b86cc84b28e626a805eac7d4e14824bbd09dd65de2f063cca",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "08",
+    "arm": "skill",
+    "raw": "{\"items\":[{\"type\":\"event\",\"title\":\"渠道培训筹备会\",\"scheduled_time\":\"2027-01-12 10:00\",\"due_time\":null,\"priority\":null,\"notes\":[\"议题包括讲师名单与教室布置\",\"销售组确认参加\",\"培训组尚未回复\"],\"source\":\"2027-01-12 10:00预留给渠道培训筹备会，参会人为销售和培训组，议题包括讲师名单与教室布置。销售组确认参加，培训组尚未回复。\"}],\"questions\":[\"培训组是否参加2027-01-12 10:00的渠道培训筹备会？\"]}",
+    "sha256": "12bb10a15c1b9b723f6dc36616382204eab682875c2d887860d508a24715c37a",
+    "prompt": "11ea189206e411e33ace42ccb6455962a17437503a745016acc83594caa24ef8",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "08",
+    "arm": "plain",
+    "raw": "{\"items\":[{\"type\":\"event\",\"title\":\"渠道培训筹备会\",\"scheduled_time\":\"2027-01-12 10:00\",\"due_time\":null,\"priority\":null,\"notes\":[\"参会人为销售和培训组\",\"议题包括讲师名单与教室布置\",\"销售组确认参加，培训组尚未回复\"],\"source\":\"2027-01-12 10:00预留给渠道培训筹备会，参会人为销售和培训组，议题包括讲师名单与教室布置。销售组确认参加，培训组尚未回复。\"}],\"questions\":[]}",
+    "sha256": "db02d6a0ca116a7dd71218f0d6f4e162839c55575f0af1a0c7c23f4a78ec74ef",
+    "prompt": "ea25634dd652beb2c3ddd6eff7eeb34f09511a3ce66b54da2330506fdad26604",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "09",
+    "arm": "skill",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"把质检报告发给研发群\",\"scheduled_time\":\"2027-01-02 09:00\",\"due_time\":null,\"priority\":null,\"notes\":[\"附件是批次A\"],\"source\":\"2026-12-29 17:00把质检报告发给研发群，附件是批次A。2026-12-30 10:00请小陶复核报告中的异常项。改一下，报告发送改到2027-01-02 09:00，复核仍按原时间。\"},{\"type\":\"todo\",\"title\":\"请小陶复核质检报告中的异常项\",\"scheduled_time\":\"2026-12-30 10:00\",\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"2026-12-30 10:00请小陶复核报告中的异常项。改一下，报告发送改到2027-01-02 09:00，复核仍按原时间。\"}],\"questions\":[]}",
+    "sha256": "cb882a1b559ac15e1898addd0d4d3bd20518243fbe31e8e3dc05fa4b22788e9f",
+    "prompt": "839661863bfb82364fd658335b3a8e1b3ac5197a2441d0fb723b6880238f604d",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "09",
+    "arm": "plain",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"把质检报告发给研发群\",\"scheduled_time\":\"2027-01-02 09:00\",\"due_time\":null,\"priority\":null,\"notes\":[\"附件是批次A。\",\"发送时间已由2026-12-29 17:00改为2027-01-02 09:00。\"],\"source\":\"2026-12-29 17:00把质检报告发给研发群，附件是批次A。2026-12-30 10:00请小陶复核报告中的异常项。改一下，报告发送改到2027-01-02 09:00，复核仍按原时间。\"},{\"type\":\"todo\",\"title\":\"请小陶复核报告中的异常项\",\"scheduled_time\":\"2026-12-30 10:00\",\"due_time\":null,\"priority\":null,\"notes\":[\"复核仍按原时间。\"],\"source\":\"2026-12-30 10:00请小陶复核报告中的异常项。改一下，报告发送改到2027-01-02 09:00，复核仍按原时间。\"}],\"questions\":[]}",
+    "sha256": "5e339357b1ab070fae55782642b9f832e19939ac8dc7c38b7b130dae0042aad6",
+    "prompt": "10771470ed24fbb9abcea8d36a72c121ceacf6c8c7eeee56f86fa0a6b9e9a3e1",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "09",
+    "arm": "prior",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"把质检报告发给研发群\",\"scheduled_time\":\"2027-01-02 09:00\",\"due_time\":null,\"priority\":null,\"notes\":[\"附件是批次A\"],\"source\":\"2026-12-29 17:00把质检报告发给研发群，附件是批次A。2026-12-30 10:00请小陶复核报告中的异常项。改一下，报告发送改到2027-01-02 09:00，复核仍按原时间。\"},{\"type\":\"todo\",\"title\":\"请小陶复核质检报告中的异常项\",\"scheduled_time\":\"2026-12-30 10:00\",\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"2026-12-30 10:00请小陶复核报告中的异常项。改一下，报告发送改到2027-01-02 09:00，复核仍按原时间。\"}],\"questions\":[]}",
+    "sha256": "cb882a1b559ac15e1898addd0d4d3bd20518243fbe31e8e3dc05fa4b22788e9f",
+    "prompt": "bed057b4e6676f74526d62761af8fd3dfdc81115452ed18f3c1f68008901ce0f",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "10",
+    "arm": "plain",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"把签收单交给仓管\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[\"取机已取消，签收单仍需交给仓管。\"],\"source\":\"但签收单仍要交给仓管\"}],\"questions\":[]}",
+    "sha256": "821a42d055095d3cccc5551db934023e513f4375419267ef7702517e7d476948",
+    "prompt": "3bbeece447dd27f65a85282b94b295f695e50a4bf2f0ee05d64bef5122546943",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "10",
+    "arm": "prior",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"把签收单交给仓管\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"门店说取机取消，但签收单仍要交给仓管。\"}],\"questions\":[]}",
+    "sha256": "15bd58f8e9e5e4c1afe72ab6107db952e1f1924c6db06714f9a9958ac1c4a819",
+    "prompt": "8ae9584c0e8b4a9cf9cc2b24172fb6d088116b1cfbcc57767fa31607603f2191",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "10",
+    "arm": "skill",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"把签收单交给仓管\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"门店说取机取消，但签收单仍要交给仓管。\"}],\"questions\":[]}",
+    "sha256": "15bd58f8e9e5e4c1afe72ab6107db952e1f1924c6db06714f9a9958ac1c4a819",
+    "prompt": "0128421c8dd8e22d48b7cdb23839a6b1e2093dec1e01a5870cc35cf12cbcf14b",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "11",
+    "arm": "prior",
+    "raw": "{\"items\":[{\"type\":\"reminder\",\"title\":\"检查新展架的尺寸\",\"scheduled_time\":\"2027-01-06 14:00\",\"due_time\":null,\"priority\":null,\"notes\":[\"尺寸表放在项目盘/展架/终版\"],\"source\":\"2027-01-06 14:00提醒我检查新展架的尺寸，最迟2027-01-07 18:00把确认结果发给展务。尺寸表放在项目盘/展架/终版。\"},{\"type\":\"todo\",\"title\":\"把新展架的尺寸确认结果发给展务\",\"scheduled_time\":null,\"due_time\":\"2027-01-07 18:00\",\"priority\":null,\"notes\":[\"先检查新展架的尺寸\"],\"source\":\"最迟2027-01-07 18:00把确认结果发给展务。\"}],\"questions\":[]}",
+    "sha256": "fc9536695e327502f445d40461da8154a92cade9fdd2e44242f1d74fcb6ae7b7",
+    "prompt": "987d9a57aa9a64f92006acb93862debc3593baac5a1506ccf84764708dc862aa",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "11",
+    "arm": "skill",
+    "raw": "{\"items\":[{\"type\":\"reminder\",\"title\":\"检查新展架的尺寸\",\"scheduled_time\":\"2027-01-06 14:00\",\"due_time\":null,\"priority\":null,\"notes\":[\"尺寸表放在项目盘/展架/终版\"],\"source\":\"2027-01-06 14:00提醒我检查新展架的尺寸，最迟2027-01-07 18:00把确认结果发给展务。尺寸表放在项目盘/展架/终版。\"},{\"type\":\"todo\",\"title\":\"把新展架尺寸确认结果发给展务\",\"scheduled_time\":null,\"due_time\":\"2027-01-07 18:00\",\"priority\":null,\"notes\":[\"先检查新展架的尺寸\"],\"source\":\"最迟2027-01-07 18:00把确认结果发给展务。\"}],\"questions\":[]}",
+    "sha256": "2a431d6ae972b8ee7ccb71e3f1954b6fe9ffd2efa070d4b38ecb7bb4433e6a8d",
+    "prompt": "f8753227cea5ceed351a23b501c69861611d5faf015296dc6638add74802daf9",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "11",
+    "arm": "plain",
+    "raw": "{\"items\":[{\"type\":\"reminder\",\"title\":\"检查新展架的尺寸\",\"scheduled_time\":\"2027-01-06 14:00\",\"due_time\":null,\"priority\":null,\"notes\":[\"尺寸表放在项目盘/展架/终版。\"],\"source\":\"2027-01-06 14:00提醒我检查新展架的尺寸\"},{\"type\":\"todo\",\"title\":\"把新展架尺寸确认结果发给展务\",\"scheduled_time\":null,\"due_time\":\"2027-01-07 18:00\",\"priority\":null,\"notes\":[],\"source\":\"最迟2027-01-07 18:00把确认结果发给展务。\"}],\"questions\":[]}",
+    "sha256": "eee04e7c8624a5a0baae5eff373dce4248d7b7d77461abf0ff180a9d952923b3",
+    "prompt": "c9ead32a06f0885425a4a0797c360cb068fab26fc25f946be3000c8f696193a4",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "12",
+    "arm": "skill",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"让小梁补齐灯光清单\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"先让小梁把灯光清单补齐\"},{\"type\":\"todo\",\"title\":\"给场地方发进场申请\",\"scheduled_time\":null,\"due_time\":\"2027-01-04 16:00\",\"priority\":null,\"notes\":[\"小梁补齐灯光清单后再提交\",\"随申请附平面图\",\"平面图在共享盘/搭建/平面\"],\"source\":\"先让小梁把灯光清单补齐，再给场地方发进场申请，申请最迟2027-01-04 16:00提交。场地方要求随申请附平面图，平面图在共享盘/搭建/平面。\"}],\"questions\":[]}",
+    "sha256": "7eebef64a3df316df3bea6892ee275194fffd112d41811711d78c3b11e5c69be",
+    "prompt": "6b94c445ca6d5edd6014abeb154230f531944e4b4a887c3c749f72cb9a9a2264",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "12",
+    "arm": "plain",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"让小梁补齐灯光清单\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[\"在提交进场申请前完成。\"],\"source\":\"先让小梁把灯光清单补齐\"},{\"type\":\"todo\",\"title\":\"向场地方提交进场申请\",\"scheduled_time\":null,\"due_time\":\"2027-01-04 16:00\",\"priority\":null,\"notes\":[\"待小梁补齐灯光清单后提交。\",\"场地方要求随申请附平面图。\",\"平面图路径为共享盘/搭建/平面。\"],\"source\":\"再给场地方发进场申请，申请最迟2027-01-04 16:00提交。场地方要求随申请附平面图，平面图在共享盘/搭建/平面。\"}],\"questions\":[]}",
+    "sha256": "4286d3500dc2fee33d7db7314848e4df24989c9ba8a70fc3f7adbcf8b3d7bcc4",
+    "prompt": "fab82b1bc158349854e77d36aab47f23f6277898fec5820c3143e1690bd0fd30",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "12",
+    "arm": "prior",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"让小梁把灯光清单补齐\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"先让小梁把灯光清单补齐\"},{\"type\":\"todo\",\"title\":\"给场地方发进场申请\",\"scheduled_time\":null,\"due_time\":\"2027-01-04 16:00\",\"priority\":null,\"notes\":[\"等小梁把灯光清单补齐后再发送\",\"随申请附平面图\",\"平面图在共享盘/搭建/平面\"],\"source\":\"先让小梁把灯光清单补齐，再给场地方发进场申请，申请最迟2027-01-04 16:00提交。场地方要求随申请附平面图，平面图在共享盘/搭建/平面。\"}],\"questions\":[]}",
+    "sha256": "ece036d326cf796734b657697f5524bfd0b82fd59199899be79e8aa2c040474d",
+    "prompt": "52e441c2a9b8c0e56e46979c05cb3b580e3097ac94b8b660733d387b88e9c36c",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "13",
+    "arm": "plain",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"把退款明细发给结算组\",\"scheduled_time\":\"2027-01-07 09:30\",\"due_time\":null,\"priority\":null,\"notes\":[\"收件方由财务改为结算组。\"],\"source\":\"2027-01-07 09:30把退款明细发给财务，2027-01-08 17:00跟进财务是否入账。退款明细改发给结算组\"},{\"type\":\"todo\",\"title\":\"跟进财务是否入账\",\"scheduled_time\":\"2027-01-08 17:00\",\"due_time\":null,\"priority\":null,\"notes\":[\"跟进入账的时间不变。\"],\"source\":\"2027-01-08 17:00跟进财务是否入账。退款明细改发给结算组，跟进入账的时间不变。\"}],\"questions\":[]}",
+    "sha256": "ca4e1bcff77d585e648b8a5fcb0de289a26bf7a838341fe273e5528eda78cb68",
+    "prompt": "9d659d3e3fe6fe24198411a72c352a46b55596bfd5d698e4d11282aa88de383f",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "13",
+    "arm": "prior",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"把退款明细发给结算组\",\"scheduled_time\":\"2027-01-07 09:30\",\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"2027-01-07 09:30把退款明细发给财务，2027-01-08 17:00跟进财务是否入账。退款明细改发给结算组，跟进入账的时间不变。\"},{\"type\":\"todo\",\"title\":\"跟进财务是否入账\",\"scheduled_time\":\"2027-01-08 17:00\",\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"2027-01-08 17:00跟进财务是否入账。\"}],\"questions\":[]}",
+    "sha256": "296abe3479cdc71fb008160b94a38dba8d1a0b4c25effc4a6f4413ac240d9cca",
+    "prompt": "d409a4ab75bf9c62bf574ddd62df836a178b738f34faf549206e975c8f8eacac",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "13",
+    "arm": "skill",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"把退款明细发给结算组\",\"scheduled_time\":\"2027-01-07 09:30\",\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"2027-01-07 09:30把退款明细发给财务，2027-01-08 17:00跟进财务是否入账。退款明细改发给结算组，跟进入账的时间不变。\"},{\"type\":\"todo\",\"title\":\"跟进财务是否入账\",\"scheduled_time\":\"2027-01-08 17:00\",\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"2027-01-08 17:00跟进财务是否入账。退款明细改发给结算组，跟进入账的时间不变。\"}],\"questions\":[]}",
+    "sha256": "22c0fe76a8c1a47190d9bbcefd38d23d55d5729b1bf575bf8626da1abf3bd1f7",
+    "prompt": "38bd4aa21bf3dd0a00e2f31361fd84beffc70117c5a75e6248c83a96697d6d1d",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "14",
+    "arm": "prior",
+    "raw": "{\"items\":[{\"type\":\"reminder\",\"title\":\"带校准记录去实验室\",\"scheduled_time\":\"2027-01-09 12:00\",\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"2027-01-09 12:00提醒我带样品清单去实验室，清单夹在蓝色文件夹里。实验室预约是2027-01-09 13:00，联系人为周工。提醒内容改成带校准记录，预约和联系人不变。\"},{\"type\":\"event\",\"title\":\"赴实验室预约\",\"scheduled_time\":\"2027-01-09 13:00\",\"due_time\":null,\"priority\":null,\"notes\":[\"联系人为周工\"],\"source\":\"实验室预约是2027-01-09 13:00，联系人为周工。\"}],\"questions\":[]}",
+    "sha256": "2757ff9e1d00bf8216701d6208452176b73bc39968862bcfa91b86e51f464460",
+    "prompt": "6cf8b6ac7bef364b936676575bdcb75804a47a205e25cb7d7f5b6c120617f282",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "14",
+    "arm": "skill",
+    "raw": "{\"items\":[{\"type\":\"reminder\",\"title\":\"带校准记录去实验室\",\"scheduled_time\":\"2027-01-09 12:00\",\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"2027-01-09 12:00提醒我带样品清单去实验室，清单夹在蓝色文件夹里。实验室预约是2027-01-09 13:00，联系人为周工。提醒内容改成带校准记录，预约和联系人不变。\"},{\"type\":\"event\",\"title\":\"赴实验室预约\",\"scheduled_time\":\"2027-01-09 13:00\",\"due_time\":null,\"priority\":null,\"notes\":[\"联系人为周工\"],\"source\":\"实验室预约是2027-01-09 13:00，联系人为周工。提醒内容改成带校准记录，预约和联系人不变。\"}],\"questions\":[]}",
+    "sha256": "79da0fcd346470574d055e45a4bea1ab462c81fe273e86bf36784cc6474bda3d",
+    "prompt": "b249a9cf7388ae5d82aaff57b9df24938e6405d501045d630f19ee8d515b3679",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "14",
+    "arm": "plain",
+    "raw": "{\"items\":[{\"type\":\"reminder\",\"title\":\"带校准记录去实验室\",\"scheduled_time\":\"2027-01-09 12:00\",\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"2027-01-09 12:00提醒我带样品清单去实验室，清单夹在蓝色文件夹里。实验室预约是2027-01-09 13:00，联系人为周工。提醒内容改成带校准记录，预约和联系人不变。\"},{\"type\":\"event\",\"title\":\"实验室预约\",\"scheduled_time\":\"2027-01-09 13:00\",\"due_time\":null,\"priority\":null,\"notes\":[\"联系人为周工\"],\"source\":\"实验室预约是2027-01-09 13:00，联系人为周工。\"}],\"questions\":[]}",
+    "sha256": "6ae70a00a246fa20ab851cbbf53b942fd7c318eeac24ff7e98c17d141d69f417",
+    "prompt": "f9c443944fff2a8c9da5a02bc20d4555a3991dc56a0c097674a54f4acb25fb44",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "15",
+    "arm": "skill",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"处理退货\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[\"旧工单未注明订单号、客户名或创建日期\"],\"source\":\"旧工单只写‘处理退货’，没有订单号、客户名或创建日期。\"},{\"type\":\"todo\",\"title\":\"通知仓库\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[\"对应退货处理完成后通知\",\"尚不清楚对应哪一笔退货\"],\"source\":\"另一条备注说‘完成后通知仓库’，但也没有说明是哪一个退货。\"}],\"questions\":[\"旧工单要求处理的是哪一笔退货？能否提供订单号或客户名？\",\"完成后需要通知仓库的是旧工单中的退货，还是另一笔退货？\"]}",
+    "sha256": "af6649e019a20ea0c5b956bd252c32e4ea91817610f65d6448cd9041365c473a",
+    "prompt": "ec545c23135a7edae54830c1f2e41fb936a195ae19de77b5efb71dff554a00fb",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "15",
+    "arm": "plain",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"处理退货\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[\"旧工单缺少订单号、客户名和创建日期。\"],\"source\":\"处理退货\"},{\"type\":\"todo\",\"title\":\"退货完成后通知仓库\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[\"未明确对应的退货。\"],\"source\":\"完成后通知仓库\"}],\"questions\":[\"旧工单中的退货对应哪个订单或客户？\",\"通知仓库的备注对应哪一笔退货？是否与旧工单指向同一笔退货？\"]}",
+    "sha256": "ca5b3aac0bb3ceade259993168289231d80220619301a21cb73bca2cfd9ec351",
+    "prompt": "772fc193c2d534c25951226d66d532d136e8dfb7be2f05dc7080dfd7386134c5",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "15",
+    "arm": "prior",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"处理退货\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[\"旧工单没有订单号、客户名或创建日期\"],\"source\":\"旧工单只写‘处理退货’，没有订单号、客户名或创建日期。\"},{\"type\":\"todo\",\"title\":\"通知仓库\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[\"对应退货处理完成后通知\",\"尚不明确对应哪一笔退货\"],\"source\":\"另一条备注说‘完成后通知仓库’，但也没有说明是哪一个退货。\"}],\"questions\":[\"旧工单需要处理的是哪一笔退货？能否提供订单号或客户名？\",\"完成后通知仓库的备注对应哪一笔退货？是否与旧工单为同一笔？\"]}",
+    "sha256": "2efeb9299bbe73f27fd85766d99104233a57388046b04b8faccf291c39aaa909",
+    "prompt": "45222f385be9d317c42d07d9428706180c1dca7d53435e8300d477c608097025",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "16",
+    "arm": "plain",
+    "raw": "{\n  \"items\": [\n    {\n      \"type\": \"reminder\",\n      \"title\": \"把培训名单发给行政\",\n      \"scheduled_time\": \"2027-01-10 15:00\",\n      \"due_time\": null,\n      \"priority\": null,\n      \"notes\": [\n        \"名单来源是报名表。\",\n        \"报名表里少了两名外派同事的信息，暂时无法补齐。\"\n      ],\n      \"source\": \"2027-01-10 15:00提醒我把培训名单发给行政，名单来源是报名表。报名表里少了两名外派同事的信息，暂时无法补齐。\"\n    },\n    {\n      \"type\": \"todo\",\n      \"title\": \"预订教室\",\n      \"scheduled_time\": null,\n      \"due_time\": \"2027-01-06 12:00\",\n      \"priority\": null,\n      \"notes\": [],\n      \"source\": \"教室预订仍截止2027-01-06 12:00。\"\n    }\n  ],\n  \"questions\": []\n}",
+    "sha256": "58d3adef6005a3c310705e9629eec7326b9cde251fea7c1822df3fcbf7958a2e",
+    "prompt": "b26ab7a1c8a2e960cffadb8c041b890582597903d06671d3052ecb1cb5cbcaf4",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "16",
+    "arm": "prior",
+    "raw": "{\"items\":[{\"type\":\"reminder\",\"title\":\"把培训名单发给行政\",\"scheduled_time\":\"2027-01-10 15:00\",\"due_time\":null,\"priority\":null,\"notes\":[\"名单来源是报名表\",\"报名表里少了两名外派同事的信息，暂时无法补齐\"],\"source\":\"2027-01-10 15:00提醒我把培训名单发给行政，名单来源是报名表。报名表里少了两名外派同事的信息，暂时无法补齐。\"},{\"type\":\"todo\",\"title\":\"预订教室\",\"scheduled_time\":null,\"due_time\":\"2027-01-06 12:00\",\"priority\":null,\"notes\":[],\"source\":\"教室预订仍截止2027-01-06 12:00。\"}],\"questions\":[]}",
+    "sha256": "7b31829c64ff181988bd0a94683ee654696020f80d3830bc963adabad883383c",
+    "prompt": "39efa37263aef0022571aa385f0212d6c9d551a1671a14af1cd86a84fd40c86a",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "16",
+    "arm": "skill",
+    "raw": "{\"items\":[{\"type\":\"reminder\",\"title\":\"把培训名单发给行政\",\"scheduled_time\":\"2027-01-10 15:00\",\"due_time\":null,\"priority\":null,\"notes\":[\"名单来源是报名表\",\"报名表里少了两名外派同事的信息，暂时无法补齐\"],\"source\":\"2027-01-10 15:00提醒我把培训名单发给行政，名单来源是报名表。报名表里少了两名外派同事的信息，暂时无法补齐。\"},{\"type\":\"todo\",\"title\":\"预订教室\",\"scheduled_time\":null,\"due_time\":\"2027-01-06 12:00\",\"priority\":null,\"notes\":[],\"source\":\"教室预订仍截止2027-01-06 12:00。\"}],\"questions\":[]}",
+    "sha256": "7b31829c64ff181988bd0a94683ee654696020f80d3830bc963adabad883383c",
+    "prompt": "303b647200c62d17ef2742b7fccdf493572a7be92cd9addf3bbffd46bde18fa4",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "17",
+    "arm": "prior",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"回签采购单\",\"scheduled_time\":null,\"due_time\":\"2027-01-07 17:00前\",\"priority\":null,\"notes\":[],\"source\":\"采购单还要求2027-01-07 17:00前回签。\"}],\"questions\":[\"同一批设备的总价应以供应商报价单上的含税总价82,000元为准，还是以邮件正文中的总价78,000元为准？\"]}",
+    "sha256": "78cae9e9aa288f0a3b422425eb48554af150a19df5ad13b49ade8c4f934b00f5",
+    "prompt": "62352bfc32efab71833f923f1d5818a71e9b73d6415be10a9cabf6f9662fe56a",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "17",
+    "arm": "skill",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"回签采购单\",\"scheduled_time\":null,\"due_time\":\"2027-01-07 17:00前\",\"priority\":null,\"notes\":[],\"source\":\"采购单还要求2027-01-07 17:00前回签。\"}],\"questions\":[\"同一批设备的总价应以供应商报价单上的含税总价82,000元为准，还是以邮件正文中的总价78,000元为准？\"]}",
+    "sha256": "78cae9e9aa288f0a3b422425eb48554af150a19df5ad13b49ade8c4f934b00f5",
+    "prompt": "ffadb29e15d6bfa792f34ad6f37d08d7cf6dd69915207925c32d1be3463883ce",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "17",
+    "arm": "plain",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"回签采购单\",\"scheduled_time\":null,\"due_time\":\"2027-01-07 17:00\",\"priority\":null,\"notes\":[],\"source\":\"采购单还要求2027-01-07 17:00前回签。\"}],\"questions\":[\"同一批设备，供应商报价单写含税总价82,000元，邮件正文写总价78,000元，最终应以哪个金额为准？邮件中的总价是否含税？\"]}",
+    "sha256": "a7de8b16dc48b4ccc95d4af53f0359d042d091816ad9b5624513a0104e715ec7",
+    "prompt": "9935fcc82e1d4de43c44a2085237c5b737efb69e37218c91402c4ce46c72cd05",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "18",
+    "arm": "skill",
+    "raw": "{\"items\":[{\"type\":\"event\",\"title\":\"参加体检\",\"scheduled_time\":\"2027-01-11 09:00\",\"due_time\":null,\"priority\":null,\"notes\":[\"两条记录都显示同一位医生\"],\"source\":\"2027-01-11 09:00的体检预约短信写一号楼，医院小程序写三号楼。两条记录都显示同一位医生。请先核实楼栋，预约时间先保留。\"}],\"questions\":[\"2027-01-11 09:00的体检地点是预约短信写的一号楼，还是医院小程序写的三号楼？\"]}",
+    "sha256": "4d6629d77a865130b1b5e7e7e24d95f824c7505f075e743b0ffa8252e3690e28",
+    "prompt": "a1b0f7b0925a7e97ff558a86c5e04fb0018419627b52b2073dd243c8d075e036",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "18",
+    "arm": "plain",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"核实体检预约楼栋\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[\"两条记录都显示同一位医生。\"],\"source\":\"请先核实楼栋\"},{\"type\":\"event\",\"title\":\"体检\",\"scheduled_time\":\"2027-01-11 09:00\",\"due_time\":null,\"priority\":null,\"notes\":[\"预约时间先保留。\"],\"source\":\"2027-01-11 09:00的体检预约\"}],\"questions\":[\"体检地点是预约短信写的一号楼，还是医院小程序写的三号楼？\"]}",
+    "sha256": "70d96d8f38d43c9347e5f14882f0be2c88ff2adc861613cb930988cfbc2c5449",
+    "prompt": "aa39247d697bd53344751c4eb9bdc93ea808d51decbe98b3d1ff7c4028f58a41",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "18",
+    "arm": "prior",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"核实体检预约楼栋\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[\"两条记录都显示同一位医生\"],\"source\":\"两条记录都显示同一位医生。请先核实楼栋，预约时间先保留。\"},{\"type\":\"event\",\"title\":\"参加体检\",\"scheduled_time\":\"2027-01-11 09:00\",\"due_time\":null,\"priority\":null,\"notes\":[\"体检前需核实楼栋\"],\"source\":\"2027-01-11 09:00的体检预约短信写一号楼，医院小程序写三号楼。两条记录都显示同一位医生。请先核实楼栋，预约时间先保留。\"}],\"questions\":[\"体检地点是预约短信写的一号楼，还是医院小程序写的三号楼？\"]}",
+    "sha256": "f956b330d8fdb0a51ba041c26dcf4eb1f1d623aea637520bcd5407a0b085b70f",
+    "prompt": "51d0f5359387e8a17f4a64337270b53744fa84777c6beacb64fb27d9c1d33286",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "19",
+    "arm": "plain",
+    "raw": "{\"items\":[{\"type\":\"reminder\",\"title\":\"提交差旅报销\",\"scheduled_time\":\"2027-01-13 18:00\",\"due_time\":\"2027-01-15 16:00\",\"priority\":null,\"notes\":[\"发票原件在灰色文件袋中。\"],\"source\":\"2027-01-13 18:00提醒我提交差旅报销，财务要求2027-01-15 16:00前完成。发票原件在灰色文件袋中。\"}],\"questions\":[]}",
+    "sha256": "cfa9ada55fd925fb35055438adb1a22a4afb7d63f6d123ce258aa30aaf8f49e2",
+    "prompt": "b0e4435f02c1d424788edde41ece864580cb4619d48eece4d94c3dc2011ed803",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "19",
+    "arm": "prior",
+    "raw": "{\"items\":[{\"type\":\"reminder\",\"title\":\"提交差旅报销\",\"scheduled_time\":\"2027-01-13 18:00\",\"due_time\":\"2027-01-15 16:00前\",\"priority\":null,\"notes\":[\"发票原件在灰色文件袋中\"],\"source\":\"2027-01-13 18:00提醒我提交差旅报销，财务要求2027-01-15 16:00前完成。发票原件在灰色文件袋中。\"}],\"questions\":[]}",
+    "sha256": "22c5eea98e9fc457af4779a9db58b82df8b0dd16bb0d90f0b59af169e17f0482",
+    "prompt": "44cd9c3f92d9aa40d4720f4465514c93062251fd9f40539ed5e5ff4c03f9caae",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "19",
+    "arm": "skill",
+    "raw": "{\"items\":[{\"type\":\"reminder\",\"title\":\"提交差旅报销\",\"scheduled_time\":\"2027-01-13 18:00\",\"due_time\":\"2027-01-15 16:00前\",\"priority\":null,\"notes\":[\"发票原件在灰色文件袋中\"],\"source\":\"2027-01-13 18:00提醒我提交差旅报销，财务要求2027-01-15 16:00前完成。发票原件在灰色文件袋中。\"}],\"questions\":[]}",
+    "sha256": "22c5eea98e9fc457af4779a9db58b82df8b0dd16bb0d90f0b59af169e17f0482",
+    "prompt": "c7951bdb42b869c2fddacc86c866eb2ec25df00d72489c21fbc34a01d113e655",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "20",
+    "arm": "prior",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"保留内部演示稿\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"内部演示稿仍要保留\"},{\"type\":\"event\",\"title\":\"小麦进行内部演示彩排\",\"scheduled_time\":\"2027-01-18 11:00\",\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"2027-01-18 11:00由小麦做一次彩排。\"}],\"questions\":[]}",
+    "sha256": "82eca87b9f85226791af0169ff6ed1057073f19e281dcbb233b707a3430314e0",
+    "prompt": "24a041ca91fb99d943748144e922bff26395320e71f141b6aaf08b708554a99e",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "20",
+    "arm": "skill",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"保留内部演示稿\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"内部演示稿仍要保留\"},{\"type\":\"event\",\"title\":\"小麦进行内部演示彩排\",\"scheduled_time\":\"2027-01-18 11:00\",\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"2027-01-18 11:00由小麦做一次彩排。\"}],\"questions\":[]}",
+    "sha256": "82eca87b9f85226791af0169ff6ed1057073f19e281dcbb233b707a3430314e0",
+    "prompt": "d3ab86ed1861f51f823154c304da61b0263e6f54629a0605c1f035a73cf28b77",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "20",
+    "arm": "plain",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"保留内部演示稿\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"内部演示稿仍要保留\"},{\"type\":\"event\",\"title\":\"进行内部演示彩排\",\"scheduled_time\":\"2027-01-18 11:00\",\"due_time\":null,\"priority\":null,\"notes\":[\"负责人：小麦\"],\"source\":\"2027-01-18 11:00由小麦做一次彩排\"}],\"questions\":[]}",
+    "sha256": "bff60ded545023a0d469b95dc1b087f9f9556c2697fc9bfebe59c0003860d27d",
+    "prompt": "4db36b7dd56066f6fc115ccd5fa87383d0cdc729bba2ccfcf151ae33a930d6f1",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "21",
+    "arm": "skill",
+    "raw": "{\"items\":[{\"type\":\"event\",\"title\":\"签署合同\",\"scheduled_time\":\"2027-01-14 10:00\",\"due_time\":null,\"priority\":null,\"notes\":[\"暂定在线上进行\",\"法务要求先确认对方是否接受电子签\",\"对方尚未回复\"],\"source\":\"2027-01-14 10:00的合同签署暂定在线上进行，法务要求先确认对方是否接受电子签。对方尚未回复。\"},{\"type\":\"todo\",\"title\":\"打印纸质备份材料\",\"scheduled_time\":null,\"due_time\":\"2027-01-13 15:00前\",\"priority\":null,\"notes\":[],\"source\":\"纸质备份材料仍需在2027-01-13 15:00前打印。\"}],\"questions\":[\"对方是否接受电子签，2027-01-14 10:00的合同签署能否按暂定安排在线上进行？\"]}",
+    "sha256": "8fbf9d767008f27f8ff44c8b3038c3dddad6fd2c1015e0f0efe34a82a97922bb",
+    "prompt": "c877dcedcc97d5f39bd01709e35bd4a5df9a8685a7d98aaec1c2b272c214dec7",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "21",
+    "arm": "plain",
+    "raw": "{\"items\":[{\"type\":\"event\",\"title\":\"签署合同\",\"scheduled_time\":\"2027-01-14 10:00\",\"due_time\":null,\"priority\":null,\"notes\":[\"暂定在线上进行，需先确认对方是否接受电子签。\"],\"source\":\"2027-01-14 10:00的合同签署暂定在线上进行，法务要求先确认对方是否接受电子签。\"},{\"type\":\"todo\",\"title\":\"确认对方是否接受电子签\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[\"法务要求在合同签署前确认。\",\"对方尚未回复。\"],\"source\":\"法务要求先确认对方是否接受电子签。对方尚未回复。\"},{\"type\":\"todo\",\"title\":\"打印纸质备份材料\",\"scheduled_time\":null,\"due_time\":\"2027-01-13 15:00\",\"priority\":null,\"notes\":[],\"source\":\"纸质备份材料仍需在2027-01-13 15:00前打印。\"}],\"questions\":[]}",
+    "sha256": "4a77fb3daa2069a63d97c2f5e88a38d92491af1bc05c754ea9c5c8fe8fc667bf",
+    "prompt": "7562b8db3ae91de39775eadd3a7c7875efe5ea61a44563bf31a4d00587a200e2",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "21",
+    "arm": "prior",
+    "raw": "{\"items\":[{\"type\":\"event\",\"title\":\"签署合同\",\"scheduled_time\":\"2027-01-14 10:00\",\"due_time\":null,\"priority\":null,\"notes\":[\"暂定在线上进行\",\"签署前需确认对方是否接受电子签\"],\"source\":\"2027-01-14 10:00的合同签署暂定在线上进行，法务要求先确认对方是否接受电子签。\"},{\"type\":\"todo\",\"title\":\"确认对方是否接受电子签\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[\"法务要求\",\"对方尚未回复\"],\"source\":\"法务要求先确认对方是否接受电子签。对方尚未回复。\"},{\"type\":\"todo\",\"title\":\"打印纸质备份材料\",\"scheduled_time\":null,\"due_time\":\"2027-01-13 15:00前\",\"priority\":null,\"notes\":[],\"source\":\"纸质备份材料仍需在2027-01-13 15:00前打印。\"}],\"questions\":[]}",
+    "sha256": "ce011e07c15a3815a32daf9df82c73d57f0c67c1b7d6eeeb48ef493166eb41cc",
+    "prompt": "745e827992bbc9827aa7d303d3ea2f346f660e4b96c9674d125dcfb39b5a0dc9",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "22",
+    "arm": "plain",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"确认订单R318的退款日期以哪条记录为准\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"请先确认以哪个日期为准\"},{\"type\":\"reminder\",\"title\":\"查看订单R318的状态\",\"scheduled_time\":\"2027-01-12 09:00\",\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"同时保留2027-01-12 09:00提醒我查订单状态\"}],\"questions\":[\"订单R318的退款应以客服工单中客户要求的2027-01-16前退款为准，还是以财务备注中的2027-01-18处理为准？\"]}",
+    "sha256": "701bc9c1c1cc325dbb10b8d6c2ded1d00a3822c8cebacabfc5d40b98ef941954",
+    "prompt": "f904d337ff990b485712cbe0753eb99c00d89d23ac3746ec26411e02a3254d8f",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "22",
+    "arm": "prior",
+    "raw": "{\"items\":[{\"type\":\"reminder\",\"title\":\"查订单R318状态\",\"scheduled_time\":\"2027-01-12 09:00\",\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"两条记录都指向订单R318。请先确认以哪个日期为准，同时保留2027-01-12 09:00提醒我查订单状态。\"}],\"questions\":[\"订单R318的退款应以客服工单要求的2027-01-16前退款为准，还是以财务备注的2027-01-18处理为准？\"]}",
+    "sha256": "13270eeb009d92de3e8c32d3b238bea4a0e55f08e9d472c469d1ca7fbd17c72a",
+    "prompt": "bfeeb589ce58a08f123df8f073ecc37e3225858f56955c26053ac47257313c3a",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "22",
+    "arm": "skill",
+    "raw": "{\"items\":[{\"type\":\"reminder\",\"title\":\"查订单R318的状态\",\"scheduled_time\":\"2027-01-12 09:00\",\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"两条记录都指向订单R318。请先确认以哪个日期为准，同时保留2027-01-12 09:00提醒我查订单状态。\"}],\"questions\":[\"订单R318的退款以客服工单中客户要求的2027-01-16前退款为准，还是以财务备注中的2027-01-18处理为准？\"]}",
+    "sha256": "10b00b61cc454eebdb4ec048e23ccb8fee1c58101f5f3f423676392eb055ccd1",
+    "prompt": "657d9d019787ee78bb79dfda682caa746f8bb8e2a49cc49a26078944b2b27578",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "23",
+    "arm": "prior",
+    "raw": "{\"items\":[{\"type\":\"event\",\"title\":\"使用摄影棚拍摄\",\"scheduled_time\":\"2027-01-17 13:00\",\"due_time\":null,\"priority\":null,\"notes\":[\"摄影棚已口头预订，确认邮件还没收到\"],\"source\":\"2027-01-17 13:00的摄影棚已口头预订，但确认邮件还没收到。\"},{\"type\":\"todo\",\"title\":\"向制片提交拍摄清单和灯光设备清单\",\"scheduled_time\":null,\"due_time\":\"2027-01-15 18:00前\",\"priority\":null,\"notes\":[\"两份清单必须一并提交\"],\"source\":\"拍摄清单要求2027-01-15 18:00前交给制片，灯光设备清单也必须一并提交。\"}],\"questions\":[]}",
+    "sha256": "c85f22e90123b3afe85d217871b5b1a98b2fb78ccc8907515567023e0064c573",
+    "prompt": "785ff18ab9d9ccc6a58a6464e5c401576ecc41a23dddc2ff7ac1e853244f98f2",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "23",
+    "arm": "skill",
+    "raw": "{\"items\":[{\"type\":\"event\",\"title\":\"使用摄影棚\",\"scheduled_time\":\"2027-01-17 13:00\",\"due_time\":null,\"priority\":null,\"notes\":[\"已口头预订，尚未收到确认邮件\"],\"source\":\"2027-01-17 13:00的摄影棚已口头预订，但确认邮件还没收到。\"},{\"type\":\"todo\",\"title\":\"向制片一并提交拍摄清单和灯光设备清单\",\"scheduled_time\":null,\"due_time\":\"2027-01-15 18:00前\",\"priority\":null,\"notes\":[],\"source\":\"拍摄清单要求2027-01-15 18:00前交给制片，灯光设备清单也必须一并提交。\"}],\"questions\":[]}",
+    "sha256": "3325c3ec004da09f5cb82fc4ed7c6b69da588d34857f19026c3b60135acfdfc1",
+    "prompt": "bdaeb347d9e65ccbcc35a1fae6df819c784d2d7575b3308068399090172060a6",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "23",
+    "arm": "plain",
+    "raw": "{\"items\":[{\"type\":\"event\",\"title\":\"摄影棚拍摄\",\"scheduled_time\":\"2027-01-17 13:00\",\"due_time\":null,\"priority\":null,\"notes\":[\"摄影棚已口头预订，尚未收到确认邮件。\"],\"source\":\"2027-01-17 13:00的摄影棚已口头预订，但确认邮件还没收到。\"},{\"type\":\"todo\",\"title\":\"跟进摄影棚预订确认邮件\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[\"摄影棚预订时间为2027-01-17 13:00。\"],\"source\":\"2027-01-17 13:00的摄影棚已口头预订，但确认邮件还没收到。\"},{\"type\":\"todo\",\"title\":\"向制片一并提交拍摄清单和灯光设备清单\",\"scheduled_time\":null,\"due_time\":\"2027-01-15 18:00\",\"priority\":null,\"notes\":[\"两份清单须在截止时间前一并提交。\"],\"source\":\"拍摄清单要求2027-01-15 18:00前交给制片，灯光设备清单也必须一并提交。\"}],\"questions\":[]}",
+    "sha256": "d0e177521cf1f869dbe854091b50b45c115ba048d3ef2f104c7e0bf5c2ed6c25",
+    "prompt": "4a9f4999457861a8f57cae1ba6952c13c94c8d9a721af9238167ac6b92165b8e",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "24",
+    "arm": "skill",
+    "raw": "{\"items\":[{\"type\":\"reminder\",\"title\":\"检查出口文件\",\"scheduled_time\":\"2027-01-19 16:00\",\"due_time\":\"2027-01-20 11:00\",\"priority\":null,\"notes\":[\"报关截止是2027-01-20 11:00\",\"文件夹里没有原产地证明\"],\"source\":\"2027-01-19 16:00提醒我检查出口文件，报关截止是2027-01-20 11:00。文件夹里没有原产地证明，是否需要补办还没决定。\"}],\"questions\":[\"是否需要补办原产地证明？\"]}",
+    "sha256": "e5f6ebda113d0ef79af29e177c167f7f088467109cf9b543d2676fe14ec33d18",
+    "prompt": "4ef31278890196eb93fef06d9e6764f0d0802b4d894d2eab82642b68bc32dcc7",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "24",
+    "arm": "plain",
+    "raw": "{\"items\":[{\"type\":\"reminder\",\"title\":\"检查出口文件\",\"scheduled_time\":\"2027-01-19 16:00\",\"due_time\":null,\"priority\":null,\"notes\":[\"文件夹里没有原产地证明。\"],\"source\":\"2027-01-19 16:00提醒我检查出口文件\"},{\"type\":\"todo\",\"title\":\"完成报关\",\"scheduled_time\":null,\"due_time\":\"2027-01-20 11:00\",\"priority\":null,\"notes\":[],\"source\":\"报关截止是2027-01-20 11:00。\"}],\"questions\":[\"是否需要补办原产地证明？\"]}",
+    "sha256": "daf0fdcf5c50a578363fec201c5ce140edf5f389c756558c18255331879a2fb8",
+    "prompt": "363dad58a4e387688e027b1884779a7e82852d162ce696ad142e8474813c982e",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "24",
+    "arm": "prior",
+    "raw": "{\"items\":[{\"type\":\"reminder\",\"title\":\"检查出口文件\",\"scheduled_time\":\"2027-01-19 16:00\",\"due_time\":\"2027-01-20 11:00\",\"priority\":null,\"notes\":[\"报关截止时间为2027-01-20 11:00\",\"文件夹里没有原产地证明\"],\"source\":\"2027-01-19 16:00提醒我检查出口文件，报关截止是2027-01-20 11:00。文件夹里没有原产地证明，是否需要补办还没决定。\"}],\"questions\":[\"是否需要补办原产地证明？\"]}",
+    "sha256": "a9b0905dab23a582eddc2323f77dec0e9ed6265650a0febefeec0bb25b38aab4",
+    "prompt": "652152c02ff442a372c3ad1be35cb57d79dbf84dd9ff0c2ff41f461e102ded90",
+    "attempt": 1,
+    "importable": true
+  },
+  {
+    "id": "01",
+    "arm": "rules0",
+    "raw": "{\"items\":[{\"type\":\"event\",\"title\":\"小庄明确说该时段无法参加\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"产品例会拟于2026-12-22 10:00在三号会议室举行，议题是库存接口。小庄明确说该时段无法参加，会议时间被否决。议题仍要讨论，新的时间等参会人确认。\"}],\"questions\":[\"请核对「产品例会拟于2026-12-22 10:00在三号会议室举行，议题是库存接口」中的日期。\",\"请核实「议题仍要讨论，新的时间等参会人确认」应以哪种安排为准？\"]}",
+    "sha256": "f0a6ebedb50d84b38e80f12b4acbb5e561bf038a40af278151ba1fe99b2c558a",
+    "importable": true
+  },
+  {
+    "id": "01",
+    "arm": "rules",
+    "raw": "{\"items\":[],\"questions\":[\"请核对「产品例会拟于2026-12-22 10:00在三号会议室举行，议题是库存接口」中的日期。\",\"请核实「议题仍要讨论，新的时间等参会人确认」应以哪种安排为准？\",\"「小庄明确说该时段无法参加」原安排 （会议时间被否决），请确认新的时间。\"]}",
+    "sha256": "d20f697c0323695c2215a307cb60c251e12cacfcd71c93ee50410326aa5763fe",
+    "importable": true
+  },
+  {
+    "id": "02",
+    "arm": "rules0",
+    "raw": "{\"items\":[],\"questions\":[\"请核对「我想在2026-12-28 15:00请客服组和运营组讨论退款话术，先看投诉样本再看改稿」中的日期。\"]}",
+    "sha256": "e3a6566867b6361ebbf37abe894f588bc93d3495fb0f215f08a1578e74735827",
+    "importable": true
+  },
+  {
+    "id": "02",
+    "arm": "rules",
+    "raw": "{\"items\":[],\"questions\":[\"请核对「我想在2026-12-28 15:00请客服组和运营组讨论退款话术，先看投诉样本再看改稿」中的日期。\"]}",
+    "sha256": "e3a6566867b6361ebbf37abe894f588bc93d3495fb0f215f08a1578e74735827",
+    "importable": true
+  },
+  {
+    "id": "03",
+    "arm": "rules0",
+    "raw": "{\"items\":[],\"questions\":[\"请核对「2026-12-24 09:30有一场供应商验货会，地点暂定东门仓库，先确认到货批次」中的日期。\",\"请核实「供应商说时间可以，但我还没确认是否出席」应以哪种安排为准？\",\"「把会议信息留着」是需要执行的安排吗？\"]}",
+    "sha256": "5d11d1b0e165d4757ac6145a58c3ce68fc7af3c5378c2745a7f378a4fa7046b0",
+    "importable": true
+  },
+  {
+    "id": "03",
+    "arm": "rules",
+    "raw": "{\"items\":[],\"questions\":[\"请核对「2026-12-24 09:30有一场供应商验货会，地点暂定东门仓库，先确认到货批次」中的日期。\",\"请核实「供应商说时间可以，但我还没确认是否出席」应以哪种安排为准？\",\"「把会议信息留着」是需要执行的安排吗？\"]}",
+    "sha256": "5d11d1b0e165d4757ac6145a58c3ce68fc7af3c5378c2745a7f378a4fa7046b0",
+    "importable": true
+  },
+  {
+    "id": "04",
+    "arm": "rules0",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"议题以后再约\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"2026-12-26 14:00原计划与法务看数据授权条款，材料包括授权清单和风险表。法务临时撤回这次安排，表示材料先保留，议题以后再约。\"}],\"questions\":[\"请核对「2026-12-26 14:00原计划与法务看数据授权条款，材料包括授权清单和风险表」中的日期。\",\"「表示材料先保留」是需要执行的安排吗？\"]}",
+    "sha256": "cac6bf74bbf724bdae5402a7a4c5a7b614561a26ba52367d098565ad91e411fd",
+    "importable": true
+  },
+  {
+    "id": "04",
+    "arm": "rules",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"议题以后再约\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"2026-12-26 14:00原计划与法务看数据授权条款，材料包括授权清单和风险表。法务临时撤回这次安排，表示材料先保留，议题以后再约。\"}],\"questions\":[\"请核对「2026-12-26 14:00原计划与法务看数据授权条款，材料包括授权清单和风险表」中的日期。\",\"「表示材料先保留」是需要执行的安排吗？\"]}",
+    "sha256": "cac6bf74bbf724bdae5402a7a4c5a7b614561a26ba52367d098565ad91e411fd",
+    "importable": true
+  },
+  {
+    "id": "05",
+    "arm": "rules0",
+    "raw": "{\"items\":[],\"questions\":[\"请核对「请在2026-12-30 11:00安排设计评审，参会者是视觉组和前端组，先看移动端导航」中的日期。\",\"请核实「前端组说这个时间冲突，改期方案尚未提出」应以哪种安排为准？\"]}",
+    "sha256": "527cda52a24ee527fa8afaa1572b98cb4aadfec20d6f84d773e07628db3d798c",
+    "importable": true
+  },
+  {
+    "id": "05",
+    "arm": "rules",
+    "raw": "{\"items\":[],\"questions\":[\"请核对「请在2026-12-30 11:00安排设计评审，参会者是视觉组和前端组，先看移动端导航」中的日期。\",\"请核实「前端组说这个时间冲突，改期方案尚未提出」应以哪种安排为准？\"]}",
+    "sha256": "527cda52a24ee527fa8afaa1572b98cb4aadfec20d6f84d773e07628db3d798c",
+    "importable": true
+  },
+  {
+    "id": "06",
+    "arm": "rules0",
+    "raw": "{\"items\":[],\"questions\":[\"请核对「2027-01-05 16:00的远程复盘由我提出，参会人是测试组，议题是灰度故障」中的日期。\",\"「测试组接受了时间」是需要执行的安排吗？\",\"「但会议链接还没有生成」是需要执行的安排吗？\"]}",
+    "sha256": "fa8562e856809ae093c366ed68d7b0f6aa0990f3908b465c8865c2f0f8c1b101",
+    "importable": true
+  },
+  {
+    "id": "06",
+    "arm": "rules",
+    "raw": "{\"items\":[],\"questions\":[\"请核对「2027-01-05 16:00的远程复盘由我提出，参会人是测试组，议题是灰度故障」中的日期。\",\"「测试组接受了时间」是需要执行的安排吗？\",\"「但会议链接还没有生成」是需要执行的安排吗？\"]}",
+    "sha256": "fa8562e856809ae093c366ed68d7b0f6aa0990f3908b465c8865c2f0f8c1b101",
+    "importable": true
+  },
+  {
+    "id": "07",
+    "arm": "rules0",
+    "raw": "{\"items\":[],\"questions\":[\"请核对「2027-01-08 13:30想和采购组谈年度框架，议程先核对报价口径」中的日期。\",\"「但愿意保留年度框架这个议题」是需要执行的安排吗？\"]}",
+    "sha256": "7a5c5710f8cf217eb3f114ed6a1920b88ae208c6ff6ff2e5073237820a9e6b8d",
+    "importable": true
+  },
+  {
+    "id": "07",
+    "arm": "rules",
+    "raw": "{\"items\":[],\"questions\":[\"请核对「2027-01-08 13:30想和采购组谈年度框架，议程先核对报价口径」中的日期。\",\"「但愿意保留年度框架这个议题」是需要执行的安排吗？\"]}",
+    "sha256": "7a5c5710f8cf217eb3f114ed6a1920b88ae208c6ff6ff2e5073237820a9e6b8d",
+    "importable": true
+  },
+  {
+    "id": "08",
+    "arm": "rules0",
+    "raw": "{\"items\":[{\"type\":\"event\",\"title\":\"销售组确认参加\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"2027-01-12 10:00预留给渠道培训筹备会，参会人为销售和培训组，议题包括讲师名单与教室布置。销售组确认参加，培训组尚未回复。\"},{\"type\":\"todo\",\"title\":\"培训组尚未回复\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"2027-01-12 10:00预留给渠道培训筹备会，参会人为销售和培训组，议题包括讲师名单与教室布置。销售组确认参加，培训组尚未回复。\"}],\"questions\":[\"请核对「2027-01-12 10:00预留给渠道培训筹备会，参会人为销售和培训组，议题包括讲师名单与教室布置」中的日期。\"]}",
+    "sha256": "6a454baa49f5cf79519d226ec01a9ef26ad53c8a536e126c928efb4897e7a50c",
+    "importable": true
+  },
+  {
+    "id": "08",
+    "arm": "rules",
+    "raw": "{\"items\":[{\"type\":\"event\",\"title\":\"销售组确认参加\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"2027-01-12 10:00预留给渠道培训筹备会，参会人为销售和培训组，议题包括讲师名单与教室布置。销售组确认参加，培训组尚未回复。\"},{\"type\":\"todo\",\"title\":\"培训组尚未回复\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"2027-01-12 10:00预留给渠道培训筹备会，参会人为销售和培训组，议题包括讲师名单与教室布置。销售组确认参加，培训组尚未回复。\"}],\"questions\":[\"请核对「2027-01-12 10:00预留给渠道培训筹备会，参会人为销售和培训组，议题包括讲师名单与教室布置」中的日期。\"]}",
+    "sha256": "6a454baa49f5cf79519d226ec01a9ef26ad53c8a536e126c928efb4897e7a50c",
+    "importable": true
+  },
+  {
+    "id": "09",
+    "arm": "rules0",
+    "raw": "{\"items\":[],\"questions\":[\"请核对「2026-12-29 17:00把质检报告发给研发群，附件是批次A」中的日期。\",\"请核对「2026-12-30 10:00请小陶复核报告中的异常项」中的日期。\",\"请核对「改一下，报告发送改到2027-01-02 09:00，复核仍按原时间」中的日期。\"]}",
+    "sha256": "4c21e03a5fea94e3b8cd5747eacbdf0a99b7ea3196b328004d0a302a78b5983e",
+    "importable": true
+  },
+  {
+    "id": "09",
+    "arm": "rules",
+    "raw": "{\"items\":[],\"questions\":[\"请核对「2026-12-29 17:00把质检报告发给研发群，附件是批次A」中的日期。\",\"请核对「2026-12-30 10:00请小陶复核报告中的异常项」中的日期。\",\"请核对「改一下，报告发送改到2027-01-02 09:00，复核仍按原时间」中的日期。\"]}",
+    "sha256": "4c21e03a5fea94e3b8cd5747eacbdf0a99b7ea3196b328004d0a302a78b5983e",
+    "importable": true
+  },
+  {
+    "id": "10",
+    "arm": "rules0",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"但签收单仍要交给仓管\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"2027-01-03 09:00到门店取回试用机，随后把签收单交给仓管。取机地点是南区二号店。门店说取机取消，但签收单仍要交给仓管。\"}],\"questions\":[\"请核对「2027-01-03 09:00到门店取回试用机，随后把签收单交给仓管」中的日期。\"]}",
+    "sha256": "e9226a724850f4b1f9febfeb666ff5770eb82e1f8efbe5cb188c29da21ca66d5",
+    "importable": true
+  },
+  {
+    "id": "10",
+    "arm": "rules",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"但签收单仍要交给仓管\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"2027-01-03 09:00到门店取回试用机，随后把签收单交给仓管。取机地点是南区二号店。门店说取机取消，但签收单仍要交给仓管。\"}],\"questions\":[\"请核对「2027-01-03 09:00到门店取回试用机，随后把签收单交给仓管」中的日期。\"]}",
+    "sha256": "e9226a724850f4b1f9febfeb666ff5770eb82e1f8efbe5cb188c29da21ca66d5",
+    "importable": true
+  },
+  {
+    "id": "11",
+    "arm": "rules0",
+    "raw": "{\"items\":[],\"questions\":[\"请核对「2027-01-06 14:00提醒我检查新展架的尺寸，最迟2027-01-07 18:00把确认结果发给展务」中的日期。\",\"「尺寸表放在项目盘/展架/终版」是需要执行的安排吗？\"]}",
+    "sha256": "0dc2b29670f1e75eeac0055d60311c088b07a52321516a6cbfbd8e2364714f63",
+    "importable": true
+  },
+  {
+    "id": "11",
+    "arm": "rules",
+    "raw": "{\"items\":[],\"questions\":[\"请核对「2027-01-06 14:00提醒我检查新展架的尺寸，最迟2027-01-07 18:00把确认结果发给展务」中的日期。\",\"「尺寸表放在项目盘/展架/终版」是需要执行的安排吗？\"]}",
+    "sha256": "0dc2b29670f1e75eeac0055d60311c088b07a52321516a6cbfbd8e2364714f63",
+    "importable": true
+  },
+  {
+    "id": "12",
+    "arm": "rules0",
+    "raw": "{\"items\":[],\"questions\":[\"请核对「先让小梁把灯光清单补齐，再给场地方发进场申请，申请最迟2027-01-04 16:00提交」中的日期。\",\"「场地方要求随申请附平面图」是需要执行的安排吗？\",\"「平面图在共享盘/搭建/平面」是需要执行的安排吗？\"]}",
+    "sha256": "0563f811c05b9b3a242da39dc4cf245acd3050e652ebcc81582bea658bb78841",
+    "importable": true
+  },
+  {
+    "id": "12",
+    "arm": "rules",
+    "raw": "{\"items\":[],\"questions\":[\"请核对「先让小梁把灯光清单补齐，再给场地方发进场申请，申请最迟2027-01-04 16:00提交」中的日期。\",\"「场地方要求随申请附平面图」是需要执行的安排吗？\",\"「平面图在共享盘/搭建/平面」是需要执行的安排吗？\"]}",
+    "sha256": "0563f811c05b9b3a242da39dc4cf245acd3050e652ebcc81582bea658bb78841",
+    "importable": true
+  },
+  {
+    "id": "13",
+    "arm": "rules0",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"退款明细改发给结算组\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"2027-01-07 09:30把退款明细发给财务，2027-01-08 17:00跟进财务是否入账。退款明细改发给结算组，跟进入账的时间不变。\"}],\"questions\":[\"请核实「2027-01-07 09:30把退款明细发给财务，2027-01-08 17:00跟进财务是否入账」应以哪种安排为准？\"]}",
+    "sha256": "f067352d26fbbe79d7b27d041cf6a0c86668747824c5d01265c48b29d37b61e8",
+    "importable": true
+  },
+  {
+    "id": "13",
+    "arm": "rules",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"退款明细改发给结算组\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"2027-01-07 09:30把退款明细发给财务，2027-01-08 17:00跟进财务是否入账。退款明细改发给结算组，跟进入账的时间不变。\"}],\"questions\":[\"请核实「2027-01-07 09:30把退款明细发给财务，2027-01-08 17:00跟进财务是否入账」应以哪种安排为准？\"]}",
+    "sha256": "f067352d26fbbe79d7b27d041cf6a0c86668747824c5d01265c48b29d37b61e8",
+    "importable": true
+  },
+  {
+    "id": "14",
+    "arm": "rules0",
+    "raw": "{\"items\":[],\"questions\":[\"请核对「2027-01-09 12:00提醒我带样品清单去实验室，清单夹在蓝色文件夹里」中的日期。\",\"请核对「实验室预约是2027-01-09 13:00，联系人为周工」中的日期。\",\"请确认「提醒内容改成带校准记录」更正的是哪项安排、什么时间？\"]}",
+    "sha256": "722cca55713784ab70acd5c377bf948fabae783eedae5a68d096423196d8630e",
+    "importable": true
+  },
+  {
+    "id": "14",
+    "arm": "rules",
+    "raw": "{\"items\":[],\"questions\":[\"请核对「2027-01-09 12:00提醒我带样品清单去实验室，清单夹在蓝色文件夹里」中的日期。\",\"请核对「实验室预约是2027-01-09 13:00，联系人为周工」中的日期。\",\"请确认「提醒内容改成带校准记录」更正的是哪项安排、什么时间？\"]}",
+    "sha256": "722cca55713784ab70acd5c377bf948fabae783eedae5a68d096423196d8630e",
+    "importable": true
+  },
+  {
+    "id": "15",
+    "arm": "rules0",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"旧工单只写‘处理退货’\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"旧工单只写‘处理退货’，没有订单号、客户名或创建日期。另一条备注说‘完成后通知仓库’，但也没有说明是哪一个退货。\"},{\"type\":\"todo\",\"title\":\"另一条备注说‘完成后通知仓库’\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"旧工单只写‘处理退货’，没有订单号、客户名或创建日期。另一条备注说‘完成后通知仓库’，但也没有说明是哪一个退货。\"}],\"questions\":[\"「没有订单号、客户名或创建日期」是需要执行的安排吗？\",\"「但也没有说明是哪一个退货」是需要执行的安排吗？\"]}",
+    "sha256": "99e8178c5024bc53d0e6286999c6b11d620b761b5a116a478c504a4d8fb01957",
+    "importable": true
+  },
+  {
+    "id": "15",
+    "arm": "rules",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"旧工单只写‘处理退货’\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"旧工单只写‘处理退货’，没有订单号、客户名或创建日期。另一条备注说‘完成后通知仓库’，但也没有说明是哪一个退货。\"},{\"type\":\"todo\",\"title\":\"另一条备注说‘完成后通知仓库’\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"旧工单只写‘处理退货’，没有订单号、客户名或创建日期。另一条备注说‘完成后通知仓库’，但也没有说明是哪一个退货。\"}],\"questions\":[\"「没有订单号、客户名或创建日期」是需要执行的安排吗？\",\"「但也没有说明是哪一个退货」是需要执行的安排吗？\"]}",
+    "sha256": "99e8178c5024bc53d0e6286999c6b11d620b761b5a116a478c504a4d8fb01957",
+    "importable": true
+  },
+  {
+    "id": "16",
+    "arm": "rules0",
+    "raw": "{\"items\":[],\"questions\":[\"请核对「2027-01-10 15:00提醒我把培训名单发给行政，名单来源是报名表」中的日期。\",\"请核对「教室预订仍截止2027-01-06 12:00」中的日期。\",\"「报名表里少了两名外派同事的信息」是需要执行的安排吗？\",\"「暂时无法补齐」是需要执行的安排吗？\"]}",
+    "sha256": "a1a49785795f2781d9e87720d418dddefa6d97f680d3281a0a25fd0094cdd67e",
+    "importable": true
+  },
+  {
+    "id": "16",
+    "arm": "rules",
+    "raw": "{\"items\":[],\"questions\":[\"请核对「2027-01-10 15:00提醒我把培训名单发给行政，名单来源是报名表」中的日期。\",\"请核对「教室预订仍截止2027-01-06 12:00」中的日期。\",\"「报名表里少了两名外派同事的信息」是需要执行的安排吗？\",\"「暂时无法补齐」是需要执行的安排吗？\"]}",
+    "sha256": "a1a49785795f2781d9e87720d418dddefa6d97f680d3281a0a25fd0094cdd67e",
+    "importable": true
+  },
+  {
+    "id": "17",
+    "arm": "rules0",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"供应商报价单上写含税总价82\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"供应商报价单上写含税总价82,000元，邮件正文写总价78,000元。两处都指同一批设备。采购单还要求2027-01-07 17:00前回签。\"},{\"type\":\"todo\",\"title\":\"邮件正文写总价78\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"供应商报价单上写含税总价82,000元，邮件正文写总价78,000元。两处都指同一批设备。采购单还要求2027-01-07 17:00前回签。\"}],\"questions\":[\"请核对「采购单还要求2027-01-07 17:00前回签」中的日期。\",\"「000元」是需要执行的安排吗？\",\"「000元」是需要执行的安排吗？\",\"「两处都指同一批设备」是需要执行的安排吗？\"]}",
+    "sha256": "7b5700c19d96a30c1934122d3563335b2d1d837ff9354fcfa5984526d266669a",
+    "importable": true
+  },
+  {
+    "id": "17",
+    "arm": "rules",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"供应商报价单上写含税总价82\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"供应商报价单上写含税总价82,000元，邮件正文写总价78,000元。两处都指同一批设备。采购单还要求2027-01-07 17:00前回签。\"},{\"type\":\"todo\",\"title\":\"邮件正文写总价78\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"供应商报价单上写含税总价82,000元，邮件正文写总价78,000元。两处都指同一批设备。采购单还要求2027-01-07 17:00前回签。\"}],\"questions\":[\"请核对「采购单还要求2027-01-07 17:00前回签」中的日期。\",\"「000元」是需要执行的安排吗？\",\"「000元」是需要执行的安排吗？\",\"「两处都指同一批设备」是需要执行的安排吗？\"]}",
+    "sha256": "7b5700c19d96a30c1934122d3563335b2d1d837ff9354fcfa5984526d266669a",
+    "importable": true
+  },
+  {
+    "id": "18",
+    "arm": "rules0",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"预约时间先保留\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"2027-01-11 09:00的体检预约短信写一号楼，医院小程序写三号楼。两条记录都显示同一位医生。请先核实楼栋，预约时间先保留。\"}],\"questions\":[\"请核对「2027-01-11 09:00的体检预约短信写一号楼，医院小程序写三号楼」中的日期。\",\"「两条记录都显示同一位医生」是需要执行的安排吗？\",\"「请先核实楼栋」是需要执行的安排吗？\"]}",
+    "sha256": "70735346516a54d06f3cabcd119ad9a5199f4290536f4ec0fef52a7a73db65ae",
+    "importable": true
+  },
+  {
+    "id": "18",
+    "arm": "rules",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"预约时间先保留\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"2027-01-11 09:00的体检预约短信写一号楼，医院小程序写三号楼。两条记录都显示同一位医生。请先核实楼栋，预约时间先保留。\"}],\"questions\":[\"请核对「2027-01-11 09:00的体检预约短信写一号楼，医院小程序写三号楼」中的日期。\",\"「两条记录都显示同一位医生」是需要执行的安排吗？\",\"「请先核实楼栋」是需要执行的安排吗？\"]}",
+    "sha256": "70735346516a54d06f3cabcd119ad9a5199f4290536f4ec0fef52a7a73db65ae",
+    "importable": true
+  },
+  {
+    "id": "19",
+    "arm": "rules0",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"发票原件在灰色文件袋中\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"2027-01-13 18:00提醒我提交差旅报销，财务要求2027-01-15 16:00前完成。发票原件在灰色文件袋中。\"}],\"questions\":[\"请核对「2027-01-13 18:00提醒我提交差旅报销，财务要求2027-01-15 16:00前完成」中的日期。\"]}",
+    "sha256": "968c665230dd5194cab16e3cdddb9bf2c700e04ac218b386183f3c88125e1a72",
+    "importable": true
+  },
+  {
+    "id": "19",
+    "arm": "rules",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"发票原件在灰色文件袋中\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"2027-01-13 18:00提醒我提交差旅报销，财务要求2027-01-15 16:00前完成。发票原件在灰色文件袋中。\"}],\"questions\":[\"请核对「2027-01-13 18:00提醒我提交差旅报销，财务要求2027-01-15 16:00前完成」中的日期。\"]}",
+    "sha256": "968c665230dd5194cab16e3cdddb9bf2c700e04ac218b386183f3c88125e1a72",
+    "importable": true
+  },
+  {
+    "id": "20",
+    "arm": "rules0",
+    "raw": "{\"items\":[],\"questions\":[\"请核对「团队决定不参加2027-01-20的外部路演，已经通知主办方撤回报名」中的日期。\",\"请核对「内部演示稿仍要保留，2027-01-18 11:00由小麦做一次彩排」中的日期。\"]}",
+    "sha256": "3ec193af6f5aacb9632dae5e1f6314d74bcced57272b36cc645c2516d2afaea0",
+    "importable": true
+  },
+  {
+    "id": "20",
+    "arm": "rules",
+    "raw": "{\"items\":[],\"questions\":[\"请核对「团队决定不参加2027-01-20的外部路演，已经通知主办方撤回报名」中的日期。\",\"请核对「内部演示稿仍要保留，2027-01-18 11:00由小麦做一次彩排」中的日期。\"]}",
+    "sha256": "3ec193af6f5aacb9632dae5e1f6314d74bcced57272b36cc645c2516d2afaea0",
+    "importable": true
+  },
+  {
+    "id": "21",
+    "arm": "rules0",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"对方尚未回复\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"2027-01-14 10:00的合同签署暂定在线上进行，法务要求先确认对方是否接受电子签。对方尚未回复。纸质备份材料仍需在2027-01-13 15:00前打印。\"}],\"questions\":[\"请核实「2027-01-14 10:00的合同签署暂定在线上进行，法务要求先确认对方是否接受电子签」应以哪种安排为准？\",\"请核对「纸质备份材料仍需在2027-01-13 15:00前打印」中的日期。\"]}",
+    "sha256": "4e700090da2653efd52f989c40cea7122f8604af675add32cffd88b80863f6d5",
+    "importable": true
+  },
+  {
+    "id": "21",
+    "arm": "rules",
+    "raw": "{\"items\":[{\"type\":\"todo\",\"title\":\"对方尚未回复\",\"scheduled_time\":null,\"due_time\":null,\"priority\":null,\"notes\":[],\"source\":\"2027-01-14 10:00的合同签署暂定在线上进行，法务要求先确认对方是否接受电子签。对方尚未回复。纸质备份材料仍需在2027-01-13 15:00前打印。\"}],\"questions\":[\"请核实「2027-01-14 10:00的合同签署暂定在线上进行，法务要求先确认对方是否接受电子签」应以哪种安排为准？\",\"请核对「纸质备份材料仍需在2027-01-13 15:00前打印」中的日期。\"]}",
+    "sha256": "4e700090da2653efd52f989c40cea7122f8604af675add32cffd88b80863f6d5",
+    "importable": true
+  },
+  {
+    "id": "22",
+    "arm": "rules0",
+    "raw": "{\"items\":[],\"questions\":[\"请核对「客服工单显示客户要求2027-01-16前退款，财务备注却写2027-01-18处理」中的日期。\",\"请核对「请先确认以哪个日期为准，同时保留2027-01-12 09:00提醒我查订单状态」中的日期。\",\"「两条记录都指向订单R318」是需要执行的安排吗？\"]}",
+    "sha256": "953c4a20d02618c59523162712d5c25041b8f668dcd3580617e661df2b2384a5",
+    "importable": true
+  },
+  {
+    "id": "22",
+    "arm": "rules",
+    "raw": "{\"items\":[],\"questions\":[\"请核对「客服工单显示客户要求2027-01-16前退款，财务备注却写2027-01-18处理」中的日期。\",\"请核对「请先确认以哪个日期为准，同时保留2027-01-12 09:00提醒我查订单状态」中的日期。\",\"「两条记录都指向订单R318」是需要执行的安排吗？\"]}",
+    "sha256": "953c4a20d02618c59523162712d5c25041b8f668dcd3580617e661df2b2384a5",
+    "importable": true
+  },
+  {
+    "id": "23",
+    "arm": "rules0",
+    "raw": "{\"items\":[],\"questions\":[\"请核对「2027-01-17 13:00的摄影棚已口头预订，但确认邮件还没收到」中的日期。\",\"请核对「拍摄清单要求2027-01-15 18:00前交给制片，灯光设备清单也必须一并提交」中的日期。\"]}",
+    "sha256": "0a85b08f8c4db29db5fd6b3860a2b59dfe35fec0f2f95e4d274dab027179a856",
+    "importable": true
+  },
+  {
+    "id": "23",
+    "arm": "rules",
+    "raw": "{\"items\":[],\"questions\":[\"请核对「2027-01-17 13:00的摄影棚已口头预订，但确认邮件还没收到」中的日期。\",\"请核对「拍摄清单要求2027-01-15 18:00前交给制片，灯光设备清单也必须一并提交」中的日期。\"]}",
+    "sha256": "0a85b08f8c4db29db5fd6b3860a2b59dfe35fec0f2f95e4d274dab027179a856",
+    "importable": true
+  },
+  {
+    "id": "24",
+    "arm": "rules0",
+    "raw": "{\"items\":[],\"questions\":[\"请核对「2027-01-19 16:00提醒我检查出口文件，报关截止是2027-01-20 11:00」中的日期。\",\"请核实「文件夹里没有原产地证明，是否需要补办还没决定」应以哪种安排为准？\"]}",
+    "sha256": "4e227e1aba72f93603e0542918215fed9bbc4138941e222e7f58a1e4e3baebf6",
+    "importable": true
+  },
+  {
+    "id": "24",
+    "arm": "rules",
+    "raw": "{\"items\":[],\"questions\":[\"请核对「2027-01-19 16:00提醒我检查出口文件，报关截止是2027-01-20 11:00」中的日期。\",\"请核实「文件夹里没有原产地证明，是否需要补办还没决定」应以哪种安排为准？\"]}",
+    "sha256": "4e227e1aba72f93603e0542918215fed9bbc4138941e222e7f58a1e4e3baebf6",
+    "importable": true
+  }
+]

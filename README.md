@@ -14,7 +14,15 @@
 
 > **旧版用户**　新版本地保存，云端同步未启用。请先从旧版导出并保留原备份，再用独立副本预览恢复。不要在确认恢复结果前清除浏览器数据。[旧版代码与说明](https://github.com/shizhen-yi/zhiji-public/tree/0b699a826fccd9f4dab9a8a127b1b4de8344278e)
 
-## 取消一件事，其他安排还在吗？
+## 时间被否决了，议题还在吗？
+
+[对照新 24 题](https://shizhen-yi.github.io/shizhen-yi/zhiji/decisions.html#05) · [第 09 题，评审漏看了一项工作](https://shizhen-yi.github.io/shizhen-yi/zhiji/decisions.html#09) · [两次评分与复算](eval/decisions/README.md)
+
+在演示里点 **会议另约，照交图纸**。例会的时段被拒绝，图纸仍要交。也可以试 **同件样品，分开改期**，查看改动是否只落在指定收件人身上。核对页还会提示重复事项、可能遗漏的版本号，以及明确时刻晚于截止的提醒。复杂的转述、多人改约和跨句材料仍需逐项核实。
+
+首评中普通 AI 通过 15 题，候选 Skill 通过 12 题。发现有评审漏看了已列出的独立任务后，两位新评审重看同一批回答，普通 AI 通过 16 题，候选通过 19 题。结论对评审方式敏感。保留默认 Skill，两次记录均可查。网页修改后的示例不计入这次盲测。
+
+## 上一轮 · 取消一件事，其他安排还在吗？
 
 [逐条看 24 题盲测与修订](https://shizhen-yi.github.io/shizhen-yi/zhiji/compare.html#05) · [原始输出与复算方法](eval/contrast/README.md) · [下载可选 Skill 预览包](https://shizhen-yi.github.io/shizhen-yi/zhiji/zhiji-preview.zip)
 

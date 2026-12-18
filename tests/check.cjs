@@ -66,3 +66,6 @@ require('./round10-regression.cjs');
 require('./corrections.cjs');
 require('./release-cases.cjs');
 require('./contrast.cjs');
+require('./links.cjs');
+require('./decisions-web.cjs');
+require('./decisions.cjs');

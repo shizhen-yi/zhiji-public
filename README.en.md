@@ -6,7 +6,15 @@
 
 [Read the Skill](skills/zhiji-chinese-planner/SKILL.md) or [try the two-note challenge](https://github.com/anthropics/skills/discussions/2401). Both notes return zero tasks. Only one needs an answer.
 
-## What survived a change?
+## A rejected time can leave a meeting open
+
+[See note 05](https://shizhen-yi.github.io/shizhen-yi/zhiji/decisions.html#05) · [Review a missed task on note 09](https://shizhen-yi.github.io/shizhen-yi/zhiji/decisions.html#09) · [Replay both reviews](eval/decisions/README.md)
+
+In the Chinese demo, select **会议另约，照交图纸**. The time needs a follow-up. The drawings are still due. **同件样品，分开改期** changes delivery for only one recipient. Check every proposed change, especially when dates and attachments span several sentences.
+
+Plain AI passed 15 of 24 new notes and the trial Skill passed 12. We found a reviewer had missed an explicit task. Two new AI reviewers reread the same answers with repeated source quotations hidden. The order reversed, 16 to 19. The original Skill remains the default. The newer web fixes are shown separately without a new blind score.
+
+## Previous study · What survived a change?
 
 [Compare 24 Chinese notes](https://shizhen-yi.github.io/shizhen-yi/zhiji/compare.html#05) · [Study and replay](eval/contrast/README.md) · [Optional revised Skill ZIP](https://shizhen-yi.github.io/shizhen-yi/zhiji/zhiji-preview.zip)
 

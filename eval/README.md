@@ -2,6 +2,10 @@
 
 在项目根目录执行，不启动服务，不执行模型。仅测试合成文本。题集输入、参考对象和判据分别在 [inputs.json](zh-CN/v0.1/inputs.json)、[reference.json](zh-CN/v0.1/reference.json)、[grade.cjs](grade.cjs)。[逐题说明](zh-CN/v0.1/README.md) 列出判据。评分器与题目在第二轮提示修订前后保持相同。
 
+[第十七轮的 24 条新笔记](decisions/README.md)聚焦会议、跨句改动和决策校验。运行 `node eval/decisions/study.cjs` 和 `node eval/decisions/audit.cjs` 可分别复算首评与另一组评审的复核。两次使用相同答卷。
+
+第十六轮已发布的阅读页使用留存的解析器版本，保证历史页面可复算。`--local` 仍用当前代码处理旧题。
+
 另见 [24 题对照](contrast/README.md)。这批包含普通模型、原 Skill、候选 Skill 和新旧离线规则，题目与下方 15 道固定回归分开。运行 `node eval/contrast/study.cjs` 可离线复算。
 
 ## 三类结果必须分开
