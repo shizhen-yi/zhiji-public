@@ -1,12 +1,16 @@
 # 智记 Zhiji
 
-[Try rescheduling in English](https://shizhen-yi.github.io/shizhen-yi/zhiji/en.html) · [English guide](README.en.md)
+**“明早给林老师发初稿。改一下，还是周三下午发，附件用 v3。”**　[English guide](README.en.md)
 
-**[用合成笔记试一次改口 →](https://shizhen-yi.github.io/shizhen-yi/zhiji/)**　点“修改时间”，看看“明早发，改周三下午发”会留下哪条安排。无需密钥，刷新重置。
+原话提到两个时间，应该留下几条任务？点 **修改时间 · 周三下午发**，核对日期、附件和原文。示例使用本地规则，刷新即可重置。
 
-[读智记 Skill](skills/zhiji-chinese-planner/SKILL.md) · [挑战两条都显示「0 项」的笔记](https://github.com/anthropics/skills/discussions/2401)。一条已取消，一条时间有冲突。哪条还得追问？
+**[试一次改期，看看 v3 还在不在 →](https://shizhen-yi.github.io/shizhen-yi/zhiji/)**
+
+![中文原话、保留 v3 附件的单条任务，以及仍需单独确认的事项](docs/marketing-zhiji-zh.png)
 
 **中文随手记，先核对，再安排。** 单文件网页可以离线整理和回查原文。独立 Skill 让已有助手使用相同的日期、改口和取消规则。两端可以通过计划 JSON 交换整理结果。
+
+[英文改期练习](https://shizhen-yi.github.io/shizhen-yi/zhiji/en.html) · [读智记 Skill](skills/zhiji-chinese-planner/SKILL.md) · [挑战两条都显示「0 项」的笔记](https://github.com/anthropics/skills/discussions/2401)。一条已取消，一条时间有冲突。哪条还得追问？
 
 [下载项目 ZIP](https://github.com/shizhen-yi/zhiji-public/archive/refs/heads/main.zip) · [网页源码](index.html) · [44 秒操作演示](docs/demo/zhiji.mp4) · [Skill](skills/zhiji-chinese-planner/SKILL.md) · [评测说明](eval/README.md) · [验收记录](docs/test-report.md)
 

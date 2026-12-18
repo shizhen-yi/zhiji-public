@@ -1,8 +1,10 @@
 # Zhiji · Review changes to Chinese notes
 
-“Send it tomorrow morning. Actually, make that Wednesday afternoon.” Can you move the reminder and keep v3 attached?
+“Send it tomorrow morning. Actually, make that Wednesday afternoon.” Can you move the reminder and keep v3 attached? Choose **Apply Wednesday**, then check which export keeps one reminder and the file reference.
 
-**[Apply the change in English](https://shizhen-yi.github.io/shizhen-yi/zhiji/en.html)** · [Full Chinese demo](https://shizhen-yi.github.io/shizhen-yi/zhiji/) · [简体中文](README.md) · [44-second video](docs/demo/zhiji.mp4)
+**[Try the one-minute case](https://shizhen-yi.github.io/shizhen-yi/zhiji/en.html)** · [Full Chinese demo](https://shizhen-yi.github.io/shizhen-yi/zhiji/) · [简体中文](README.md) · [44-second video](docs/demo/zhiji.mp4)
+
+![Rescheduling the draft leaves one proposed Wednesday task with draft-v3.pdf](docs/marketing-zhiji-en.png)
 
 [Read the Skill](skills/zhiji-chinese-planner/SKILL.md) or [try the two-note challenge](https://github.com/anthropics/skills/discussions/2401). Both notes return zero tasks. Only one needs an answer.
 
